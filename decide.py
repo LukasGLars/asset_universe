@@ -28,7 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from next_contribution import next_contribution_target
-from sightline import CUT, REQUALIFIED, derive_state
+from sightline import entry_state, CUT, REQUALIFIED, derive_state
 from vol_target import REBAL_BAND, rebalance_instructions
 
 # Trend-rule ticker -> the ETP row that holds it. One definition, in
@@ -43,7 +43,7 @@ def _governing_rule(pos: dict, sightline_cfg: dict) -> tuple[str, str, str]:
     """(verdict, rule text, sightline state or '') for one position."""
     entry = sightline_cfg.get(pos["ticker"]) if pos["ticker"] != "exemptions" else None
     if entry:
-        state, detail = derive_state(entry.get("readings", []), entry.get("guides"), entry.get("kind", "level"))
+        state, detail = entry_state(entry)
         if state == CUT:
             return "CUT", f"Sightline CUT -- {detail}", state
         if state == REQUALIFIED:

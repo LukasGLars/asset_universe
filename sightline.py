@@ -134,22 +134,36 @@ def derive_state(readings: list[dict], guides: list[dict] | None = None,
 
 
 def entry_state(entry: dict) -> tuple[str, str]:
-    """derive_state for a config entry, honouring its `kind`."""
-    return derive_state(entry.get("readings", []), entry.get("guides"), entry.get("kind", "level"))
+    """derive_state for a config entry, honouring its `kind`.
+
+    An entry may carry a SECOND observable (`observable2` / `readings2` /
+    `kind2`, 2026-11-28, Visa net revenue next to payments volume): either
+    series printing CUT makes the holding CUT -- each guards a different way
+    the thesis breaks. The detail shows both."""
+    s1, d1 = derive_state(entry.get("readings", []), entry.get("guides"), entry.get("kind", "level"))
+    if not entry.get("readings2"):
+        return s1, d1
+    s2, d2 = derive_state(entry["readings2"], None, entry.get("kind2", "level"))
+    tag = entry.get("short2", "second")
+    detail = f"{d1} | {tag}: {d2}"
+    for s in (CUT, REQUALIFIED):
+        if s in (s1, s2):
+            return s, detail
+    return HOLD, detail
 
 
 def record_reading(ticker: str, quarter: str, value: float,
-                   path: Path = CONFIG_PATH) -> tuple[str, str]:
+                   path: Path = CONFIG_PATH, series: str = "readings") -> tuple[str, str]:
     """Appends (or overwrites, same quarter) one reading and rewrites the
     file. Returns the derived (state, detail) so the CLI can print it."""
     parse_quarter(quarter)  # validate before touching the file
     cfg = load_config(path)
     if ticker not in cfg or ticker == "exemptions":
         raise KeyError(f"{ticker} has no Sightline entry in {path}")
-    readings = [r for r in cfg[ticker].get("readings", [])
+    readings = [r for r in cfg[ticker].get(series, [])
                 if r["quarter"].upper() != quarter.upper()]
     readings.append({"quarter": quarter.upper(), "value": float(value)})
-    cfg[ticker]["readings"] = sorted(readings, key=lambda r: _sort_key(r["quarter"]))
+    cfg[ticker][series] = sorted(readings, key=lambda r: _sort_key(r["quarter"]))
     _write(cfg, path)
     return entry_state(cfg[ticker])
 
@@ -196,13 +210,19 @@ def _write(cfg: dict, path: Path) -> None:
         if ticker == "exemptions":
             continue
         lines.append(f"[{ticker}]")
-        for k in ("name", "observable", "unit", "kind", "eroding", "constructive", "cadence", "action",
+        for k in ("name", "observable", "unit", "kind", "eroding",
+                  "observable2", "short2", "kind2", "eroding2", "constructive", "cadence", "action",
                   "auto_last_accession", "auto_last_status"):
             if k in entry:
                 lines.append(f'{k:<12} = "{_escape(entry[k])}"')
         lines.append("")
         for r in entry.get("readings", []):
             lines.append(f"[[{ticker}.readings]]")
+            lines.append(f'quarter = "{r["quarter"]}"')
+            lines.append(f"value   = {float(r['value']):g}")
+            lines.append("")
+        for r in entry.get("readings2", []):
+            lines.append(f"[[{ticker}.readings2]]")
             lines.append(f'quarter = "{r["quarter"]}"')
             lines.append(f"value   = {float(r['value']):g}")
             lines.append("")
@@ -239,6 +259,8 @@ def format_dashboard_lines(cfg: dict | None = None,
         out.append(f"      Latest     : {detail}")
         out.append(f"      State      : {state}")
         out.append(f"      Eroding    : {entry['eroding']}")
+        if entry.get("observable2"):
+            out.append(f"      Also       : {entry['observable2']} -- {entry.get('eroding2', '')}")
         out.append(f"      Action     : {entry['action']}")
         if ticker in auto_lines:
             out.append(f"      Auto-read  : {auto_lines[ticker]}")
