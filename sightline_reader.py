@@ -189,7 +189,26 @@ def parse_visa(text: str) -> tuple[str, float] | None:
     return f"{best[0]}Q{best[1]}", best[2]
 
 
+_VISA_REV = re.compile(r"Net revenue in the fiscal (?:first|second|third|fourth) quarter was \$[\d.,]+ (?:billion|million),"
+                       r"\s*an? (increase|decrease) of (\d+(?:\.\d+)?)\s*%", re.I)
+
+
+def parse_visa_revenue(text: str) -> tuple[str, float] | None:
+    """Visa net revenue growth (%, signed) for the quarter the release
+    reports, labelled with the same calendar quarter as parse_visa's latest
+    payments-volume period (Visa's fiscal quarters end Dec/Mar/Jun/Sep, so
+    the two coincide). Guards the fee model: volume can grow while revenue
+    falls if regulation compresses fees (2026-11-28)."""
+    pv = parse_visa(text)
+    m = _VISA_REV.search(text)
+    if pv is None or m is None:
+        return None
+    sign = -1.0 if m.group(1).lower() == "decrease" else 1.0
+    return pv[0], sign * float(m.group(2))
+
+
 PARSERS = {"AVGO": parse_avgo, "LLY": parse_lly, "V": parse_visa}
+SECOND_PARSERS = {"V": parse_visa_revenue}   # -> the entry's readings2
 GUIDE_PARSERS = {"AVGO": parse_avgo_guide}  # LLY gives no quarterly product guide
 
 
@@ -225,6 +244,12 @@ def auto_read(ticker: str, path: Path = CONFIG_PATH) -> dict:
     guide = GUIDE_PARSERS[ticker](text) if ticker in GUIDE_PARSERS else None
     if guide is not None:
         record_guide(ticker, guide[0], guide[1], path)
+
+    # Second observable first, independently -- like the guide above.
+    if ticker in SECOND_PARSERS:
+        second = SECOND_PARSERS[ticker](text)
+        if second is not None:
+            record_reading(ticker, second[0], second[1], path, series="readings2")
 
     parsed = PARSERS[ticker](text)
     if parsed is None:

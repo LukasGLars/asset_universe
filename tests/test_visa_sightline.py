@@ -61,3 +61,34 @@ def test_live_config_has_visa_wired_end_to_end():
     entry = sightline.load_config()["V"]
     assert entry["kind"] == "growth" and sightline.entry_state(entry)[0] == "HOLD"
     assert "V" in sr.PARSERS and "V" in sr.CIKS
+
+
+# ── second observable: net revenue (2026-11-28) ───────────────────────────────
+REV = RELEASE + (" Net revenue in the fiscal fourth quarter was $12.1 billion, an increase of 13%, "
+                 "driven by the year-over-year growth in payments volume.")
+
+
+def test_parse_visa_revenue_uses_the_volume_quarter_label():
+    assert sr.parse_visa_revenue(REV) == ("2026Q3", 13.0)
+    assert sr.parse_visa_revenue(REV.replace("an increase of 13%", "a decrease of 4%")) == ("2026Q3", -4.0)
+    assert sr.parse_visa_revenue(RELEASE) is None            # no revenue sentence
+
+
+def test_revenue_falling_cuts_even_while_volume_grows():
+    e = {"readings": [{"quarter": "2026Q3", "value": 9.0}], "kind": "growth",
+         "readings2": [{"quarter": "2026Q3", "value": -2.0}], "kind2": "growth", "short2": "net revenue"}
+    state, detail = sightline.entry_state(e)
+    assert state == "CUT" and "net revenue: 2026Q3: -2% YoY" in detail
+    e["readings2"][0]["value"] = 5.0
+    assert sightline.entry_state(e)[0] == "HOLD"
+
+
+def test_live_visa_entry_carries_both_series_and_the_alert_fires_on_revenue():
+    entry = sightline.load_config()["V"]
+    assert entry["kind2"] == "growth" and len(entry["readings2"]) >= 13
+    cfg = sightline.load_config()
+    base = "\n".join(sightline.format_dashboard_lines(cfg)) + "\n"
+    cfg["V"]["readings2"] = cfg["V"]["readings2"] + [{"quarter": "2026Q4", "value": -1.0}]
+    cut = "\n".join(sightline.format_dashboard_lines(cfg)) + "\n"
+    subject, body = build_actionable_message(extract_fingerprint(base), extract_fingerprint(cut))
+    assert "Sightline V CUT" in subject and "net revenue" in body

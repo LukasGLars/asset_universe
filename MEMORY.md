@@ -6969,3 +6969,15 @@ stay exceptional, the opposite of the 2026-11-22/25 concentration decisions.
 Buckets reactor_core 0.65 / global_index 0.25. Side effects accepted: the band
 now trims LLY only at 35%; recession mode still moves 20pp from LF (25 -> 5%);
 crash plan's LLY buy cap stays 28%.
+
+## Visa Sightline: second rule on net revenue (2026-11-28, operator)
+
+Payments volume catches demand breaking; it cannot see a FEE squeeze
+(regulation: CCCA / interchange), where spending grows but Visa earns less.
+Added a second observable on the same entry (observable2/readings2/kind2;
+entry_state: either series CUT -> CUT): net revenue growth as stated in the
+release ("Net revenue in the fiscal X quarter was $Y billion, an increase of
+N%"), labelled with the payments-volume calendar quarter. History (SEC XBRL,
+70 quarters 2009-2026): revenue fell YoY only in Covid (2020Q2..2021Q1),
+when volume also fell -- no extra false alarm vs the existing rule. Seeded
+2023Q3..2026Q3 (+9..+17%); live 2026-10-27 8-K parses volume +9%, revenue +13%.

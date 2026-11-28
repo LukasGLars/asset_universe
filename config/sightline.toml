@@ -136,6 +136,10 @@ observable   = "Payments volume growth, constant dollars, as stated in each quar
 unit         = "% YoY"
 kind         = "growth"
 eroding      = "YoY < 0 in any quarter (the release states the growth rate; a decline means card spending itself is shrinking)"
+observable2  = "Net revenue growth, as stated in each quarterly release"
+short2       = "net revenue"
+kind2        = "growth"
+eroding2     = "YoY < 0 in any quarter (fee-model break: spending can grow while Visa earns less per transaction -- the regulatory risk)"
 constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only, never an automatic re-buy"
 cadence      = "earnings release, ~4 weeks after the calendar quarter (label = calendar quarter of the volume)"
 action       = "CUT: sell the full position"
@@ -193,6 +197,58 @@ value   = 10
 [[V.readings]]
 quarter = "2026Q3"
 value   = 9
+
+[[V.readings2]]
+quarter = "2023Q3"
+value   = 11
+
+[[V.readings2]]
+quarter = "2023Q4"
+value   = 9
+
+[[V.readings2]]
+quarter = "2024Q1"
+value   = 10
+
+[[V.readings2]]
+quarter = "2024Q2"
+value   = 10
+
+[[V.readings2]]
+quarter = "2024Q3"
+value   = 12
+
+[[V.readings2]]
+quarter = "2024Q4"
+value   = 10
+
+[[V.readings2]]
+quarter = "2025Q1"
+value   = 9
+
+[[V.readings2]]
+quarter = "2025Q2"
+value   = 14
+
+[[V.readings2]]
+quarter = "2025Q3"
+value   = 12
+
+[[V.readings2]]
+quarter = "2025Q4"
+value   = 15
+
+[[V.readings2]]
+quarter = "2026Q1"
+value   = 17
+
+[[V.readings2]]
+quarter = "2026Q2"
+value   = 14
+
+[[V.readings2]]
+quarter = "2026Q3"
+value   = 13
 
 # Holdings Sightline does NOT govern. Stated explicitly so an absent entry
 # reads as a decision, not a gap.
