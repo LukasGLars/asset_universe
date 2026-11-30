@@ -271,8 +271,8 @@ Computing capped 252d distributions for 51 candidates ...
   TEL2-B.ST  no data
   MPWR      N=1230  mu= +20.2%  sigma= 32.3%  hist=22yr  [MODERATE]
   PM        N= 620  mu= +10.6%  sigma= 13.7%  hist=19yr  [SINGLE]
-  SI_F      N=1238  mu= +13.3%  sigma= 20.9%  hist=26yr  [MODERATE]
   DASH      hist=6yr  (below min 10yr, skipped)
+  SI_F      N=1238  mu= +13.3%  sigma= 20.9%  hist=26yr  [MODERATE]
   4GLD.DE   no data
   GC_F      N=1238  mu= +10.4%  sigma= 10.8%  hist=26yr  [MODERATE]
 
@@ -310,15 +310,15 @@ AVGO peer valuation snapshot -- 2026-11-30
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
-MU          $701.98    $75.51   $204.99      2.71x        +171%     3.42x      0.02
-AMD         $436.01     $6.65    $17.61      2.65x        +165%    24.76x      0.15
-MRVL        $147.15     $3.30     $7.39      2.24x        +124%    19.90x      0.16
-AVGO*       $328.30     $9.76    $19.33      1.98x         +98%    16.99x      0.17
-NVDA        $151.65     $8.39    $16.61      1.98x         +98%     9.13x      0.09
-ASML      $1,334.08    $33.89    $56.94      1.68x         +68%    23.43x      0.34
-ANET        $184.18     $3.91     $6.04      1.54x         +54%    30.51x      0.56
-TSM         $366.78    $15.54    $23.42      1.51x         +51%    15.66x      0.31
-QCOM        $177.45    $10.53    $12.18      1.16x         +16%    14.57x      0.93
+MU          $698.56    $75.51   $203.99      2.70x        +170%     3.42x      0.02
+AMD         $431.15     $6.65    $17.61      2.65x        +165%    24.49x      0.15
+MRVL        $146.51     $3.30     $7.39      2.24x        +124%    19.81x      0.16
+AVGO*       $328.25     $9.76    $19.33      1.98x         +98%    16.98x      0.17
+NVDA        $150.76     $8.39    $16.61      1.98x         +98%     9.08x      0.09
+ASML      $1,323.13    $33.89    $56.94      1.68x         +68%    23.24x      0.34
+ANET        $183.53     $3.91     $6.04      1.54x         +54%    30.40x      0.56
+TSM         $365.56    $15.54    $23.42      1.51x         +51%    15.61x      0.31
+QCOM        $176.22    $10.53    $12.18      1.16x         +16%    14.47x      0.92
 
 * = AVGO
 
@@ -330,13 +330,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         24.76x       --    35
-ANET        30.51x       --    35
-ASML        23.43x       --    35
-AVGO        16.99x       --    35
-MRVL        19.90x       --    35
-MU           3.42x       --    35
-NVDA         9.13x       --    35
-QCOM        14.57x       --    35
-TSM         15.66x       --    35
-  accruing -- 35/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         24.49x       --    36
+ANET        30.40x       --    36
+ASML        23.24x       --    36
+AVGO        16.98x       --    36
+MRVL        19.81x       --    36
+MU           3.42x       --    36
+NVDA         9.08x       --    36
+QCOM        14.47x       --    36
+TSM         15.61x       --    36
+  accruing -- 36/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
