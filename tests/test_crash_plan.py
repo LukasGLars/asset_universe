@@ -223,5 +223,5 @@ def test_avgo_crash_while_paused_is_silent():
     assert build_actionable_message(extract_fingerprint(B), extract_fingerprint(flip(B))) is None
 
 
-def test_live_state_pauses_broadcom():
-    assert cp.load_state()["paused"] == ["Broadcom"] and cp.load_state()["pending"] == {}
+def test_live_state_broadcom_resumed_with_structure_c():
+    assert cp.load_state()["paused"] == [] and cp.load_state()["pending"] == {}
