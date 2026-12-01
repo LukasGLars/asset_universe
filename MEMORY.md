@@ -6994,3 +6994,6 @@ won -- a crash taking the engines down together hits harder than shown.
 Supersedes the 2026-11-01 "gold 20% stays" result (that mix had no LLY tilt /
 Visa). AVGO crash buys RESUMED (crash_plan resume). Trades at adoption: sell
 ~69k kr gold, buy ~69k kr Visa; AVGO/LLY/LF already near target.
+**Same day:** operator re-paused AVGO crash buys (`crash_plan.py pause "Broadcom"`)
+-- the crash plan covers LLY and the index only; AVGO is managed by its 20%
+target, the band and the 25% cap. Resume is one command.
