@@ -6981,3 +6981,16 @@ N%"), labelled with the payments-volume calendar quarter. History (SEC XBRL,
 70 quarters 2009-2026): revenue fell YoY only in Covid (2020Q2..2021Q1),
 when volume also fell -- no extra false alarm vs the existing rule. Seeded
 2023Q3..2026Q3 (+9..+17%); live 2026-10-27 8-K parses volume +9%, revenue +13%.
+
+## Structure C adopted (2026-12-01, operator): AVGO 20 / LLY 25 / Gold 10 / LF 25 / Visa 10 / Cash 10
+
+Operator asked for >12% expected return. Forward arithmetic (engines ~20%/yr,
+index 9, Visa 11, gold 5, cash 2): the 15/25/20/25/5 mix ~12.0%; C ~13.3%
+(~+0.7M kr over 12y with 6k/month). Backtest SEK 2010-26: C +22.9% CAGR,
+MaxDD -22.9%, worst 3y window -23.3%, Calmar 1.00 (prev mix +20.8% / -20.8%
+/ 1.00); last 12y vs MSCI World (URTH): C +24.6% / -23.0% vs +13.3% / -31.5%.
+Gold halved 20 -> 10: the backtest drawdown cushion leans on LLY/AVGO having
+won -- a crash taking the engines down together hits harder than shown.
+Supersedes the 2026-11-01 "gold 20% stays" result (that mix had no LLY tilt /
+Visa). AVGO crash buys RESUMED (crash_plan resume). Trades at adoption: sell
+~69k kr gold, buy ~69k kr Visa; AVGO/LLY/LF already near target.
