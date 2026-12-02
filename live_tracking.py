@@ -69,7 +69,7 @@ def _mdd(s: pd.Series) -> float:
 
 
 def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
-                 start: str = START) -> list[str]:
+                 start: str = START, account: str | None = None) -> list[str]:
     # Same dates and carry-forward as the model: the fund NAV publishes a day
     # late, so its base must be the bar the model used, not the next one.
     bench = bench.sort_index()
@@ -86,6 +86,8 @@ def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
         lines.append(f"    {BENCH:<15}: {b:+.1%}  (max drawdown {_mdd(bench):.1%})")
         lines.append(f"    Difference     : {m - b:+.1%} pp  "
                      f"({'ahead' if m >= b else 'behind'}; through {min(nav.index[-1], bench.index[-1]):%Y-%m-%d})")
+    if account is not None:
+        lines.append(account)
     lines.append("    Last bars      : " + ", ".join(f"{n} {d:%Y-%m-%d}" for n, d in sorted(last_bars.items())))
     if stale:
         lines.append(f"    STALE          : {', '.join(stale)} -- >{STALE_DAYS}d behind the newest bar; "
@@ -93,3 +95,68 @@ def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
     lines.append("    Note           : model at target weights (no contributions, cash 0%); "
                  "not the account balance")
     return lines
+
+
+# ── Actual account return (2026-12-02) ───────────────────────────────────────
+# The nightly sync logs every position (shares, SEK price, SEK value) to
+# HISTORY. Day over day, the external flow is what the holdings changed by,
+# valued at TODAY's prices: a trade nets to ~0 (cash out = shares in), a
+# deposit does not. Return = (V_t - flow) / V_{t-1} - 1, chained (time-
+# weighted, so deposits neither flatter nor punish it). Known bias: a dividend
+# lands as cash and counts as a deposit (return reads <= ~0.5pp/yr low).
+# Validated on 2026-10-22..12-02 reconstructed from status.md history: crypto
+# exits and the AVGO buy netted to <1k, the 12.5k LF deposit was detected, and
+# a Visa trade recorded across two days netted to -355 kr (MEMORY.md).
+HISTORY = "comparison_results/account_history.csv"
+FIELDS = ["date", "name", "shares", "price_sek", "value_sek"]
+
+
+def record_snapshot(rows: list[dict], date, path: str = HISTORY) -> None:
+    """Upsert one day's positions (the latest run of a day wins)."""
+    from pathlib import Path
+    p = Path(path)
+    day = pd.Timestamp(date).strftime("%Y-%m-%d")
+    new = pd.DataFrame([{**{k: r.get(k) for k in FIELDS[1:]}, "date": day} for r in rows])[FIELDS]
+    if p.exists():
+        old = pd.read_csv(p, dtype={"date": str})
+        new = pd.concat([old[old["date"] != day], new], ignore_index=True)
+    new.sort_values(["date", "name"]).to_csv(p, index=False, float_format="%.6g")
+
+
+def account_returns(hist: pd.DataFrame) -> pd.DataFrame:
+    """Per day: TPV, external flow and time-weighted return vs the prior day."""
+    hist = hist.copy()
+    hist["date"] = pd.to_datetime(hist["date"])
+    days = sorted(hist["date"].unique())
+    by = {d: g.set_index("name") for d, g in hist.groupby("date")}
+    out = []
+    for a, b in zip(days, days[1:]):
+        A, B = by[a], by[b]
+        v0, v1 = float(A["value_sek"].sum()), float(B["value_sek"].sum())
+        flow = 0.0
+        for n in A.index.union(B.index):
+            r1 = B.loc[n] if n in B.index else None
+            r0 = A.loc[n] if n in A.index else None
+            px = r1["price_sek"] if r1 is not None else (r0["price_sek"] if r0 is not None else float("nan"))
+            sh1 = float(r1["shares"]) if r1 is not None else 0.0
+            sh0 = float(r0["shares"]) if r0 is not None else 0.0
+            val1 = float(r1["value_sek"]) if r1 is not None else 0.0
+            val0 = float(r0["value_sek"]) if r0 is not None else 0.0
+            if pd.notna(px) and px > 0 and (sh0 or sh1):
+                flow += (sh1 - sh0) * float(px)
+            else:                                   # cash / manual rows: the value IS the holding
+                flow += val1 - val0
+        out.append({"date": b, "tpv": v1, "flow": flow, "ret": (v1 - flow) / v0 - 1 if v0 else 0.0})
+    if not out:
+        return pd.DataFrame(columns=["tpv", "flow", "ret"], index=pd.DatetimeIndex([], name="date"))
+    return pd.DataFrame(out).set_index("date")
+
+
+def account_line(hist: pd.DataFrame, start: str = START) -> str:
+    r = account_returns(hist)
+    r = r[r.index > pd.Timestamp(start)]
+    if r.empty:
+        return f"    Your account   : WAITING  (need a snapshot after {start})"
+    twr = float((1 + r["ret"]).prod() - 1)
+    return (f"    Your account   : {twr:+.1%}  (time-weighted, deposits removed; net deposits "
+            f"{r['flow'].sum():+,.0f} kr; dividends count as deposits)")

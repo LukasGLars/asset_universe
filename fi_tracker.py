@@ -1064,8 +1064,17 @@ try:
     _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _base_targets, _lt_band,
                                    {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"]
                                     if p.get("max_weight")})
+    # Log tonight's holdings, then read the whole log back for the actual
+    # account return (its own try: a history problem must not hide the model).
+    try:
+        # Dated by the newest price bar, not the clock: the overnight run
+        # carries the previous session's closes (same dates as the model).
+        _lt.record_snapshot(snap.to_dict("records"), max(_lt_last.values()))
+        _lt_acct = _lt.account_line(pd.read_csv(_lt.HISTORY))
+    except Exception as _lt_e:
+        _lt_acct = f"    Your account   : [unavailable — {_lt_e}]"
     print()
-    print("\n".join(_lt.format_lines(_lt_nav, _lt_px[_lt.BENCH], _lt_last, _lt_n)))
+    print("\n".join(_lt.format_lines(_lt_nav, _lt_px[_lt.BENCH], _lt_last, _lt_n, account=_lt_acct)))
 except Exception as _e:
     print(f"\n  Live Tracking : [unavailable — {_e}]")
 
