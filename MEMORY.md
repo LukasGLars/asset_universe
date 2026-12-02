@@ -6997,3 +6997,9 @@ Visa). AVGO crash buys RESUMED (crash_plan resume). Trades at adoption: sell
 **Same day:** operator re-paused AVGO crash buys (`crash_plan.py pause "Broadcom"`)
 -- the crash plan covers LLY and the index only; AVGO is managed by its 20%
 target, the band and the 25% cap. Resume is one command.
+
+## Live tracking + actual account return (2026-12-02, PRs #145 and this one)
+- Dashboard "Live Tracking": structure C model (base targets, ±10pp band, caps, cash 0%) vs LF Global Index from the 2026-12-01 close; plus "Your account" = time-weighted return from the nightly holdings log `comparison_results/account_history.csv` (dated by price bar; flow = holdings change valued at today's prices; trades net ~0, deposits removed).
+- Validated before building: model recomputed independently = identical (+3.522% on a test start of 11-02). Account method on 10-22..12-01 history: crypto exits / AVGO buy netted <1k, the 11-20 LF deposit (+12.5k) detected, Visa trade split over 11-24/25 netted -355 kr.
+- Known biases: dividends count as deposits (return reads <= ~0.5pp/yr low); a change is dated when the sheet sync sees it, so update the sheet the day you trade. Pre-12-01 history carries the Avanza price-dating bug fixed in #138 (shifts days, not totals).
+- Judge over years, not months.

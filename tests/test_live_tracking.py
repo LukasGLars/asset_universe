@@ -77,3 +77,61 @@ def test_all_index_model_equals_the_benchmark_with_a_lagging_nav():
     nav, _ = lt.model_nav(pd.DataFrame({"LF Global Index": lf}), {"LF Global Index": 1.0}, band=0.10)
     text = "\n".join(lt.format_lines(nav, lf, {"LF Global Index": lf.index[-1]}, 0))
     assert "Structure C    : +6.0%" in text and "LF Global Index: +6.0%" in text and "+0.0% pp" in text
+
+
+# ── actual account return ────────────────────────────────────────────────────
+def _hist(*days):
+    rows = []
+    for d, pos in days:
+        for n, (sh, px, val) in pos.items():
+            rows.append({"date": d, "name": n, "shares": sh, "price_sek": px, "value_sek": val})
+    return pd.DataFrame(rows)
+
+
+def test_trade_nets_to_zero_and_deposit_is_removed():
+    h = _hist(("2026-12-01", {"A": (10, 100, 1000), "Cash": (0, None, 1000)}),
+              ("2026-12-02", {"A": (15, 110, 1650), "Cash": (0, None, 500)}),    # bought 5 A with 500 cash, +10%
+              ("2026-12-03", {"A": (15, 110, 1650), "Cash": (0, None, 1500)}))   # deposit 1000
+    r = lt.account_returns(h)
+    assert r.loc["2026-12-02", "flow"] == pytest.approx(50)      # 5 shares at 110 - 500 cash: buy filled below the close
+    assert r.loc["2026-12-03", "flow"] == pytest.approx(1000)
+    assert r.loc["2026-12-03", "ret"] == pytest.approx(0)
+    assert r.loc["2026-12-02", "ret"] == pytest.approx((2150 - 50) / 2000 - 1)
+
+
+def test_trade_recorded_across_two_days_does_not_distort_the_return():
+    one = _hist(("2026-12-01", {"A": (10, 100, 1000), "Cash": (0, None, 1000)}),
+                ("2026-12-02", {"A": (10, 100, 1000), "Cash": (0, None, 500)}),        # cash left, shares not yet recorded
+                ("2026-12-03", {"A": (15, 100, 1500), "Cash": (0, None, 500)}))
+    r = lt.account_returns(one)
+    assert (1 + r["ret"]).prod() - 1 == pytest.approx(0) and r["flow"].sum() == pytest.approx(0)
+
+
+def test_new_and_removed_positions_count_as_flows_at_their_price():
+    h = _hist(("2026-12-01", {"A": (10, 100, 1000)}), ("2026-12-02", {"A": (10, 100, 1000), "B": (2, 50, 100)}))
+    assert lt.account_returns(h).iloc[0]["flow"] == pytest.approx(100)
+
+
+def test_record_snapshot_upserts_by_date(tmp_path):
+    p = tmp_path / "h.csv"
+    lt.record_snapshot([{"name": "A", "shares": 1, "price_sek": 10, "value_sek": 10}], "2026-12-01", p)
+    lt.record_snapshot([{"name": "A", "shares": 2, "price_sek": 10, "value_sek": 20}], "2026-12-01", p)
+    lt.record_snapshot([{"name": "A", "shares": 2, "price_sek": 11, "value_sek": 22}], "2026-12-02", p)
+    h = pd.read_csv(p)
+    assert list(h["value_sek"]) == [20, 22]
+
+
+def test_account_line_waits_then_reports():
+    h = _hist(("2026-12-01", {"A": (10, 100, 1000)}))
+    assert "WAITING" in lt.account_line(h)
+    h = _hist(("2026-12-01", {"A": (10, 100, 1000)}), ("2026-12-02", {"A": (10, 105, 1050)}))
+    assert "Your account   : +5.0%" in lt.account_line(h)
+
+
+def test_live_history_is_seeded_and_reconciles():
+    h = pd.read_csv(lt.HISTORY)
+    assert h["date"].min() == "2026-10-22"
+    r = lt.account_returns(h)
+    # the 2026-11-20 LF deposit and the Visa trade split over 11-24/25
+    assert r.loc["2026-11-20", "flow"] == pytest.approx(12472, abs=5)
+    assert abs(r.loc["2026-11-24", "flow"] + r.loc["2026-11-25", "flow"]) < 500
