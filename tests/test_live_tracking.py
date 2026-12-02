@@ -67,3 +67,13 @@ def test_live_targets_have_prices_except_cash():
     unpriced = [p["name"] for p in held if not (p.get("ticker") and p.get("category"))]
     assert unpriced == ["Reactor Core Cash"]
     assert lt.BENCH in {p["name"] for p in held}
+
+
+def test_all_index_model_equals_the_benchmark_with_a_lagging_nav():
+    # LF NAV publishes a day late: its 2026-12-01 bar is missing. A model that
+    # is 100% LF must still report exactly the benchmark's return (same base).
+    idx = pd.bdate_range("2026-11-28", periods=5)
+    lf = pd.Series([100.0, np.nan, 103.0, 101.0, 106.0], index=idx).dropna()
+    nav, _ = lt.model_nav(pd.DataFrame({"LF Global Index": lf}), {"LF Global Index": 1.0}, band=0.10)
+    text = "\n".join(lt.format_lines(nav, lf, {"LF Global Index": lf.index[-1]}, 0))
+    assert "Structure C    : +6.0%" in text and "LF Global Index: +6.0%" in text and "+0.0% pp" in text

@@ -35,7 +35,10 @@ def model_nav(prices: pd.DataFrame, targets: dict, band: float, caps: dict | Non
     caps = caps or {}
     names = [n for n in targets if n in prices.columns]
     cash_w = sum(w for n, w in targets.items() if n not in prices.columns)
-    px = prices[names].sort_index().ffill()
+    # Base = the last close at or before `start` for every leg (a fund NAV
+    # that publishes a day late has no bar ON the start date).
+    px = prices[names].sort_index()
+    px = px.reindex(px.index.union([pd.Timestamp(start)])).ffill()
     px = px[px.index >= pd.Timestamp(start)].dropna()
     if px.empty:
         raise ValueError(f"no complete price row on or after {start}")
@@ -67,8 +70,10 @@ def _mdd(s: pd.Series) -> float:
 
 def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
                  start: str = START) -> list[str]:
-    bench = bench.sort_index().ffill()
-    bench = bench[bench.index >= pd.Timestamp(start)].dropna()
+    # Same dates and carry-forward as the model: the fund NAV publishes a day
+    # late, so its base must be the bar the model used, not the next one.
+    bench = bench.sort_index()
+    bench = bench.reindex(bench.index.union(nav.index)).ffill().reindex(nav.index).dropna()
     newest = max(last_bars.values())
     stale = sorted(n for n, d in last_bars.items() if (newest - d).days > STALE_DAYS)
     lines = [f"  Live Tracking  [structure C model vs {BENCH}, since {start} close]"]
