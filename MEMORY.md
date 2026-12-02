@@ -7003,3 +7003,9 @@ target, the band and the 25% cap. Resume is one command.
 - Validated before building: model recomputed independently = identical (+3.522% on a test start of 11-02). Account method on 10-22..12-01 history: crypto exits / AVGO buy netted <1k, the 11-20 LF deposit (+12.5k) detected, Visa trade split over 11-24/25 netted -355 kr.
 - Known biases: dividends count as deposits (return reads <= ~0.5pp/yr low); a change is dated when the sheet sync sees it, so update the sheet the day you trade. Pre-12-01 history carries the Avanza price-dating bug fixed in #138 (shifts days, not totals).
 - Judge over years, not months.
+
+## LLY guidance-cut Sightline rule -- tested, REJECTED (2026-12-02)
+- Proposed: auto-warn/CUT when LLY lowers full-year revenue guidance. Pre-registered: midpoint cut >=0.5% vs prior guide for the same FY; start at the close AFTER the filing day; stock minus XLV; PASS = 12m median <= -5pp, lag >= 60%, negative in both halves (pre/post 2018), and cuts >= 5pp worse than raises.
+- Panel: 32 US pharma/biotech/medtech with parsable guidance in 8-K item 2.02 releases, 2009-2026 (2,964 releases). Parser validated on LLY 2023-26 (every range matched).
+- Result: FAIL. Cuts (declustered, n=92): 12m vs XLV median +1.2%, lag 45%; raises -0.7%. Plausible cuts only (0.5-15%, n=70): +2.0%. Big cuts 2-15% (n=35): -3.4%, lag 54% -- coin flip. LLY's own small cuts (2014, 2019, 2021, 2022, 2024) were followed by outperformance.
+- Read: the market prices a guidance cut on the day; nothing left to capture after. LLY stays on the Mounjaro+Zepbound growth rule + manual FDA clause.
