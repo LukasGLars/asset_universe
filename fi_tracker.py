@@ -1035,4 +1035,38 @@ try:
 except Exception as _e:
     print(f"\n  Market Watch : [unavailable — {_e}]")
 
+# ── Live tracking (2026-12-02) ───────────────────────────────────────────────
+# Structure C model vs LF Global Index since adoption (live_tracking.py).
+# BASE targets (pre recession shift) and the live band/caps; SEK closes from
+# the same store the rest of the dashboard reads.
+try:
+    import live_tracking as _lt
+    from vol_target import REBAL_BAND as _lt_band
+    from asset_universe.store import reader as _lreader
+
+    def _sek(pos):
+        s = _lreader.load(_lreader.ticker_path(DATA_DIR, pos["category"], pos["ticker"]))["close"].dropna()
+        s = s[~s.index.duplicated(keep="last")]
+        if pos["currency"] in ("USD", "EUR"):
+            fx = _lreader.load(_lreader.ticker_path(DATA_DIR, "fx", f"{pos['currency']}SEK=X"))["close"].dropna()
+            fx = fx[~fx.index.duplicated(keep="last")]
+            s = (s * fx.reindex(s.index.union(fx.index)).ffill().reindex(s.index)).dropna()
+        return s
+
+    _lt_pos = {p["name"]: p for p in _pf_cfg["positions"]}
+    _lt_px, _lt_last = {}, {}
+    for _n in _base_targets:
+        _p = _lt_pos[_n]
+        if _p.get("ticker") and _p.get("category"):
+            _lt_px[_n] = _sek(_p)
+            _lt_last[_n] = _lt_px[_n].index[-1]
+    _lt_frame = pd.DataFrame(_lt_px)
+    _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _base_targets, _lt_band,
+                                   {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"]
+                                    if p.get("max_weight")})
+    print()
+    print("\n".join(_lt.format_lines(_lt_nav, _lt_px[_lt.BENCH], _lt_last, _lt_n)))
+except Exception as _e:
+    print(f"\n  Live Tracking : [unavailable — {_e}]")
+
 print(f"\n{'='*62}")
