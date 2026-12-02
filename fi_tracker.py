@@ -1066,6 +1066,8 @@ try:
                                     if p.get("max_weight")})
     print()
     print("\n".join(_lt.format_lines(_lt_nav, _lt_px[_lt.BENCH], _lt_last, _lt_n)))
+    print("LTDEBUG_FRAME"); print(_lt_frame[_lt_frame.index >= pd.Timestamp("2026-10-28")].to_csv())
+    print("LTDEBUG_NAV"); print(_lt_nav.to_csv())
 except Exception as _e:
     print(f"\n  Live Tracking : [unavailable — {_e}]")
 

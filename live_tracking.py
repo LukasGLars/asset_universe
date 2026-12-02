@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import pandas as pd
 
-START = "2026-12-01"          # structure C adopted (PR #143), model starts at this close
+START = "2026-11-02"  # TEMP verification branch
 BENCH = "LF Global Index"
 STALE_DAYS = 4                # calendar days behind the newest input bar
 
