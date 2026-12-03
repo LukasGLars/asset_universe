@@ -49,7 +49,7 @@ def test_format_reports_difference_and_flags_stale_inputs():
     bench = pd.Series([200, 201, 202], index=idx)
     last = {"A": idx[-1], "LF Global Index": idx[-1], "B": pd.Timestamp("2026-11-20")}
     text = "\n".join(lt.format_lines(nav, bench, last, 0))
-    assert "Structure C    : +4.0%" in text and "+1.0%" in text and "+3.0% pp" in text and "ahead" in text
+    assert "Reactor Core C : +4.0%" in text and "+1.0%" in text and "+3.0% pp" in text and "ahead" in text
     assert "STALE          : B" in text
 
 
@@ -76,7 +76,7 @@ def test_all_index_model_equals_the_benchmark_with_a_lagging_nav():
     lf = pd.Series([100.0, np.nan, 103.0, 101.0, 106.0], index=idx).dropna()
     nav, _ = lt.model_nav(pd.DataFrame({"LF Global Index": lf}), {"LF Global Index": 1.0}, band=0.10)
     text = "\n".join(lt.format_lines(nav, lf, {"LF Global Index": lf.index[-1]}, 0))
-    assert "Structure C    : +6.0%" in text and "LF Global Index: +6.0%" in text and "+0.0% pp" in text
+    assert "Reactor Core C : +6.0%" in text and "LF Global Index: +6.0%" in text and "+0.0% pp" in text
 
 
 # ── actual account return ────────────────────────────────────────────────────

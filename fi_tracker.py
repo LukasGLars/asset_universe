@@ -79,7 +79,7 @@ except Exception as _e:
 tpv = fi["tpv_sek"] if fi else None
 
 print("=" * 62)
-print("REACTOR CORE -- PORTFOLIO SNAPSHOT")
+print("ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT")
 print("=" * 78)
 # Per-asset target/drift: the 2026-09-04 restructure states the allocation per
 # asset, so drift belongs on the position row rather than only at bucket level.

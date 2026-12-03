@@ -76,13 +76,13 @@ def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
     bench = bench.reindex(bench.index.union(nav.index)).ffill().reindex(nav.index).dropna()
     newest = max(last_bars.values())
     stale = sorted(n for n, d in last_bars.items() if (newest - d).days > STALE_DAYS)
-    lines = [f"  Live Tracking  [structure C model vs {BENCH}, since {start} close]"]
+    lines = [f"  Live Tracking  [Reactor Core C model vs {BENCH}, since {start} close]"]
     if len(nav) < 2 or len(bench) < 2:
         lines.append(f"    Status         : WAITING  (need a second close after {start}; "
                      f"model {len(nav)} / index {len(bench)} bars)")
     else:
         m, b = _ret(nav), _ret(bench)
-        lines.append(f"    Structure C    : {m:+.1%}  (max drawdown {_mdd(nav):.1%}, rebalances {rebal})")
+        lines.append(f"    Reactor Core C : {m:+.1%}  (max drawdown {_mdd(nav):.1%}, rebalances {rebal})")
         lines.append(f"    {BENCH:<15}: {b:+.1%}  (max drawdown {_mdd(bench):.1%})")
         lines.append(f"    Difference     : {m - b:+.1%} pp  "
                      f"({'ahead' if m >= b else 'behind'}; through {min(nav.index[-1], bench.index[-1]):%Y-%m-%d})")

@@ -7009,3 +7009,6 @@ target, the band and the 25% cap. Resume is one command.
 - Panel: 32 US pharma/biotech/medtech with parsable guidance in 8-K item 2.02 releases, 2009-2026 (2,964 releases). Parser validated on LLY 2023-26 (every range matched).
 - Result: FAIL. Cuts (declustered, n=92): 12m vs XLV median +1.2%, lag 45%; raises -0.7%. Plausible cuts only (0.5-15%, n=70): +2.0%. Big cuts 2-15% (n=35): -3.4%, lag 54% -- coin flip. LLY's own small cuts (2014, 2019, 2021, 2022, 2024) were followed by outperformance.
 - Read: the market prices a guidance cut on the day; nothing left to capture after. LLY stays on the Mounjaro+Zepbound growth rule + manual FDA clause.
+
+## Name (2026-12-03)
+- The portfolio is **Reactor Core C** (structure C, adopted 2026-12-01); the system/repo is Asset Universe. Dashboard header: "ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT". The `reactor_core` bucket keeps its name (AVGO/LLY/Gold/Visa).
