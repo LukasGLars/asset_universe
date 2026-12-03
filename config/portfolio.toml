@@ -76,7 +76,7 @@ shift   = 0.20
 [[positions]]
 name     = "Gold"
 ticker   = "1634504"
-shares   = 234
+shares   = 141
 currency = "EUR"
 category = "avanza"
 bucket   = "reactor_core"
@@ -150,7 +150,7 @@ max_weight = 0.25
 [[positions]]
 name     = "Visa"
 ticker   = "V"
-shares   = 6
+shares   = 13
 currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
@@ -200,7 +200,7 @@ shares    = 0
 currency  = "SEK"
 category  = ""
 bucket    = "reactor_core"
-value_sek = 66810
+value_sek = 102948
 
 # ── Crypto trend sleeve ETPs (Virtune, Nasdaq Stockholm) ──────────────────────
 # Manual value_sek, updated from the Google Sheet like Spiltan/War Chest --
