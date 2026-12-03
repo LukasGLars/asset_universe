@@ -7012,3 +7012,6 @@ target, the band and the 25% cap. Resume is one command.
 
 ## Name (2026-12-03)
 - The portfolio is **Reactor Core C** (structure C, adopted 2026-12-01); the system/repo is Asset Universe. Dashboard header: "ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT". The `reactor_core` bucket keeps its name (AVGO/LLY/Gold/Visa).
+
+## Crash plan stays paused until balanced (operator, 2026-12-03)
+- "No tactics before portfolio is balanced, for now." Broadcom stays PAUSED until every leg is at its Reactor Core C target. As of 2026-12-03 only Visa is short (5.6% vs 10%, ~45k kr); contributions fill it. Resume with `python crash_plan.py resume "Broadcom"` once Visa reaches target.
