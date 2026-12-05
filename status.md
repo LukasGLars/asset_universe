@@ -134,7 +134,7 @@ TACTICAL RULES
     Forward EPS (+1yr est.)    : $51.08
     Fwd/Trail ratio (normalized): 1.60x  (baseline established 2026-07-06)
     Revenue (latest qtr, actual): $24.40B  (TTM YoY: +45.5%)
-    Next-qtr revenue consensus : $24.73B (implied YoY +28.2%)
+    Next-qtr revenue consensus : $24.79B (implied YoY +28.5%)
     Next earnings  : 2027-02-03
     Reminder       : not_due
     Latest quarter : 2026-09-30
@@ -338,13 +338,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         25.62x       --    40
-ANET        32.47x       --    40
-ASML        23.22x       --    40
-AVGO        16.46x       --    40
-MRVL        17.56x       --    40
-MU           3.57x       --    40
-NVDA         8.36x       --    40
-QCOM        13.30x       --    40
-TSM         15.31x       --    40
-  accruing -- 40/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         25.62x       --    41
+ANET        32.47x       --    41
+ASML        23.22x       --    41
+AVGO        16.46x       --    41
+MRVL        17.56x       --    41
+MU           3.57x       --    41
+NVDA         8.36x       --    41
+QCOM        13.30x       --    41
+TSM         15.31x       --    41
+  accruing -- 41/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
