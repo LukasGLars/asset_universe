@@ -7,6 +7,84 @@ sleeve tests that were tried and closed, correlation analysis, etc.) lives in
 the operator's personal memory file, not in this repo — ask if you need it;
 this file is meant to be self-contained for day-to-day continuation.
 
+## Structure C review: every slot holds, no challenger wins (2026-12-06)
+
+Operator asked whether better assets exist for the current structure
+(AVGO 20 / LLY 25 / Gold 10 / LF Global 25 / Visa 10 / Cash 10). Ad hoc
+analysis, nothing committed as code; all prices 2026-12-04 close via
+yfinance. Conclusion: **keep the structure; the only action is filling
+Visa (5.1% vs 10% target), which contributions already route to.**
+
+### Each holding has a job -- a challenger must do THAT job better
+
+| Slot | Job | Verdict |
+|---|---|---|
+| AVGO 20% | upside / AI-capex bet | holds |
+| LLY 25% | non-AI growth | holds |
+| Visa 10% | steady compounder, offsets AVGO | holds (underfilled) |
+| LF Global 25% | broad market | by construction |
+| Gold 10% | only genuine real-rate exposure | holds |
+| Cash 10% | dip ammunition | holds |
+
+Challenger test: (1) does the same job better, not just "more upside";
+(2) passes the Sightline entry test (a disclosed observable to hold-or-cut
+on); (3) the edge survives sub-periods and clears switching cost. Review
+**after each holding's earnings**, not whenever a screen shows a bigger
+number -- "don't leave gains on the table" has no stopping rule.
+
+### AVGO: corrected framing
+- Like-for-like forward P/E must calendar-align fiscal years (MSFT FY ends
+  Jun, AVGO Nov, ORCL May, NVDA Jan) -- yfinance "+1y" spans different
+  windows. Blended NTM: AVGO 16.5x, MSFT 20.6x, ETN 21.1x.
+- FY27 consensus EPS $19.27 is **+66% over FY26** ($11.64 incl. Q4 FY26 est
+  $3.83), not "a doubling" -- the 1.97x fwd/trail ratio in status.md uses a
+  TTM that stops a quarter early until the 12-09 print.
+- Mean analyst target $519 = 1.64x price = ~27x FY27 EPS. The upside is
+  mostly multiple expansion; treat it as the bull case. Delivering
+  consensus only holds 16.5x. Stored fwd P/E has sat in 14.8-17.6x since
+  mid-October.
+- Main risks, ranked: AI capex cycle > customer concentration > customers
+  in-sourcing/dual-sourcing > rack-scale margin dilution > valuation. FY27
+  rests on retaining and scaling existing customers (new names are FY28+).
+  Sightline sees only the AI-revenue total -- a customer swap inside it
+  reads HOLD.
+- AVGO guides one quarter ahead only; AI revenue has met or beaten every
+  guide FY25Q2-FY26Q3. **12-09 checklist:** Q4 vs $21.7B AI / $3.83 EPS,
+  Q1 FY27 guide, backlog, per-customer commentary (Google 2027 volumes,
+  OpenAI/Anthropic ramp timing, Meta MTIA volume), gross margin.
+
+### Candidates examined
+- **MSFT / ETN** (asked as "risk management"): reverse DCF (9% discount,
+  18x terminal) needs ~12%/yr EPS for both vs ~19-23% recent -- not
+  demanding on earnings; MSFT on FCF needs ~21%/yr (capex $136B TTM vs
+  OCF $196B). Since AVGO's 2026-06-02 peak: ETN -18% (1y corr 0.58, not a
+  hedge), MSFT +2% (corr 0.22 -- better than the older 0.5 basket beta
+  suggested; one episode). Neither beats an incumbent. yfinance's
+  `freeCashflow` info field was wrong for MSFT ($3B vs ~$60B summed
+  quarterly) -- sum quarterly statements instead.
+- **S&P 500 + SE large-cap screen** on mean-target upside: AVGO 23rd of 536.
+  Nearly everything above it is the same AI-capex bet, more cyclical
+  (memory/storage, semicap, optical, VRT). No Swedish name cleared +64%.
+- **NVDA**: ~9x NTM, FY28 EPS revised +28% in 90d while price -42%, net
+  cash $60B -- but concentration 22%+14% and rising, beta 2.3, and the
+  operator rules it out over current scandals. Swap-not-add if ever.
+- **ORCL**: +142% target, ~10x, but FCF negative 4 quarters (capex $28.5B
+  last quarter), net debt $132B, backlog concentrated in OpenAI. Upside is
+  a financing bet -- pass.
+- **AMD**: the only live AI-slot challenger (no >=10% customer, per the
+  2026-08-17 10-K check); 25.6x, +118% growth, target +43%, corr 0.63.
+  Diversifies within the slot, doesn't beat AVGO at it.
+- **LLY slot**: HUM (PEG 0.24) is a recovery off a collapsed base with
+  Medicare Advantage policy risk; UNH PEG 1.1. LLY (PEG 0.63) holds.
+- **Visa slot**: MA is the same business, slightly dearer. No swap.
+- **Watch list, not challengers**: BKNG (12.3x, +18%, corr ~0) and TMUS
+  (11.7x, +25%, corr -0.18) -- cheap non-AI growth, but adding either is a
+  new slot, i.e. a structure change.
+
+Sub-period caveat: LLY/Visa corr to AVGO is -0.11/-0.13 over the last year
+but +0.15/+0.22 the two years before -- still low, but this regime flatters
+the offset.
+
 ## Sightline: hold-or-cut on a disclosed observable (2026-09-16)
 
 Sightline is the operator's hold-or-cut framework. One entry per thesis
