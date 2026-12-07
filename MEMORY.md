@@ -71,9 +71,9 @@ number -- "don't leave gains on the table" has no stopping rule.
 - **ORCL**: +142% target, ~10x, but FCF negative 4 quarters (capex $28.5B
   last quarter), net debt $132B, backlog concentrated in OpenAI. Upside is
   a financing bet -- pass.
-- **AMD**: the only live AI-slot challenger (no >=10% customer, per the
-  2026-08-17 10-K check); 25.6x, +118% growth, target +43%, corr 0.63.
-  Diversifies within the slot, doesn't beat AVGO at it.
+- **AMD**: NOT a live challenger -- already REJECTED 2026-08 on a stress
+  test (MaxDD -55.5% vs LIVE -50.2%). Its concentration finding (no >=10%
+  customer) still stands. 25.6x, +118% growth, target +43%, corr 0.63.
 - **LLY slot**: HUM (PEG 0.24) is a recovery off a collapsed base with
   Medicare Advantage policy risk; UNH PEG 1.1. LLY (PEG 0.63) holds.
 - **Visa slot**: MA is the same business, slightly dearer. No swap.
