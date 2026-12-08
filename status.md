@@ -12,17 +12,17 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
   Broadcom                  66   3,219 kr   212,436 kr  18.7%  20.0%   -1.3%
   Visa                      13   4,498 kr    58,480 kr   5.2%  10.0%   -4.8%
   Howmet Aerospace           -   2,360 kr         0 kr   0.0%   0.0%   +0.0%
-  Spiltan Räntefond     738.53     153 kr   113,157 kr  10.0%   0.0%  +10.0%
+  Spiltan Räntefond     738.53     153 kr   113,194 kr  10.0%   0.0%  +10.0%
   War Chest                  -     manual        19 kr   0.0%   0.0%   +0.0%
   Reactor Core Cash          -     manual   102,948 kr   9.1%  10.0%   -0.9%
   Virtune Bitcoin            -      81 kr         0 kr   0.0%   0.0%   +0.0%
   Virtune Staked ETH         -      36 kr         0 kr   0.0%   0.0%   +0.0%
   LF Global Index       419.65     616 kr   258,474 kr  22.8%  25.0%   -2.2%
 ------------------------------------------------------------------------------
-  TPV                                        1,133,290 kr
+  TPV                                        1,133,327 kr
     Reactor Core            761,639 kr  (67.2%)   target 65.0%  drift +2.2%
     Global Index            258,474 kr  (22.8%)   target 25.0%  drift -2.2%
-    Home Base               113,157 kr  (10.0%)   target 10.0%  drift -0.0%
+    Home Base               113,194 kr  (10.0%)   target 10.0%  drift -0.0%
     Crypto Sleeve                 0 kr  ( 0.0%)   target  0.0%  drift +0.0%
     War Chest                    19 kr  ( 0.0%)   target  0.0%  drift +0.0%
 
@@ -30,7 +30,7 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 FI@50 PACE TRACKER
 ==============================================================
   Start  (2025-07-21)  :       925,983 kr
-  Now                     :     1,133,290 kr
+  Now                     :     1,133,327 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
   Trigger now             :    16,451,356 kr
   Trigger @ horizon       :    20,798,454 kr
@@ -40,16 +40,16 @@ FI@50 PACE TRACKER
   Required CAGR           :  +25.4%
   Status                  :  BEHIND  (-9.6% margin)
 
-  Projected @ AWAR        :     8,693,965 kr
-  vs target               :   -12,104,490 kr  (deficit)
+  Projected @ AWAR        :     8,696,369 kr
+  vs target               :   -12,102,085 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,088,967 kr       ~2056
-  Conservative   +15%       8,122,618 kr       ~2046
-  Base           +20%      12,862,882 kr       ~2042
-  Current AWAR   +16%       8,693,965 kr       ~2045
-  Bull           +30%      31,241,870 kr       ~2037
+  Bear           +10%       5,089,081 kr       ~2056
+  Conservative   +15%       8,122,812 kr       ~2046
+  Base           +20%      12,863,202 kr       ~2042
+  Current AWAR   +16%       8,696,369 kr       ~2045
+  Bull           +30%      31,242,695 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -61,7 +61,7 @@ MACRO REGIME
   Real Yield             +2.90%   HIGH  ^
   Breakeven               2.12%   MID
   HY OAS                355 bps   WIDE
-  IG Credit               1.52%   TIGHT
+  IG Credit               1.56%   TIGHT
   Curve 10Y-3M          +64 bps   LOW
   Curve 10Y-2Y          +22 bps   LOW
   SE 10Y                   nan%   --
@@ -118,8 +118,8 @@ TACTICAL RULES
   AVGO Earnings Checkpoint
     Latest qtr EPS (actual vs est.): $3.32 vs $3.24  (+2.5% surprise)
     TTM EPS (non-GAAP actual)  : $9.76
-    Forward EPS (+1yr est.)    : $19.27
-    Fwd/Trail ratio (normalized): 1.97x  (mid-pack vs. real AI/semi peers; corrected 2026-07-06 from a GAAP/non-GAAP mismatched 3.22x)
+    Forward EPS (+1yr est.)    : $19.28
+    Fwd/Trail ratio (normalized): 1.98x  (mid-pack vs. real AI/semi peers; corrected 2026-07-06 from a GAAP/non-GAAP mismatched 3.22x)
     Revenue (latest qtr, actual): $29.59B  (TTM YoY: +48.7%)
     Next-qtr revenue consensus : $34.89B (implied YoY +93.7%)
     Next earnings  : 2026-12-09
@@ -131,8 +131,8 @@ TACTICAL RULES
   LLY Earnings Checkpoint
     Latest qtr EPS (actual vs est.): $7.48 vs $6.35  (+17.9% surprise)
     TTM EPS (non-GAAP actual)  : $31.95
-    Forward EPS (+1yr est.)    : $51.08
-    Fwd/Trail ratio (normalized): 1.60x  (baseline established 2026-07-06)
+    Forward EPS (+1yr est.)    : $50.82
+    Fwd/Trail ratio (normalized): 1.59x  (baseline established 2026-07-06)
     Revenue (latest qtr, actual): $24.40B  (TTM YoY: +45.5%)
     Next-qtr revenue consensus : $24.79B (implied YoY +28.5%)
     Next earnings  : 2027-02-03
@@ -321,11 +321,11 @@ AVGO peer valuation snapshot -- 2026-12-08
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
-MU          $678.12    $75.51   $204.91      2.71x        +171%     3.31x      0.02
+MU          $678.12    $75.51   $204.72      2.71x        +171%     3.31x      0.02
 AMD         $428.69     $6.65    $17.61      2.65x        +165%    24.35x      0.15
 MRVL        $146.71     $4.07     $8.65      2.13x        +113%    16.95x      0.15
 NVDA        $130.87     $8.39    $16.61      1.98x         +98%     7.88x      0.08
-AVGO*       $310.22     $9.76    $19.27      1.97x         +97%    16.10x      0.17
+AVGO*       $310.22     $9.76    $19.28      1.98x         +98%    16.09x      0.16
 ASML      $1,333.57    $33.89    $56.98      1.68x         +68%    23.40x      0.34
 ANET        $191.20     $3.91     $6.04      1.54x         +54%    31.67x      0.58
 TSM         $340.80    $15.54    $23.42      1.51x         +51%    14.55x      0.29
@@ -341,13 +341,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         24.35x       --    42
-ANET        31.67x       --    42
-ASML        23.40x       --    42
-AVGO        16.10x       --    42
-MRVL        16.95x       --    42
-MU           3.31x       --    42
-NVDA         7.88x       --    42
-QCOM        12.84x       --    42
-TSM         14.55x       --    42
-  accruing -- 42/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         24.35x       --    43
+ANET        31.67x       --    43
+ASML        23.40x       --    43
+AVGO        16.09x       --    43
+MRVL        16.95x       --    43
+MU           3.31x       --    43
+NVDA         7.88x       --    43
+QCOM        12.84x       --    43
+TSM         14.55x       --    43
+  accruing -- 43/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
