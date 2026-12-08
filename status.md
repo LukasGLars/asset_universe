@@ -3,15 +3,15 @@ ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT
 ==============================================================================
 Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 ------------------------------------------------------------------------------
-  Gold                     141     751 kr   105,894 kr   9.3%  10.0%   -0.7%
-  Silver                     -     431 kr         0 kr   0.0%   0.0%   +0.0%
-  Eli Lilly                 19  14,751 kr   280,267 kr  24.7%  25.0%   -0.3%
-  Walmart                    -   1,313 kr         0 kr   0.0%   0.0%   +0.0%
-  Cameco                     -     684 kr         0 kr   0.0%   0.0%   +0.0%
-  Vertiv                     -   1,984 kr         0 kr   0.0%   0.0%   +0.0%
-  Broadcom                  66   3,285 kr   216,838 kr  19.1%  20.0%   -0.9%
-  Visa                      13   4,464 kr    58,033 kr   5.1%  10.0%   -4.9%
-  Howmet Aerospace           -   2,368 kr         0 kr   0.0%   0.0%   +0.0%
+  Gold                     141     753 kr   106,158 kr   9.4%  10.0%   -0.6%
+  Silver                     -     423 kr         0 kr   0.0%   0.0%   +0.0%
+  Eli Lilly                 19  14,822 kr   281,618 kr  24.8%  25.0%   -0.2%
+  Walmart                    -   1,304 kr         0 kr   0.0%   0.0%   +0.0%
+  Cameco                     -     675 kr         0 kr   0.0%   0.0%   +0.0%
+  Vertiv                     -   1,813 kr         0 kr   0.0%   0.0%   +0.0%
+  Broadcom                  66   3,219 kr   212,436 kr  18.7%  20.0%   -1.3%
+  Visa                      13   4,498 kr    58,480 kr   5.2%  10.0%   -4.8%
+  Howmet Aerospace           -   2,360 kr         0 kr   0.0%   0.0%   +0.0%
   Spiltan Räntefond     738.53     153 kr   113,157 kr  10.0%   0.0%  +10.0%
   War Chest                  -     manual        19 kr   0.0%   0.0%   +0.0%
   Reactor Core Cash          -     manual   102,948 kr   9.1%  10.0%   -0.9%
@@ -19,8 +19,8 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
   Virtune Staked ETH         -      36 kr         0 kr   0.0%   0.0%   +0.0%
   LF Global Index       419.65     616 kr   258,474 kr  22.8%  25.0%   -2.2%
 ------------------------------------------------------------------------------
-  TPV                                        1,135,631 kr
-    Reactor Core            763,980 kr  (67.3%)   target 65.0%  drift +2.3%
+  TPV                                        1,133,290 kr
+    Reactor Core            761,639 kr  (67.2%)   target 65.0%  drift +2.2%
     Global Index            258,474 kr  (22.8%)   target 25.0%  drift -2.2%
     Home Base               113,157 kr  (10.0%)   target 10.0%  drift -0.0%
     Crypto Sleeve                 0 kr  ( 0.0%)   target  0.0%  drift +0.0%
@@ -30,26 +30,26 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 FI@50 PACE TRACKER
 ==============================================================
   Start  (2025-07-21)  :       925,983 kr
-  Now                     :     1,135,631 kr
+  Now                     :     1,133,290 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,450,464 kr
+  Trigger now             :    16,451,356 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
-  AWAR (trailing)         :  +15.9%
-  Required CAGR           :  +25.3%
-  Status                  :  BEHIND  (-9.4% margin)
+  AWAR (trailing)         :  +15.7%
+  Required CAGR           :  +25.4%
+  Status                  :  BEHIND  (-9.6% margin)
 
-  Projected @ AWAR        :     8,879,224 kr
-  vs target               :   -11,919,230 kr  (deficit)
+  Projected @ AWAR        :     8,693,965 kr
+  vs target               :   -12,104,490 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,097,729 kr       ~2056
-  Conservative   +15%       8,138,176 kr       ~2046
-  Base           +20%      12,889,783 kr       ~2042
-  Current AWAR   +16%       8,879,224 kr       ~2045
-  Bull           +30%      31,316,849 kr       ~2037
+  Bear           +10%       5,088,967 kr       ~2056
+  Conservative   +15%       8,122,618 kr       ~2046
+  Base           +20%      12,862,882 kr       ~2042
+  Current AWAR   +16%       8,693,965 kr       ~2045
+  Bull           +30%      31,241,870 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -57,19 +57,19 @@ MACRO REGIME
 
   Feature                 Value   Regime  
   ------------------------------------------
-  Nominal 10Y             5.08%   HIGH
-  Real Yield             +2.95%   HIGH  ^
-  Breakeven               2.11%   MID
+  Nominal 10Y             5.01%   HIGH
+  Real Yield             +2.90%   HIGH  ^
+  Breakeven               2.12%   MID
   HY OAS                355 bps   WIDE
   IG Credit               1.52%   TIGHT
-  Curve 10Y-3M          +67 bps   LOW
+  Curve 10Y-3M          +64 bps   LOW
   Curve 10Y-2Y          +22 bps   LOW
   SE 10Y                   nan%   --
-  USD                     124.0   STRONG
+  USD                     124.6   STRONG
 
   HY 20d delta  : +7 bps  (widening)
   Confidence    : HIGH
-  Data through  : 2026-12-04
+  Data through  : 2026-12-07
 
 ==============================================================
 PORTFOLIO SIGNALS
@@ -79,40 +79,40 @@ PORTFOLIO SIGNALS
 
   Position          Wt    21d   63d   63d med  252d med  W252     N  Note
   ----------------------------------------------------------------------
-  Gold            9.3%    LOW   LOW     +0.8%     +0.8%   72%   102  
+  Gold            9.4%    LOW   LOW     +0.8%     +0.8%   71%   101  
   Silver          0.0%    LOW   LOW     +0.9%     +0.9%   66%    67  
-  Eli Lilly      24.7%    MID  HIGH     -0.9%     -0.9%   38%    81  
+  Eli Lilly      24.8%   HIGH  HIGH     -0.5%     -0.5%   44%   176  
   Walmart         0.0%    LOW  HIGH     +1.2%     +1.2%   77%    44  
-  Cameco          0.0%    LOW   LOW     +1.7%     +1.7%   63%   140  
-  Vertiv          0.0%    LOW   LOW     -1.2%     -1.2%   46%   145  
-  Broadcom       19.1%    LOW   LOW     +2.1%     +2.1%   69%   143  
+  Cameco          0.0%    LOW   LOW     +1.7%     +1.7%   63%   139  
+  Vertiv          0.0%    LOW   LOW     -1.2%     -1.2%   45%   143  
+  Broadcom       18.7%    MID   LOW     -0.9%     -0.9%   41%    70  
 
 ==============================================================
 TACTICAL RULES
 ==============================================================
 
   Silver GSR Tactical
-    GSR now        : 82.15  (as of 2026-12-04)
+    GSR now        : 83.66  (as of 2026-12-07)
     60d GSR peak   : 87.24
-    Fall from peak : 5.8%  (yes)
+    Fall from peak : 4.1%  (no (need >=5% fall for signal))
     T1 threshold   : 83.36  |  T2: 86.45  |  Exit: 62.56
     Signal         : INACTIVE
     Action         : No action -- hold base
 
   AVGO Trend Diagnostic  [guard RETIRED as a rotation rule -- PR #88]
-    AVGO now       : $317.18  (as of 2026-12-04)
-    200d SMA       : $366.90  (-13.6% gap)
-    5d ROC         : +1.5%  (gap-down buy level: -10%)
+    AVGO now       : $310.22  (as of 2026-12-07)
+    200d SMA       : $366.79  (-15.4% gap)
+    5d ROC         : -4.3%  (gap-down buy level: -10%)
     Signal         : DEFENSIVE  (trigger: MA)  -- informational, no rotation
-    LLY stress     : inactive  ($1424.07 vs 200d SMA $1133.68, 5d ROC +2.3%)
+    LLY stress     : inactive  ($1428.54 vs 200d SMA $1135.78, 5d ROC +2.5%)
     Joint stress   : inactive  -- retired alongside the guard, shown for continuity only
     Action         : No action -- guard retired as a rotation rule (see PR #88); reading is diagnostic only
 
   AVGO Volatility-Targeted Weight  [RETIRED 2026-08-18 -- diagnostic only]
-    Trailing 21d vol : 87.3% (annualized)
+    Trailing 21d vol : 79.1% (annualized)
     Long-run avg vol : 35.6% (annualized)
-    Scalar           : 0.41x  (clipped to [0.30x, 1.30x])
-    Would-be weights : Gold 34.9%  AVGO 16.3%  LLY 48.8%
+    Scalar           : 0.45x  (clipped to [0.30x, 1.30x])
+    Would-be weights : Gold 34.2%  AVGO 18.0%  LLY 47.8%
     NOT ACTED ON     : routing + rebalance use the static base (see MEMORY.md)
 
   AVGO Earnings Checkpoint
@@ -170,7 +170,10 @@ TACTICAL RULES
 
   Opportunistic Sleeve
     Status         : CLOSED (0/1 position)
-    Best candidate : none eligible today (either no ENTER survivors, or all failed the pre-entry tripwire or execution-drift gate)
+    Best candidate : TRGP (Targa Resources Corp.)  $309.38  (ext +6.5%, 21d med +1.9%, ave +2.3%, win 64.9%, div THIN, drift -0.0%)
+    Plan           : buy near $309.38, hold ~21d, stop = MA50-5% then trails 3% once +5% gain
+    Open           : run_entry_screen.py --open TRGP <fill_price> <shares> <capital_sek>
+    VIX review     : 23.26  (76% percentile, spiking) -- for review, not a gate
     Basket-crash   : none eligible today
 
   Crypto Trend Sleeve
@@ -186,15 +189,15 @@ NEXT CONTRIBUTION
     Gap                          : +4.3%
     Gate                         : OPEN
     Note: not funded by contributions -- 
-    Denominator: 1,022,454 kr (6 positions carrying a target)
+    Denominator: 1,020,114 kr (6 positions carrying a target)
 
   Recession Mode  [Growth-Trend: S&P < 10m avg AND unemployment > 12m avg, month-end; ON shifts 20% LF Global Index -> cash]
     Recession mode status: OFF  (2026-11: S&P 733 vs 10m avg 731 [above]; unemployment 4.1% vs 12m avg 4.27% [not rising])
     Action: OFF -- targets normal (LF Global Index 25%, cash 10%); LF Global Index is ~0 kr below its target.
 
   Rebalance Check  [existing capital, band: 10pp absolute gap to target]
-    Broadcom status: HOLD  (21.2% actual vs 20.0% target, gap -1.2%)
-    Eli Lilly status: HOLD  (27.4% actual vs 25.0% target, gap -2.4%)
+    Broadcom status: HOLD  (20.8% actual vs 20.0% target, gap -0.8%)
+    Eli Lilly status: HOLD  (27.6% actual vs 25.0% target, gap -2.6%)
     Gold status: HOLD  (10.4% actual vs 10.0% target, gap -0.4%)
     LF Global Index status: HOLD  (25.3% actual vs 25.0% target, gap -0.3%)
     Reactor Core Cash status: HOLD  (10.1% actual vs 10.0% target, gap -0.1%)
@@ -202,89 +205,89 @@ NEXT CONTRIBUTION
 
   Reactor Core Cash
     Balance        : 102,948 kr  (10.1% vs 10% target)
-    Above target   : 703 kr
+    Above target   : 937 kr
     Action         : deploy -> Visa
 
-  Crash Plan  [cash 102,948 kr; 3 tranches of 34,082 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 25%, Eli Lilly 28%, LF Global Index 38%]
-    Broadcom status: PAUSED  (5d +1.5%; no crash buys -- operator pause; resume: python crash_plan.py resume "Broadcom")
-    Eli Lilly status: ARMED  (5d +2.3%, trigger -10%)
+  Crash Plan  [cash 102,948 kr; 3 tranches of 34,004 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 25%, Eli Lilly 28%, LF Global Index 38%]
+    Broadcom status: PAUSED  (5d -4.3%; no crash buys -- operator pause; resume: python crash_plan.py resume "Broadcom")
+    Eli Lilly status: ARMED  (5d +2.5%, trigger -10%)
     LF Global Index status: ARMED  (5d +1.3%, trigger -10%)
 
   Market Watch  [early warnings -- awareness only, no trade; crash plan, band and recession mode act]
-    Trend break status: OFF  (S&P 728 vs 200d avg 734 (-0.8%); ON = 3 closes in a row below; risk of a 10% drawdown ~4x normal in that state)
+    Trend break status: OFF  (S&P 721 vs 200d avg 734 (-1.7%); ON = 3 closes in a row below; risk of a 10% drawdown ~4x normal in that state)
     Labour cracking status: OFF  (real-time Sahm -0.03 (>= 0.50); claims 4wk avg 193k, +0% vs 52w low (>= +20%); the path to deep, recession-type falls)
-    Curve inverted status: OFF  (10y-3m 5d avg +0.70pp (ON < 0); classic late-cycle warning)
-    Volatility stress status: OFF  (VIX 21.7 vs VIX3M 22.5 (ON = above for 3 closes); panic-level stress)
-    Oil shock status: OFF  (WTI 1m avg $85, +43% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
+    Curve inverted status: OFF  (10y-3m 5d avg +0.71pp (ON < 0); classic late-cycle warning)
+    Volatility stress status: OFF  (VIX 23.3 vs VIX3M 23.8 (ON = above for 3 closes); panic-level stress)
+    Oil shock status: OFF  (WTI 1m avg $84, +42% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
   Live Tracking  [Reactor Core C model vs LF Global Index, since 2026-12-01 close]
-    Reactor Core C : +0.2%  (max drawdown -1.0%, rebalances 0)
+    Reactor Core C : +0.1%  (max drawdown -1.2%, rebalances 0)
     LF Global Index: -0.3%  (max drawdown -1.2%)
-    Difference     : +0.6% pp  (ahead; through 2026-12-07)
-    Your account   : +0.2%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-04, Eli Lilly 2026-12-04, Gold 2026-12-07, LF Global Index 2026-12-04, Visa 2026-12-04
+    Difference     : +0.4% pp  (ahead; through 2026-12-07)
+    Your account   : -0.0%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
+    Last bars      : Broadcom 2026-12-07, Eli Lilly 2026-12-07, Gold 2026-12-07, LF Global Index 2026-12-04, Visa 2026-12-07
     Note           : model at target weights (no contributions, cash 0%); not the account balance
 
 ==============================================================
-  Regime check (2026-12-04): RY=HIGH  BAA=TIGHT  -- no confirmed flip (window=3d)
+  Regime check (2026-12-07): RY=HIGH  BAA=TIGHT  -- no confirmed flip (window=3d)
 Building regime labels ...
   Conditions    : {'ry_regime': 'HIGH', 'baa10y_regime': 'TIGHT'}
-  Matched dates : 1443  (2004-05-07 - 2026-12-04)  MODERATE
+  Matched dates : 1424  (2004-05-07 - 2026-12-07)  MODERATE
 
 Computing capped 252d distributions for 51 candidates ...
   SNDK      hist=2yr  (below min 10yr, skipped)
   PLTR      hist=6yr  (below min 10yr, skipped)
-  LITE      N= 620  mu= +50.2%  sigma= 61.0%  hist=11yr  [SINGLE]
+  LITE      N= 613  mu= +20.9%  sigma= 58.8%  hist=11yr  [SINGLE]
   HOOD      hist=5yr  (below min 10yr, skipped)
   APP       hist=6yr  (below min 10yr, skipped)
   GEV       hist=3yr  (below min 10yr, skipped)
   CVNA      hist=10yr  (below min 10yr, skipped)
-  HWM       N= 620  mu= +22.0%  sigma= 20.8%  hist=10yr  [SINGLE]
+  HWM       N= 613  mu= +10.3%  sigma= 14.2%  hist=10yr  [SINGLE]
   VRT       hist=8yr  (below min 10yr, skipped)
-  AVGO      N= 620  mu= +26.0%  sigma= 34.1%  hist=17yr  [SINGLE]
-  TRGP      N= 620  mu=  +4.0%  sigma= 16.2%  hist=16yr  [SINGLE]
-  DELL      N= 620  mu=  +5.1%  sigma= 18.8%  hist=10yr  [SINGLE]
-  IBKR      N= 729  mu=  +6.4%  sigma= 18.7%  hist=20yr  [THIN]
-  STLD      N=1238  mu= +16.1%  sigma= 30.2%  hist=27yr  [MODERATE]
-  VST       N= 620  mu= +12.4%  sigma= 22.4%  hist=10yr  [SINGLE]
-  PWR       N=1238  mu= +20.4%  sigma= 27.5%  hist=27yr  [MODERATE]
-  NRG       N=1238  mu= +22.8%  sigma= 28.1%  hist=23yr  [MODERATE]
-  ANET      N= 620  mu= +21.2%  sigma= 25.6%  hist=12yr  [SINGLE]
+  AVGO      N= 613  mu=  +5.4%  sigma= 24.2%  hist=17yr  [SINGLE]
+  TRGP      N= 613  mu=  +3.8%  sigma= 15.6%  hist=16yr  [SINGLE]
+  DELL      N= 613  mu=  -8.1%  sigma= 20.9%  hist=10yr  [SINGLE]
+  IBKR      N= 719  mu=  -3.2%  sigma= 14.5%  hist=20yr  [THIN]
+  STLD      N=1218  mu= +14.2%  sigma= 31.6%  hist=27yr  [MODERATE]
+  VST       N= 613  mu=  -0.8%  sigma= 22.5%  hist=10yr  [SINGLE]
+  PWR       N=1218  mu= +16.0%  sigma= 30.0%  hist=27yr  [MODERATE]
+  NRG       N=1218  mu= +16.1%  sigma= 27.2%  hist=23yr  [MODERATE]
+  ANET      N= 613  mu=  +4.3%  sigma= 28.4%  hist=12yr  [SINGLE]
   CF        excluded (see EXCLUDE_TICKERS)
-  DECK      N=1238  mu= +31.4%  sigma= 53.6%  hist=27yr  [MODERATE]
-  CIEN      N=1238  mu= +21.2%  sigma= 27.4%  hist=27yr  [MODERATE]
-  WDC       N=1238  mu= +21.7%  sigma= 38.8%  hist=27yr  [MODERATE]
-  BKNG      N=1238  mu= +34.1%  sigma= 48.6%  hist=27yr  [MODERATE]
+  DECK      N=1218  mu= +31.1%  sigma= 55.0%  hist=27yr  [MODERATE]
+  BKNG      N=1218  mu= +31.7%  sigma= 50.6%  hist=27yr  [MODERATE]
+  CIEN      N=1218  mu= +11.9%  sigma= 26.3%  hist=27yr  [MODERATE]
+  WDC       N=1218  mu=  +7.8%  sigma= 32.6%  hist=27yr  [MODERATE]
   EXV1.DE   no data
-  CMI       N=1238  mu= +26.6%  sigma= 30.0%  hist=27yr  [MODERATE]
-  GM        N= 620  mu=  +7.5%  sigma= 13.0%  hist=16yr  [SINGLE]
+  CMI       N=1218  mu= +23.0%  sigma= 33.6%  hist=27yr  [MODERATE]
+  GM        N= 613  mu=  +1.3%  sigma= 14.3%  hist=16yr  [SINGLE]
   COHR      max_up=71%  (M&A / corporate event detected, skipped)
-  FTNT      N= 620  mu=  -9.7%  sigma= 10.6%  hist=17yr  [SINGLE]
-  GS        N=1238  mu= +12.2%  sigma= 24.0%  hist=27yr  [MODERATE]
-  CFG       N= 620  mu= +15.3%  sigma= 13.3%  hist=12yr  [SINGLE]
-  TPR       N=1238  mu= +19.0%  sigma= 31.0%  hist=26yr  [MODERATE]
+  FTNT      N= 613  mu=  -7.5%  sigma= 10.2%  hist=17yr  [SINGLE]
+  GS        N=1218  mu=  +7.5%  sigma= 24.8%  hist=27yr  [MODERATE]
+  CFG       N= 613  mu=  +7.3%  sigma= 19.1%  hist=12yr  [SINGLE]
+  TPR       N=1218  mu= +12.1%  sigma= 25.0%  hist=26yr  [MODERATE]
   PHAG.L    no data
-  NVDA      N=1238  mu= +24.2%  sigma= 32.4%  hist=27yr  [MODERATE]
+  NVDA      N=1218  mu= +18.9%  sigma= 35.6%  hist=27yr  [MODERATE]
   SSAB-B.ST  no data
+  RL        N=1218  mu= +10.4%  sigma= 26.5%  hist=27yr  [MODERATE]
   ABB.ST    no data
-  RL        N=1238  mu= +15.7%  sigma= 26.4%  hist=27yr  [MODERATE]
   FOXA      hist=8yr  (below min 10yr, skipped)
   CEG       hist=5yr  (below min 10yr, skipped)
-  GRMN      N=1238  mu= +31.5%  sigma= 31.9%  hist=26yr  [MODERATE]
-  FIX       N=1238  mu= +20.4%  sigma= 27.4%  hist=27yr  [MODERATE]
+  GRMN      N=1218  mu= +28.9%  sigma= 34.4%  hist=26yr  [MODERATE]
+  FIX       N=1218  mu= +10.0%  sigma= 22.6%  hist=27yr  [MODERATE]
   FOX       hist=8yr  (below min 10yr, skipped)
-  APH       N=1238  mu= +17.2%  sigma= 24.2%  hist=27yr  [MODERATE]
-  FCX       N=1238  mu= +16.6%  sigma= 22.9%  hist=27yr  [MODERATE]
-  MPWR      N=1230  mu= +20.2%  sigma= 32.3%  hist=22yr  [MODERATE]
+  FCX       N=1218  mu= +12.4%  sigma= 26.3%  hist=27yr  [MODERATE]
+  APH       N=1218  mu=  +9.4%  sigma= 19.9%  hist=27yr  [MODERATE]
+  MPWR      N=1213  mu= +14.2%  sigma= 34.2%  hist=22yr  [MODERATE]
   TEL2-B.ST  no data
-  EME       N=1238  mu= +17.2%  sigma= 25.9%  hist=27yr  [MODERATE]
-  Q         hist=1yr  (below min 10yr, skipped)
-  SI_F      N=1238  mu= +13.3%  sigma= 20.9%  hist=26yr  [MODERATE]
+  EME       N=1218  mu= +10.8%  sigma= 26.8%  hist=27yr  [MODERATE]
+  PM        N= 613  mu=  +8.9%  sigma= 12.1%  hist=19yr  [SINGLE]
+  SI_F      N=1218  mu=  +8.8%  sigma= 20.0%  hist=26yr  [MODERATE]
   4GLD.DE   no data
-  PM        N= 620  mu= +10.6%  sigma= 13.7%  hist=19yr  [SINGLE]
-  GC_F      N=1238  mu= +10.4%  sigma= 10.8%  hist=26yr  [MODERATE]
+  PPFB.DE   no data
+  GC_F      N=1218  mu=  +7.8%  sigma=  8.0%  hist=26yr  [MODERATE]
 
-Cross-sectional prior mu : +18.2%  (shrinkage target)
+Cross-sectional prior mu : +10.8%  (shrinkage target)
 Shrinkage lambda         : 100  (asset needs N>>100 to be fully trusted)
 
 Optimizing (50 restarts, 32 candidates) ...
@@ -293,20 +296,20 @@ Optimizing (50 restarts, 32 candidates) ...
 PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
 ========================================================================
   Universe       : top 50 screen candidates + GC_F
-  Matched dates  : 1443  MODERATE
-  Shrinkage      : lambda=100  prior=+18.2%
+  Matched dates  : 1424  MODERATE
+  Shrinkage      : lambda=100  prior=+10.8%
 
   Ticker     Weight   mu(raw)   mu(shr)    sigma      N   Hist       Div
   -----------------------------------------------------------------
-  GRMN        32.3%    +31.5%    +30.5%    31.9%   1238    26yr  MODERATE
-  LITE        27.9%    +50.2%    +37.6%    61.0%    620    11yr    SINGLE
-  BKNG        23.9%    +34.1%    +32.9%    48.6%   1238    27yr  MODERATE
-  DECK        10.9%    +31.4%    +30.4%    53.6%   1238    27yr  MODERATE
-  GC_F         5.0%    +10.4%    +11.0%    10.8%   1238    26yr  MODERATE  [gold]
+  GRMN        35.0%    +28.9%    +27.6%    34.4%   1218    26yr  MODERATE
+  BKNG        32.3%    +31.7%    +30.1%    50.6%   1218    27yr  MODERATE
+  DECK        25.7%    +31.1%    +29.6%    55.0%   1218    27yr  MODERATE
+  GC_F         5.0%     +7.8%     +8.0%     8.0%   1218    26yr  MODERATE  [gold]
+  CMI          2.0%    +23.0%    +22.0%    33.6%   1218    27yr  MODERATE
 
   Active positions   : 5  (weight >= 1%)
-  Equal-weight g(w)  : +18.5%  (benchmark)
-  Optimized g(w)     : +29.3%
+  Equal-weight g(w)  : +11.5%  (benchmark)
+  Optimized g(w)     : +24.7%
 
   WARNING: only 5 active positions — below recommended minimum of 6.
   Consider reducing MAX_W or increasing N_CANDIDATES.
@@ -314,19 +317,19 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2026-12-07
+AVGO peer valuation snapshot -- 2026-12-08
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
-MU          $675.19    $75.51   $204.91      2.71x        +171%     3.29x      0.02
-AMD         $428.99     $6.65    $17.61      2.65x        +165%    24.37x      0.15
-MRVL        $147.66     $4.07     $8.65      2.13x        +113%    17.06x      0.15
-NVDA        $129.96     $8.39    $16.61      1.98x         +98%     7.83x      0.08
-AVGO*       $310.29     $9.76    $19.27      1.97x         +97%    16.10x      0.17
-ASML      $1,333.55    $33.89    $56.98      1.68x         +68%    23.40x      0.34
-ANET        $191.99     $3.91     $6.04      1.54x         +54%    31.80x      0.58
-TSM         $342.72    $15.54    $23.42      1.51x         +51%    14.64x      0.29
-QCOM        $156.46    $10.53    $12.14      1.15x         +15%    12.88x      0.84
+MU          $678.12    $75.51   $204.91      2.71x        +171%     3.31x      0.02
+AMD         $428.69     $6.65    $17.61      2.65x        +165%    24.35x      0.15
+MRVL        $146.71     $4.07     $8.65      2.13x        +113%    16.95x      0.15
+NVDA        $130.87     $8.39    $16.61      1.98x         +98%     7.88x      0.08
+AVGO*       $310.22     $9.76    $19.27      1.97x         +97%    16.10x      0.17
+ASML      $1,333.57    $33.89    $56.98      1.68x         +68%    23.40x      0.34
+ANET        $191.20     $3.91     $6.04      1.54x         +54%    31.67x      0.58
+TSM         $340.80    $15.54    $23.42      1.51x         +51%    14.55x      0.29
+QCOM        $155.93    $10.53    $12.14      1.15x         +15%    12.84x      0.84
 
 * = AVGO
 
@@ -338,13 +341,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         24.37x       --    42
-ANET        31.80x       --    42
+AMD         24.35x       --    42
+ANET        31.67x       --    42
 ASML        23.40x       --    42
 AVGO        16.10x       --    42
-MRVL        17.06x       --    42
-MU           3.29x       --    42
-NVDA         7.83x       --    42
-QCOM        12.88x       --    42
-TSM         14.64x       --    42
+MRVL        16.95x       --    42
+MU           3.31x       --    42
+NVDA         7.88x       --    42
+QCOM        12.84x       --    42
+TSM         14.55x       --    42
   accruing -- 42/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
