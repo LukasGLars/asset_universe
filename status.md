@@ -3,7 +3,7 @@ ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT
 ==============================================================================
 Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 ------------------------------------------------------------------------------
-  Gold                     141     756 kr   106,559 kr   9.4%  10.0%   -0.6%
+  Gold                     141     756 kr   106,543 kr   9.4%  10.0%   -0.6%
   Silver                     -     423 kr         0 kr   0.0%   0.0%   +0.0%
   Eli Lilly                 19  14,699 kr   279,274 kr  24.7%  25.0%   -0.3%
   Walmart                    -   1,304 kr         0 kr   0.0%   0.0%   +0.0%
@@ -15,13 +15,13 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
   Spiltan Räntefond     738.53     153 kr   113,194 kr  10.0%   0.0%  +10.0%
   War Chest                  -     manual        19 kr   0.0%   0.0%   +0.0%
   Reactor Core Cash          -     manual   102,948 kr   9.1%  10.0%   -0.9%
-  Virtune Bitcoin            -      79 kr         0 kr   0.0%   0.0%   +0.0%
-  Virtune Staked ETH         -      35 kr         0 kr   0.0%   0.0%   +0.0%
-  LF Global Index       419.65     609 kr   255,407 kr  22.6%  25.0%   -2.4%
+  Virtune Bitcoin            -      85 kr         0 kr   0.0%   0.0%   +0.0%
+  Virtune Staked ETH         -      36 kr         0 kr   0.0%   0.0%   +0.0%
+  LF Global Index       419.65     612 kr   256,708 kr  22.7%  25.0%   -2.3%
 ------------------------------------------------------------------------------
-  TPV                                        1,128,663 kr
-    Reactor Core            760,043 kr  (67.3%)   target 65.0%  drift +2.3%
-    Global Index            255,407 kr  (22.6%)   target 25.0%  drift -2.4%
+  TPV                                        1,129,948 kr
+    Reactor Core            760,027 kr  (67.3%)   target 65.0%  drift +2.3%
+    Global Index            256,708 kr  (22.7%)   target 25.0%  drift -2.3%
     Home Base               113,194 kr  (10.0%)   target 10.0%  drift +0.0%
     Crypto Sleeve                 0 kr  ( 0.0%)   target  0.0%  drift +0.0%
     War Chest                    19 kr  ( 0.0%)   target  0.0%  drift +0.0%
@@ -30,26 +30,26 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 FI@50 PACE TRACKER
 ==============================================================
   Start  (2025-07-21)  :       925,983 kr
-  Now                     :     1,128,663 kr
+  Now                     :     1,129,948 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
   Trigger now             :    16,452,248 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
-  AWAR (trailing)         :  +15.4%
+  AWAR (trailing)         :  +15.5%
   Required CAGR           :  +25.4%
-  Status                  :  BEHIND  (-10.0% margin)
+  Status                  :  BEHIND  (-9.9% margin)
 
-  Projected @ AWAR        :     8,368,807 kr
-  vs target               :   -12,429,647 kr  (deficit)
+  Projected @ AWAR        :     8,449,670 kr
+  vs target               :   -12,348,784 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,073,142 kr       ~2056
-  Conservative   +15%       8,095,111 kr       ~2046
-  Base           +20%      12,816,211 kr       ~2042
-  Current AWAR   +15%       8,368,807 kr       ~2046
-  Bull           +30%      31,115,927 kr       ~2037
+  Bear           +10%       5,077,113 kr       ~2056
+  Conservative   +15%       8,101,833 kr       ~2046
+  Base           +20%      12,827,335 kr       ~2042
+  Current AWAR   +15%       8,449,670 kr       ~2046
+  Bull           +30%      31,144,619 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -171,7 +171,7 @@ TACTICAL RULES
   Opportunistic Sleeve
     Status         : CLOSED (0/1 position)
     Best candidate : none eligible today (either no ENTER survivors, or all failed the pre-entry tripwire or execution-drift gate)
-    Basket-crash   : COHR (Coherent Corp.)  $230.50  (sector Technology, -13.3% 5d, 2 peers crashing, drift +0.0%)
+    Basket-crash   : COHR (Coherent Corp.)  $230.50  (sector Technology, -13.3% 5d, 2 peers crashing, drift -1.9%)
     Plan           : buy near $230.50, flat 21d exit, NO stop until +8% gain then trails 8% (no floor before that -- riskier than the extension pathway)
     Open           : run_entry_screen.py --open COHR <fill_price> <shares> <capital_sek> --entry-type basket_crash
 
@@ -188,7 +188,7 @@ NEXT CONTRIBUTION
     Gap                          : +4.2%
     Gate                         : OPEN
     Note: not funded by contributions -- 
-    Denominator: 1,015,449 kr (6 positions carrying a target)
+    Denominator: 1,016,735 kr (6 positions carrying a target)
 
   Recession Mode  [Growth-Trend: S&P < 10m avg AND unemployment > 12m avg, month-end; ON shifts 20% LF Global Index -> cash]
     Recession mode status: OFF  (2026-11: S&P 733 vs 10m avg 731 [above]; unemployment 4.1% vs 12m avg 4.27% [not rising])
@@ -204,13 +204,13 @@ NEXT CONTRIBUTION
 
   Reactor Core Cash
     Balance        : 102,948 kr  (10.1% vs 10% target)
-    Above target   : 1,403 kr
+    Above target   : 1,275 kr
     Action         : deploy -> Visa
 
-  Crash Plan  [cash 102,948 kr; 3 tranches of 33,848 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 25%, Eli Lilly 28%, LF Global Index 38%]
+  Crash Plan  [cash 102,948 kr; 3 tranches of 33,891 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 25%, Eli Lilly 28%, LF Global Index 38%]
     Broadcom status: PAUSED  (5d -8.7%; no crash buys -- operator pause; resume: python crash_plan.py resume "Broadcom")
     Eli Lilly status: ARMED  (5d +3.4%, trigger -10%)
-    LF Global Index status: ARMED  (5d -0.8%, trigger -10%)
+    LF Global Index status: ARMED  (5d -1.0%, trigger -10%)
 
   Market Watch  [early warnings -- awareness only, no trade; crash plan, band and recession mode act]
     Trend break status: ON  (S&P 724 vs 200d avg 734 (-1.3%); ON = 3 closes in a row below; risk of a 10% drawdown ~4x normal in that state)
@@ -220,11 +220,11 @@ NEXT CONTRIBUTION
     Oil shock status: OFF  (WTI 1m avg $84, +42% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
   Live Tracking  [Reactor Core C model vs LF Global Index, since 2026-12-01 close]
-    Reactor Core C : -0.4%  (max drawdown -1.6%, rebalances 0)
-    LF Global Index: -1.5%  (max drawdown -2.3%)
-    Difference     : +1.2% pp  (ahead; through 2026-12-08)
-    Your account   : -0.4%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-08, Eli Lilly 2026-12-08, Gold 2026-12-08, LF Global Index 2026-12-07, Visa 2026-12-08
+    Reactor Core C : -0.2%  (max drawdown -1.5%, rebalances 0)
+    LF Global Index: -1.0%  (max drawdown -2.3%)
+    Difference     : +0.8% pp  (ahead; through 2026-12-09)
+    Your account   : -0.3%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
+    Last bars      : Broadcom 2026-12-08, Eli Lilly 2026-12-08, Gold 2026-12-09, LF Global Index 2026-12-08, Visa 2026-12-08
     Note           : model at target weights (no contributions, cash 0%); not the account balance
 
 ==============================================================
