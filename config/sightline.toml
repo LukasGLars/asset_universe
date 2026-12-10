@@ -32,8 +32,8 @@ eroding      = "YoY < 0 in any quarter, OR next quarter GUIDED below the same qu
 constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only, never an automatic re-buy"
 cadence      = "earnings release, ~5 weeks after fiscal quarter end"
 action       = "CUT: sell the full position"
-auto_last_accession = "0001730168-26-000076"
-auto_last_status = "already_recorded FY26Q3 (8-K 2026-09-02)"
+auto_last_accession = "0001730168-26-000089"
+auto_last_status = "parse_failed 8-K 2026-12-09 -- record manually"
 
 [[AVGO.readings]]
 quarter = "FY25Q1"
@@ -90,6 +90,10 @@ value   = 16
 [[AVGO.guides]]
 quarter = "FY26Q4"
 value   = 21.7
+
+[[AVGO.guides]]
+quarter = "FY27Q1"
+value   = 26
 
 [LLY]
 name         = "Eli Lilly"
