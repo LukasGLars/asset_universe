@@ -32,7 +32,7 @@ FI@50 PACE TRACKER
   Start  (2025-07-21)  :       925,983 kr
   Now                     :     1,147,748 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,454,032 kr
+  Trigger now             :    16,454,924 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
@@ -40,16 +40,16 @@ FI@50 PACE TRACKER
   Required CAGR           :  +25.3%
   Status                  :  BEHIND  (-8.6% margin)
 
-  Projected @ AWAR        :     9,576,853 kr
-  vs target               :   -11,221,601 kr  (deficit)
+  Projected @ AWAR        :     9,541,408 kr
+  vs target               :   -11,257,046 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,129,047 kr       ~2056
-  Conservative   +15%       8,188,266 kr       ~2046
-  Base           +20%      12,968,064 kr       ~2042
-  Current AWAR   +17%       9,576,853 kr       ~2044
-  Bull           +30%      31,496,356 kr       ~2037
+  Bear           +10%       5,127,510 kr       ~2056
+  Conservative   +15%       8,184,935 kr       ~2046
+  Base           +20%      12,961,394 kr       ~2042
+  Current AWAR   +17%       9,541,408 kr       ~2044
+  Bull           +30%      31,473,540 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -117,15 +117,15 @@ TACTICAL RULES
 
   AVGO Earnings Checkpoint
     Latest qtr EPS (actual vs est.): $3.91 vs $3.83  (+2.1% surprise)
-    TTM EPS (non-GAAP actual)  : $11.72
-    Forward EPS (+1yr est.)    : $30.70
-    Fwd/Trail ratio (normalized): 2.62x  (mid-pack vs. real AI/semi peers; corrected 2026-07-06 from a GAAP/non-GAAP mismatched 3.22x)
+    TTM EPS (non-GAAP actual)  : $13.14
+    Forward EPS (+1yr est.)    : $30.69
+    Fwd/Trail ratio (normalized): 2.34x  (mid-pack vs. real AI/semi peers; corrected 2026-07-06 from a GAAP/non-GAAP mismatched 3.22x)
     Revenue (latest qtr, actual): $29.59B  (TTM YoY: +48.7%)
     Next-qtr revenue consensus : $38.80B (implied YoY +100.9%)
     Next earnings  : 2027-03-03
     Reminder       : not_due
     Latest quarter : 2026-10-31
-    Beat streak    : 4
+    Beat streak    : 5
     Guidance trend : revising up  (+1yr estimate vs. 90 days ago)
 
   LLY Earnings Checkpoint
@@ -316,14 +316,14 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2026-12-11
+AVGO peer valuation snapshot -- 2026-12-12
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
 MU          $756.75    $75.51   $203.59      2.70x        +170%     3.72x      0.02
 AMD         $420.28     $6.65    $17.64      2.65x        +165%    23.83x      0.14
-AVGO*       $350.80    $11.72    $30.70      2.62x        +162%    11.43x      0.07
-MRVL        $148.86     $4.07     $8.66      2.13x        +113%    17.18x      0.15
+MRVL        $148.86     $3.65     $8.66      2.37x        +137%    17.18x      0.13
+AVGO*       $350.80    $13.14    $30.69      2.34x        +134%    11.43x      0.09
 NVDA        $127.53     $8.39    $16.65      1.98x         +98%     7.66x      0.08
 ASML      $1,313.11    $33.89    $56.98      1.68x         +68%    23.04x      0.34
 ANET        $189.56     $3.91     $6.04      1.54x         +54%    31.40x      0.58
@@ -332,9 +332,9 @@ QCOM        $155.65    $10.53    $12.14      1.15x         +15%    12.82x      0
 
 * = AVGO
 
-AVGO rank -- growth ratio (highest first): 3 of 9
+AVGO rank -- growth ratio (highest first): 4 of 9
 AVGO rank -- forward P/E (cheapest first): 3 of 9
-AVGO rank -- PEG(1y) (cheapest first)    : 2 of 9
+AVGO rank -- PEG(1y) (cheapest first)    : 3 of 9
 
 Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional 5-year estimate PEG ratios (including yfinance's own pegRatio field, deliberately not fetched here) normally use. MEMORY.md's 2026-07-06 entry recorded AVGO's PEG as 0.41 alongside a 19.4x forward P/E -- those two never reconciled on the same basis (19.4 / 139% implied growth = 0.14, not 0.41). PEG(1y) above is internally consistent but not comparable to that historical figure or to any 5-year PEG from elsewhere.
 
