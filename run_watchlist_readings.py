@@ -100,8 +100,7 @@ def main() -> None:
         print(f"| {t} | {r['as_of']} | {_pct(r['vs_ma50'])} | {_pct(r['r5'])} | "
               f"{_pct(r['r20'])} | {_pct(r['r63'])} | {_pct(r['rs20'])} | "
               f"{'yes' if r['crash5d'] else 'no'} | {_earnings(t)} |")
-    print("\nvs MA50 = price relative to its 50-day average. RS = 20-day return minus SPY's. "
-          "Defense names are not listed individually in the watchlist yet.")
+    print("\nvs MA50 = price relative to its 50-day average. RS = 20-day return minus SPY's.")
 
 
 if __name__ == "__main__":
