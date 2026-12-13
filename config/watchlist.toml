@@ -2,9 +2,10 @@
 #
 # Each entry drafts the five Sightline entry-test fields (a DISCLOSED
 # observable, eroding trigger, constructive trigger, cadence, action) so
-# that "can the five fields be written?" is answered per name. The triggers
-# are DRAFTS taken from the primer ("Applied AI and physical AI primer",
-# thesis-breaks-if lines) and are to be tightened before any use.
+# that "can the five fields be written?" is answered per name. Where sightline_ready = true the
+# fields follow the real Sightline rule (eroding = YoY < 0 on a disclosed
+# figure); where false, sightline_gap says why no such trigger exists, so
+# the name stays watch-only. Reading histories are not recorded yet.
 #
 # latest_growth and fwd_pe_approx are as of 2026-12-13, from the sources in the primer
 # (defense names: company Q3 2026 reports). Forward P/E is approximate or "not found".
@@ -24,11 +25,14 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 revenue +96%; US commercial +148%"
 fwd_pe_approx = "72-78 (approx)"
-observable = "US commercial revenue growth, YoY"
-eroding = "DRAFT: growth slows sharply for two quarters in a row"
-constructive = "DRAFT: growth holds or re-accelerates for two quarters"
+observable = "US commercial revenue, as reported each quarter"
+unit = "USD m"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [NOW]
 name = "ServiceNow"
@@ -41,7 +45,9 @@ observable = "Subscription revenue growth and AI annual contract value vs 2026 t
 eroding = "DRAFT: AI contract target missed, or total growth falls on fewer licences"
 constructive = "DRAFT: target met and subscription growth holds"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "AI contract value is only disclosed as a yearly target, not a quarterly figure"
 
 [APP]
 name = "AppLovin"
@@ -54,7 +60,9 @@ observable = "Revenue growth YoY and net margin"
 eroding = "DRAFT: growth falls well below management's ~30% long-term level, or data access cut off"
 constructive = "DRAFT: growth stays above ~30% with margin intact"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "no AI-specific disclosed figure; only total revenue"
 
 [ISRG]
 name = "Intuitive Surgical"
@@ -63,11 +71,14 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 revenue +22%, procedures about +15%"
 fwd_pe_approx = "34-38 (approx)"
-observable = "Procedure growth YoY"
-eroding = "DRAFT: procedure growth keeps slowing and price cuts are not offset by volume"
-constructive = "DRAFT: procedure growth stabilises or re-accelerates"
+observable = "Worldwide da Vinci procedures, as reported each quarter"
+unit = "count"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [TER]
 name = "Teradyne"
@@ -76,11 +87,14 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 revenue +70%; robotics +28% (about 7% of sales)"
 fwd_pe_approx = "19-23 (approx)"
-observable = "Robotics segment revenue growth YoY (about 7% of sales)"
-eroding = "DRAFT: robotics stops growing, or chip-testing weakness hides it"
-constructive = "DRAFT: robotics growth rises as a share of sales"
+observable = "Robotics segment revenue, as reported each quarter"
+unit = "USD m"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [SYM]
 name = "Symbotic"
@@ -93,7 +107,9 @@ observable = "Backlog and share of revenue from the largest customer (Walmart ~8
 eroding = "DRAFT: Walmart slows the rollout, or no other large customer grows"
 constructive = "DRAFT: a second large customer lifts backlog"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "the risk is customer concentration, not a YoY figure"
 
 ["6954.T"]
 name = "Fanuc"
@@ -106,7 +122,9 @@ observable = "Orders growth (Jul-Sep 2026 +49%, secondary source); AI share of i
 eroding = "DRAFT: orders turn down and AI features do not change that"
 constructive = "DRAFT: orders hold up and Fanuc quantifies the AI part"
 cadence = "earnings release, quarterly (Japan, yen)"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "AI share of orders is not disclosed"
 
 [ETN]
 name = "Eaton"
@@ -115,11 +133,14 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 sales +28% (organic +19%); data center revenue +65%"
 fwd_pe_approx = "not found"
-observable = "Data center revenue growth and electrical backlog growth, YoY"
-eroding = "DRAFT: data center orders stop growing, or orders fall below sales for several quarters"
-constructive = "DRAFT: backlog keeps growing with orders above sales"
+observable = "Data center revenue, as stated by management each quarter"
+unit = "USD m"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [CRCL]
 name = "Circle"
@@ -128,11 +149,14 @@ kind = "milestone"
 status = "watching"
 latest_growth = "Q1 2026 revenue +20% to $694m"
 fwd_pe_approx = "not found"
-observable = "USDC in circulation and revenue growth (Q1 2026: about $77bn, revenue $694m)"
-eroding = "DRAFT: agent payments stay negligible and rate cuts shrink reserve income"
-constructive = "DRAFT: circulation and on-chain volume keep growing as rates fall"
+observable = "USDC in circulation at quarter end, as reported"
+unit = "USD bn"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [COIN]
 name = "Coinbase"
@@ -145,7 +169,9 @@ observable = "Average USDC held in its products, and x402 protocol volume"
 eroding = "DRAFT: trading revenue keeps falling and stablecoin income does not replace it"
 constructive = "DRAFT: stablecoin revenue offsets trading revenue"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "no disclosed agentic or stablecoin-specific quarterly figure to trigger on"
 
 [PYPL]
 name = "PayPal"
@@ -158,7 +184,9 @@ observable = "Agentic Commerce Services adoption (small part of the business)"
 eroding = "DRAFT: agents route around its checkout instead of through it"
 constructive = "DRAFT: agent payments flow through its network and are disclosed"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "agentic payments are not broken out"
 
 [IONQ]
 name = "IonQ"
@@ -171,7 +199,9 @@ observable = "Revenue vs guidance ($505-515m this year), cash burn and share iss
 eroding = "DRAFT: guidance missed or funding relies on repeated share sales"
 constructive = "DRAFT: revenue beats guidance while dilution slows"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "no disclosed figure that tests the quantum thesis (revenue only)"
 
 [IBM]
 name = "IBM"
@@ -184,7 +214,9 @@ observable = "Progress against its published quantum roadmap (fault-tolerant mac
 eroding = "DRAFT: roadmap milestones slip"
 constructive = "DRAFT: milestones are met on schedule"
 cadence = "roadmap announcements and earnings, quarterly"
-action = "none until entry test is run"
+action = "none: watch only"
+sightline_ready = false
+sightline_gap = "quantum is not broken out"
 
 [RHM_DE]
 ticker = "RHM.DE"
@@ -194,11 +226,14 @@ kind = "earnings"
 status = "watching"
 latest_growth = "9M 2026 sales +38% to EUR 8.4bn; Rheinmetall Backlog EUR 78.0bn (EUR 56.7bn a year earlier)"
 fwd_pe_approx = "not found"
-observable = "Backlog and sales vs full-year guidance (guidance cut Nov 2026 to about EUR 13.2bn sales)"
-eroding = "DRAFT: guidance cut again, or backlog does not convert to sales and cash (operating free cash flow was -EUR 1.7bn in 9M)"
-constructive = "DRAFT: sales on guidance and working capital reverses in Q4"
+observable = "Rheinmetall Backlog at quarter end, as reported"
+unit = "EUR bn"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "quarterly statement"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [SAAB_B_ST]
 ticker = "SAAB-B.ST"
@@ -208,11 +243,14 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 sales +30.6% organic; backlog SEK 364.2bn (+80%); order bookings SEK 65.8bn, book-to-bill 3.2"
 fwd_pe_approx = "not found"
-observable = "Order backlog and organic sales growth vs the ~22% medium-term target"
-eroding = "DRAFT: book-to-bill below 1 for several quarters, or organic growth falls below ~22%"
-constructive = "DRAFT: backlog keeps converting at 20%+ organic growth"
+observable = "Order backlog at quarter end, as reported"
+unit = "SEK bn"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "quarterly interim report"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [KTOS]
 name = "Kratos"
@@ -221,11 +259,14 @@ kind = "milestone"
 status = "watching"
 latest_growth = "Q3 2026 revenue +35.7% (23.2% organic) to $471.8m; backlog $2.65bn, book-to-bill 2.2"
 fwd_pe_approx = "not found"
-observable = "Backlog, book-to-bill and revenue vs guidance ($1.78-1.81bn 2026; $2.1-2.2bn initial 2027)"
-eroding = "DRAFT: book-to-bill below 1, or drone ramp delays (Unmanned Systems revenue fell 14.4% in Q3)"
-constructive = "DRAFT: drone and engine ramp lifts unmanned revenue and margins"
+observable = "Consolidated backlog at quarter end, as reported"
+unit = "USD bn"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
 
 [LMT]
 name = "Lockheed Martin"
@@ -234,8 +275,11 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 sales +11% to $20.7bn; record backlog $292bn; 2026 EPS guide $30.35-30.75"
 fwd_pe_approx = "not found"
-observable = "Backlog and sales growth; 2026 guidance"
-eroding = "DRAFT: Congress funds well below the request, or F-35 Lot 20 funding stays unresolved (company flags it as a risk)"
-constructive = "DRAFT: backlog converts to sales and guidance is raised again"
+observable = "Backlog at quarter end, as reported"
+unit = "USD bn"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none until entry test is run"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings = "not recorded yet"
