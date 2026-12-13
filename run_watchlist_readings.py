@@ -82,7 +82,7 @@ def _earnings(ticker: str) -> str:
 
 def main() -> None:
     cfg = tomllib.loads(WATCHLIST.read_text(encoding="utf-8"))
-    tickers = [t for t, v in cfg.items() if isinstance(v, dict) and "theme" in v]
+    tickers = [v.get("ticker", t) for t, v in cfg.items() if isinstance(v, dict) and "theme" in v]
     data_dir = config.raw_data_dir()
     spy = _find(data_dir, "SPY")
     if spy is None:
