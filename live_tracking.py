@@ -8,7 +8,10 @@ targets from config/portfolio.toml, starting at the adoption-day close,
 rebalanced to target by the same rule as the live system (any leg more than
 REBAL_BAND from target, or above its max_weight cap). Cash earns 0%.
 
-Benchmark: LF Global Index NAV (the MSCI World tracker held in the account).
+Benchmark: URTH (iShares MSCI World ETF), dividend-adjusted, in SEK. It also
+prices the model's LF Global Index leg: the LF NAV publishes a day late and so
+misses the latest session, while URTH closes with AVGO and LLY. It is a proxy:
+fees and pricing time differ from the LF fund actually held.
 
 Every input's last bar date is printed, and an input lagging the newest bar by
 more than STALE_DAYS is flagged STALE (CLAUDE.md: a live number is only as
@@ -19,7 +22,9 @@ from __future__ import annotations
 import pandas as pd
 
 START = "2026-12-01"          # structure C adopted (PR #143), model starts at this close
-BENCH = "LF Global Index"
+BENCH = "MSCI World URTH"
+PROXY = {"category": "benchmark", "ticker": "URTH", "currency": "USD"}
+PROXIED_LEG = "LF Global Index"    # model leg priced with PROXY instead of its NAV
 STALE_DAYS = 4                # calendar days behind the newest input bar
 
 

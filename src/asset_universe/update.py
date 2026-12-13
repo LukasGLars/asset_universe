@@ -30,6 +30,7 @@ CATEGORIES = {
     "volatility":   "volatility",
     "crypto":       "crypto",
     "avanza":       "avanza",
+    "benchmark":    "benchmark",
 }
 
 # 5-minute buffer past NYSE's 4:00pm ET close.
@@ -85,7 +86,10 @@ def run(dry: bool = False) -> None:
 
         for ticker in tickers:
             path = reader.ticker_path(data_dir, category, ticker)
-            fetch_start = _next_fetch_start(path, start)
+            # The benchmark is refetched in full: its dividend-adjusted history
+            # is restated at every ex-date, which appending would never pick up.
+            fetch_start = (start if category == "benchmark"
+                           else _next_fetch_start(path, start))
 
             # Avanza re-serves a dated history every run and the overlap is
             # replaced (see download/avanza.py): never skip it as up-to-date,
@@ -103,7 +107,7 @@ def run(dry: bool = False) -> None:
                       else yf_dl.fetch(ticker, fetch_start, yf_fetch_end))
                 if df is None or df.empty:
                     print(f"  {ticker:<16} no data returned")
-                elif category == "avanza":
+                elif category in ("avanza", "benchmark"):
                     n = writer.write_replacing(path, df)
                     print(f"  {ticker:<16} {len(df)} dated rows refreshed ({n:+d} net)")
                 else:

@@ -1056,10 +1056,12 @@ try:
     _lt_pos = {p["name"]: p for p in _pf_cfg["positions"]}
     _lt_px, _lt_last = {}, {}
     for _n in _base_targets:
-        _p = _lt_pos[_n]
+        _p = _lt.PROXY if _n == _lt.PROXIED_LEG else _lt_pos[_n]
         if _p.get("ticker") and _p.get("category"):
             _lt_px[_n] = _sek(_p)
             _lt_last[_n] = _lt_px[_n].index[-1]
+    _lt_bench = _sek(_lt.PROXY)
+    _lt_last[_lt.BENCH] = _lt_bench.index[-1]
     _lt_frame = pd.DataFrame(_lt_px)
     _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _base_targets, _lt_band,
                                    {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"]
@@ -1074,7 +1076,7 @@ try:
     except Exception as _lt_e:
         _lt_acct = f"    Your account   : [unavailable — {_lt_e}]"
     print()
-    print("\n".join(_lt.format_lines(_lt_nav, _lt_px[_lt.BENCH], _lt_last, _lt_n, account=_lt_acct)))
+    print("\n".join(_lt.format_lines(_lt_nav, _lt_bench, _lt_last, _lt_n, account=_lt_acct)))
 except Exception as _e:
     print(f"\n  Live Tracking : [unavailable — {_e}]")
 

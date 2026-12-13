@@ -47,7 +47,7 @@ def test_format_reports_difference_and_flags_stale_inputs():
     idx = pd.bdate_range("2026-12-01", periods=3)
     nav = pd.Series([100, 102, 104], index=idx)
     bench = pd.Series([200, 201, 202], index=idx)
-    last = {"A": idx[-1], "LF Global Index": idx[-1], "B": pd.Timestamp("2026-11-20")}
+    last = {"A": idx[-1], lt.BENCH: idx[-1], "B": pd.Timestamp("2026-11-20")}
     text = "\n".join(lt.format_lines(nav, bench, last, 0))
     assert "Reactor Core C : +4.0%" in text and "+1.0%" in text and "+3.0% pp" in text and "ahead" in text
     assert "STALE          : B" in text
@@ -66,7 +66,7 @@ def test_live_targets_have_prices_except_cash():
     held = [p for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0]
     unpriced = [p["name"] for p in held if not (p.get("ticker") and p.get("category"))]
     assert unpriced == ["Reactor Core Cash"]
-    assert lt.BENCH in {p["name"] for p in held}
+    assert lt.PROXIED_LEG in {p["name"] for p in held}
 
 
 def test_all_index_model_equals_the_benchmark_with_a_lagging_nav():
@@ -76,7 +76,7 @@ def test_all_index_model_equals_the_benchmark_with_a_lagging_nav():
     lf = pd.Series([100.0, np.nan, 103.0, 101.0, 106.0], index=idx).dropna()
     nav, _ = lt.model_nav(pd.DataFrame({"LF Global Index": lf}), {"LF Global Index": 1.0}, band=0.10)
     text = "\n".join(lt.format_lines(nav, lf, {"LF Global Index": lf.index[-1]}, 0))
-    assert "Reactor Core C : +6.0%" in text and "LF Global Index: +6.0%" in text and "+0.0% pp" in text
+    assert "Reactor Core C : +6.0%" in text and f"{lt.BENCH}: +6.0%" in text and "+0.0% pp" in text
 
 
 # ── actual account return ────────────────────────────────────────────────────

@@ -1,0 +1,164 @@
+# Watchlist -- candidates being studied, NOT holdings and NOT recommendations.
+#
+# Each entry drafts the five Sightline entry-test fields (a DISCLOSED
+# observable, eroding trigger, constructive trigger, cadence, action) so
+# that "can the five fields be written?" is answered per name. The triggers
+# are DRAFTS taken from the primer ("Applied AI and physical AI primer",
+# thesis-breaks-if lines) and are to be tightened before any use.
+#
+# status = "watching" for every entry. No verdicts yet: nothing here has
+# passed or failed the entry test, and sightline.py does not read this file.
+# Sources for each figure live in the primer doc.
+#
+# kind: "earnings" = valued on profits (check the five post-earnings
+# questions); "milestone" = early theme, check volumes, cash burn and
+# customer concentration instead.
+
+[PLTR]
+name = "Palantir"
+theme = "applied_ai"
+kind = "earnings"
+status = "watching"
+observable = "US commercial revenue growth, YoY"
+eroding = "DRAFT: growth slows sharply for two quarters in a row"
+constructive = "DRAFT: growth holds or re-accelerates for two quarters"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[NOW]
+name = "ServiceNow"
+theme = "applied_ai"
+kind = "earnings"
+status = "watching"
+observable = "Subscription revenue growth and AI annual contract value vs 2026 target"
+eroding = "DRAFT: AI contract target missed, or total growth falls on fewer licences"
+constructive = "DRAFT: target met and subscription growth holds"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[APP]
+name = "AppLovin"
+theme = "applied_ai"
+kind = "earnings"
+status = "watching"
+observable = "Revenue growth YoY and net margin"
+eroding = "DRAFT: growth falls well below management's ~30% long-term level, or data access cut off"
+constructive = "DRAFT: growth stays above ~30% with margin intact"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[ISRG]
+name = "Intuitive Surgical"
+theme = "physical_ai"
+kind = "earnings"
+status = "watching"
+observable = "Procedure growth YoY"
+eroding = "DRAFT: procedure growth keeps slowing and price cuts are not offset by volume"
+constructive = "DRAFT: procedure growth stabilises or re-accelerates"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[TER]
+name = "Teradyne"
+theme = "physical_ai"
+kind = "earnings"
+status = "watching"
+observable = "Robotics segment revenue growth YoY (about 7% of sales)"
+eroding = "DRAFT: robotics stops growing, or chip-testing weakness hides it"
+constructive = "DRAFT: robotics growth rises as a share of sales"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[SYM]
+name = "Symbotic"
+theme = "physical_ai"
+kind = "milestone"
+status = "watching"
+observable = "Backlog and share of revenue from the largest customer (Walmart ~87% of revenue)"
+eroding = "DRAFT: Walmart slows the rollout, or no other large customer grows"
+constructive = "DRAFT: a second large customer lifts backlog"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+["6954.T"]
+name = "Fanuc"
+theme = "physical_ai"
+kind = "milestone"
+status = "watching"
+observable = "Orders growth (Jul-Sep 2026 +49%, secondary source); AI share of it unproven"
+eroding = "DRAFT: orders turn down and AI features do not change that"
+constructive = "DRAFT: orders hold up and Fanuc quantifies the AI part"
+cadence = "earnings release, quarterly (Japan, yen)"
+action = "none until entry test is run"
+
+[ETN]
+name = "Eaton"
+theme = "ai_power"
+kind = "earnings"
+status = "watching"
+observable = "Data center revenue growth and electrical backlog growth, YoY"
+eroding = "DRAFT: data center orders stop growing, or orders fall below sales for several quarters"
+constructive = "DRAFT: backlog keeps growing with orders above sales"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[CRCL]
+name = "Circle"
+theme = "stablecoin_agentic"
+kind = "milestone"
+status = "watching"
+observable = "USDC in circulation and revenue growth (Q1 2026: about $77bn, revenue $694m)"
+eroding = "DRAFT: agent payments stay negligible and rate cuts shrink reserve income"
+constructive = "DRAFT: circulation and on-chain volume keep growing as rates fall"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[COIN]
+name = "Coinbase"
+theme = "stablecoin_agentic"
+kind = "milestone"
+status = "watching"
+observable = "Average USDC held in its products, and x402 protocol volume"
+eroding = "DRAFT: trading revenue keeps falling and stablecoin income does not replace it"
+constructive = "DRAFT: stablecoin revenue offsets trading revenue"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[PYPL]
+name = "PayPal"
+theme = "stablecoin_agentic"
+kind = "milestone"
+status = "watching"
+observable = "Agentic Commerce Services adoption (small part of the business)"
+eroding = "DRAFT: agents route around its checkout instead of through it"
+constructive = "DRAFT: agent payments flow through its network and are disclosed"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[IONQ]
+name = "IonQ"
+theme = "quantum"
+kind = "milestone"
+status = "watching"
+observable = "Revenue vs guidance ($505-515m this year), cash burn and share issuance"
+eroding = "DRAFT: guidance missed or funding relies on repeated share sales"
+constructive = "DRAFT: revenue beats guidance while dilution slows"
+cadence = "earnings release, quarterly"
+action = "none until entry test is run"
+
+[IBM]
+name = "IBM"
+theme = "quantum"
+kind = "milestone"
+status = "watching"
+observable = "Progress against its published quantum roadmap (fault-tolerant machine by 2029)"
+eroding = "DRAFT: roadmap milestones slip"
+constructive = "DRAFT: milestones are met on schedule"
+cadence = "roadmap announcements and earnings, quarterly"
+action = "none until entry test is run"
+
+[defense_themes]
+# Defense is not one name. Names to study first: Rheinmetall (ammunition, land
+# systems), Saab, Kratos (unmanned), Lockheed Martin. Observable to draft per
+# name: order backlog growth and budget passed vs requested ($1.5tn ask for 2027).
+status = "watching"
