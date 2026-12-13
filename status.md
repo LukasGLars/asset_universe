@@ -32,24 +32,24 @@ FI@50 PACE TRACKER
   Start  (2025-07-21)  :       925,983 kr
   Now                     :     1,147,748 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,454,924 kr
+  Trigger now             :    16,455,817 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
-  AWAR (trailing)         :  +16.7%
+  AWAR (trailing)         :  +16.6%
   Required CAGR           :  +25.3%
-  Status                  :  BEHIND  (-8.6% margin)
+  Status                  :  BEHIND  (-8.7% margin)
 
-  Projected @ AWAR        :     9,541,408 kr
-  vs target               :   -11,257,046 kr  (deficit)
+  Projected @ AWAR        :     9,506,236 kr
+  vs target               :   -11,292,218 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,127,510 kr       ~2056
-  Conservative   +15%       8,184,935 kr       ~2046
-  Base           +20%      12,961,394 kr       ~2042
-  Current AWAR   +17%       9,541,408 kr       ~2044
-  Bull           +30%      31,473,540 kr       ~2037
+  Bear           +10%       5,125,975 kr       ~2056
+  Conservative   +15%       8,181,606 kr       ~2046
+  Base           +20%      12,954,727 kr       ~2042
+  Current AWAR   +17%       9,506,236 kr       ~2044
+  Bull           +30%      31,450,742 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -219,12 +219,12 @@ NEXT CONTRIBUTION
     Volatility stress status: OFF  (VIX 23.2 vs VIX3M 24.2 (ON = above for 3 closes); panic-level stress)
     Oil shock status: OFF  (WTI 1m avg $83, +41% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
-  Live Tracking  [Reactor Core C model vs LF Global Index, since 2026-12-01 close]
-    Reactor Core C : +1.4%  (max drawdown -1.5%, rebalances 0)
-    LF Global Index: -2.6%  (max drawdown -3.4%)
-    Difference     : +4.0% pp  (ahead; through 2026-12-11)
+  Live Tracking  [Reactor Core C model vs MSCI World URTH, since 2026-12-01 close]
+    Reactor Core C : +1.5%  (max drawdown -1.4%, rebalances 0)
+    MSCI World URTH: -2.2%  (max drawdown -3.0%)
+    Difference     : +3.7% pp  (ahead; through 2026-12-11)
     Your account   : +1.3%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-11, Eli Lilly 2026-12-11, Gold 2026-12-11, LF Global Index 2026-12-10, Visa 2026-12-11
+    Last bars      : Broadcom 2026-12-11, Eli Lilly 2026-12-11, Gold 2026-12-11, LF Global Index 2026-12-11, MSCI World URTH 2026-12-11, Visa 2026-12-11
     Note           : model at target weights (no contributions, cash 0%); not the account balance
 
 ==============================================================
@@ -316,7 +316,7 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2026-12-12
+AVGO peer valuation snapshot -- 2026-12-13
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
@@ -340,13 +340,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         23.83x       --    46
-ANET        31.40x       --    46
-ASML        23.04x       --    46
-AVGO        11.43x       --    46
-MRVL        17.18x       --    46
-MU           3.72x       --    46
-NVDA         7.66x       --    46
-QCOM        12.82x       --    46
-TSM         14.13x       --    46
-  accruing -- 46/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         23.83x       --    47
+ANET        31.40x       --    47
+ASML        23.04x       --    47
+AVGO        11.43x       --    47
+MRVL        17.18x       --    47
+MU           3.72x       --    47
+NVDA         7.66x       --    47
+QCOM        12.82x       --    47
+TSM         14.13x       --    47
+  accruing -- 47/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
