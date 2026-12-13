@@ -10,6 +10,10 @@
 # latest_growth and fwd_pe_approx are as of 2026-12-13, from the sources in the primer
 # (defense names: company Q3 2026 reports). Forward P/E is approximate or "not found".
 #
+# floor_* fields are a growth floor: DRAFT early-warning level (half of latest
+# disclosed growth, or the company's own target where one exists). Two quarters
+# below it means REVIEW, not an automatic cut. Sightline's YoY < 0 stays the cut rule.
+#
 # status = "watching" for every entry. No verdicts yet: nothing here has
 # passed or failed the entry test, and sightline.py does not read this file.
 # Sources for each figure live in the primer doc.
@@ -33,6 +37,10 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "US commercial revenue YoY growth"
+floor_growth_pct = 75
+floor_basis = "half of latest +148%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [NOW]
 name = "ServiceNow"
@@ -48,6 +56,10 @@ cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "AI contract value is only disclosed as a yearly target, not a quarterly figure"
+floor_observable = "Subscription revenue YoY growth"
+floor_growth_pct = 10
+floor_basis = "half of latest +21%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [APP]
 name = "AppLovin"
@@ -63,6 +75,10 @@ cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "no AI-specific disclosed figure; only total revenue"
+floor_observable = "Total revenue YoY growth"
+floor_growth_pct = 30
+floor_basis = "management's own ~30% long-term level (latest +55%)"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [ISRG]
 name = "Intuitive Surgical"
@@ -79,6 +95,10 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Procedure growth YoY"
+floor_growth_pct = 8
+floor_basis = "half of latest +15%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [TER]
 name = "Teradyne"
@@ -95,6 +115,10 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Robotics segment revenue YoY growth"
+floor_growth_pct = 14
+floor_basis = "half of latest +28%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [SYM]
 name = "Symbotic"
@@ -110,6 +134,10 @@ cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "the risk is customer concentration, not a YoY figure"
+floor_observable = "Revenue YoY growth"
+floor_growth_pct = 12
+floor_basis = "half of latest +25%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 ["6954.T"]
 name = "Fanuc"
@@ -125,6 +153,10 @@ cadence = "earnings release, quarterly (Japan, yen)"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "AI share of orders is not disclosed"
+floor_observable = "Orders YoY growth"
+floor_growth_pct = 25
+floor_basis = "half of latest +49% (secondary source)"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [ETN]
 name = "Eaton"
@@ -141,6 +173,10 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Data center revenue YoY growth"
+floor_growth_pct = 30
+floor_basis = "half of latest +65%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [CRCL]
 name = "Circle"
@@ -157,6 +193,10 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "USDC in circulation YoY growth"
+floor_growth_pct = 14
+floor_basis = "half of latest +28%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [COIN]
 name = "Coinbase"
@@ -172,6 +212,7 @@ cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "no disclosed agentic or stablecoin-specific quarterly figure to trigger on"
+floor_basis = "set after the first two recorded readings of average USDC held"
 
 [PYPL]
 name = "PayPal"
@@ -187,6 +228,7 @@ cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "agentic payments are not broken out"
+floor_basis = "no disclosed figure tests the thesis, so no floor: watch only"
 
 [IONQ]
 name = "IonQ"
@@ -202,6 +244,7 @@ cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "no disclosed figure that tests the quantum thesis (revenue only)"
+floor_basis = "set after the first two recorded readings; also compare revenue with its own guidance each quarter"
 
 [IBM]
 name = "IBM"
@@ -217,6 +260,7 @@ cadence = "roadmap announcements and earnings, quarterly"
 action = "none: watch only"
 sightline_ready = false
 sightline_gap = "quantum is not broken out"
+floor_basis = "set after the first two recorded readings of a disclosed quantum figure"
 
 [RHM_DE]
 ticker = "RHM.DE"
@@ -234,6 +278,10 @@ cadence = "quarterly statement"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Rheinmetall Backlog YoY growth"
+floor_growth_pct = 19
+floor_basis = "half of latest +38%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [SAAB_B_ST]
 ticker = "SAAB-B.ST"
@@ -251,6 +299,10 @@ cadence = "quarterly interim report"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Organic sales growth"
+floor_growth_pct = 22
+floor_basis = "management's own ~22% medium-term target (latest +30.6%)"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [KTOS]
 name = "Kratos"
@@ -267,6 +319,10 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Revenue YoY growth"
+floor_growth_pct = 16
+floor_basis = "low end of its own 2027 guide ($2.1bn vs about $1.8bn)"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
 
 [LMT]
 name = "Lockheed Martin"
@@ -283,3 +339,7 @@ cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings = "not recorded yet"
+floor_observable = "Sales YoY growth"
+floor_growth_pct = 5
+floor_basis = "half of latest +11%"
+floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
