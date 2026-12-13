@@ -1,0 +1,9 @@
+# Thesis-watchlist names not already in another universe (see config/watchlist.toml).
+# Added 2026-12-13 so the daily sync stores their prices for the entry screen.
+# Candidates only: nothing here is a holding or a recommendation.
+SYM
+CRCL
+IONQ
+6954.T
+RHM.DE
+KTOS

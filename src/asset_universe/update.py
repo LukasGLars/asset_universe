@@ -31,6 +31,7 @@ CATEGORIES = {
     "crypto":       "crypto",
     "avanza":       "avanza",
     "benchmark":    "benchmark",
+    "watchlist":    "watchlist",
 }
 
 # 5-minute buffer past NYSE's 4:00pm ET close.
