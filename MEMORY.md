@@ -85,6 +85,29 @@ Sub-period caveat: LLY/Visa corr to AVGO is -0.11/-0.13 over the last year
 but +0.15/+0.22 the two years before -- still low, but this regime flatters
 the offset.
 
+## Watchlist reading histories (2026-12-14)
+
+PLTR, ISRG, TER and ETN in `config/watchlist.toml` now carry
+`[[X.readings]]` for 2024Q1-2026Q3, read by hand from the 8-K earnings
+releases on EDGAR (`readings_source` per entry says which sentence).
+`run_watchlist_readings.py` prints a Sightline line per name with the same
+rules as the holdings (`sightline.derive_state`) plus the growth-floor
+count (2 quarters below -> REVIEW). Facts only; nothing is bought.
+
+- `kind_readings = "growth"` (not `kind`, which already means
+  earnings/milestone) where only the YoY rate is disclosed: ISRG
+  (da Vinci procedure growth; the count is not given quarterly) and ETN.
+- **ETN observable changed**: data center revenue is only stated on the
+  call, never in the 8-K, so it cannot be read reliably. Now Electrical
+  Americas organic growth (where data center sits); floor 11% (half of
+  +22%). It is a proxy -- includes non-DC markets.
+- ISRG: from Q3 2025 the headline is da Vinci + Ion combined; the series
+  keeps da Vinci alone (consistent all quarters). Latest +14%, not +15%.
+- TER prints REQUALIFIED: robotics fell YoY through 2025 (69 vs 88 in Q1),
+  then three positive quarters. That history is the point of recording it.
+- Not yet recorded: CRCL, RHM.DE, SAAB-B.ST, KTOS, LMT; and the
+  non-ready names (NOW, APP, SYM, Fanuc, ...) need an observable first.
+
 ## Sightline: hold-or-cut on a disclosed observable (2026-09-16)
 
 Sightline is the operator's hold-or-cut framework. One entry per thesis

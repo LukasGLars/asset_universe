@@ -5,7 +5,9 @@
 # that "can the five fields be written?" is answered per name. Where sightline_ready = true the
 # fields follow the real Sightline rule (eroding = YoY < 0 on a disclosed
 # figure); where false, sightline_gap says why no such trigger exists, so
-# the name stays watch-only. Reading histories are not recorded yet.
+# the name stays watch-only. Reading histories ([[X.readings]]) are recorded
+# for PLTR, ISRG, TER and ETN (2024Q1-2026Q3, from the 8-K releases); the
+# other sightline_ready names are not recorded yet.
 #
 # latest_growth and fwd_pe_approx are as of 2026-12-13, from the sources in the primer
 # (defense names: company Q3 2026 reports). Forward P/E is approximate or "not found".
@@ -36,11 +38,55 @@ constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the
 cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
-readings = "not recorded yet"
+readings_source = "8-K earnings releases on EDGAR: 'U.S. commercial revenue grew X% ... to $Y million', calendar quarters"
 floor_observable = "US commercial revenue YoY growth"
 floor_growth_pct = 75
 floor_basis = "half of latest +148%"
 floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
+
+[[PLTR.readings]]
+quarter = "2024Q1"
+value   = 150
+
+[[PLTR.readings]]
+quarter = "2024Q2"
+value   = 159
+
+[[PLTR.readings]]
+quarter = "2024Q3"
+value   = 179
+
+[[PLTR.readings]]
+quarter = "2024Q4"
+value   = 214
+
+[[PLTR.readings]]
+quarter = "2025Q1"
+value   = 255
+
+[[PLTR.readings]]
+quarter = "2025Q2"
+value   = 306
+
+[[PLTR.readings]]
+quarter = "2025Q3"
+value   = 397
+
+[[PLTR.readings]]
+quarter = "2025Q4"
+value   = 507
+
+[[PLTR.readings]]
+quarter = "2026Q1"
+value   = 595
+
+[[PLTR.readings]]
+quarter = "2026Q2"
+value   = 764
+
+[[PLTR.readings]]
+quarter = "2026Q3"
+value   = 984
 
 [NOW]
 name = "ServiceNow"
@@ -85,20 +131,65 @@ name = "Intuitive Surgical"
 theme = "physical_ai"
 kind = "earnings"
 status = "watching"
-latest_growth = "Q3 2026 revenue +22%, procedures about +15%"
+latest_growth = "Q3 2026 revenue +22%; da Vinci procedures +14% (da Vinci + Ion combined +15%)"
 fwd_pe_approx = "34-38 (approx)"
-observable = "Worldwide da Vinci procedures, as reported each quarter"
-unit = "count"
+observable = "Worldwide da Vinci procedure growth YoY, as reported each quarter (count not disclosed quarterly)"
+unit = "% YoY"
 eroding = "YoY < 0 in any quarter"
 constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
-readings = "not recorded yet"
+kind_readings = "growth"
+readings_source = "8-K earnings releases on EDGAR: 'Da Vinci procedures grew approximately X%' vs the same quarter a year earlier. Only the growth rate is disclosed quarterly, not the count, so kind = growth"
 floor_observable = "Procedure growth YoY"
 floor_growth_pct = 8
 floor_basis = "half of latest +15%"
 floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
+
+[[ISRG.readings]]
+quarter = "2024Q1"
+value   = 16
+
+[[ISRG.readings]]
+quarter = "2024Q2"
+value   = 17
+
+[[ISRG.readings]]
+quarter = "2024Q3"
+value   = 18
+
+[[ISRG.readings]]
+quarter = "2024Q4"
+value   = 18
+
+[[ISRG.readings]]
+quarter = "2025Q1"
+value   = 17
+
+[[ISRG.readings]]
+quarter = "2025Q2"
+value   = 17
+
+[[ISRG.readings]]
+quarter = "2025Q3"
+value   = 19
+
+[[ISRG.readings]]
+quarter = "2025Q4"
+value   = 17
+
+[[ISRG.readings]]
+quarter = "2026Q1"
+value   = 16
+
+[[ISRG.readings]]
+quarter = "2026Q2"
+value   = 15
+
+[[ISRG.readings]]
+quarter = "2026Q3"
+value   = 14
 
 [TER]
 name = "Teradyne"
@@ -114,11 +205,55 @@ constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the
 cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
-readings = "not recorded yet"
+readings_source = "8-K earnings releases on EDGAR: '... $Y million in Robotics', calendar quarters"
 floor_observable = "Robotics segment revenue YoY growth"
 floor_growth_pct = 14
 floor_basis = "half of latest +28%"
 floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
+
+[[TER.readings]]
+quarter = "2024Q1"
+value   = 88
+
+[[TER.readings]]
+quarter = "2024Q2"
+value   = 90
+
+[[TER.readings]]
+quarter = "2024Q3"
+value   = 89
+
+[[TER.readings]]
+quarter = "2024Q4"
+value   = 98
+
+[[TER.readings]]
+quarter = "2025Q1"
+value   = 69
+
+[[TER.readings]]
+quarter = "2025Q2"
+value   = 75
+
+[[TER.readings]]
+quarter = "2025Q3"
+value   = 75
+
+[[TER.readings]]
+quarter = "2025Q4"
+value   = 89
+
+[[TER.readings]]
+quarter = "2026Q1"
+value   = 91
+
+[[TER.readings]]
+quarter = "2026Q2"
+value   = 100
+
+[[TER.readings]]
+quarter = "2026Q3"
+value   = 96
 
 [SYM]
 name = "Symbotic"
@@ -165,18 +300,63 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 sales +28% (organic +19%); data center revenue +65%"
 fwd_pe_approx = "not found"
-observable = "Data center revenue, as stated by management each quarter"
-unit = "USD m"
+observable = "Electrical Americas organic sales growth YoY, as reported in the release (data center revenue itself is only given on the call, not in the 8-K)"
+unit = "% YoY"
 eroding = "YoY < 0 in any quarter"
 constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
-readings = "not recorded yet"
-floor_observable = "Data center revenue YoY growth"
-floor_growth_pct = 30
-floor_basis = "half of latest +65%"
+kind_readings = "growth"
+readings_source = "8-K earnings releases on EDGAR: Electrical Americas organic sales growth vs the same quarter a year earlier (2024 releases: 'driven entirely by organic', so the headline rate is organic)"
+floor_observable = "Electrical Americas organic sales growth YoY"
+floor_growth_pct = 11
+floor_basis = "half of latest +22% (Q3 2026)"
 floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
+
+[[ETN.readings]]
+quarter = "2024Q1"
+value   = 17
+
+[[ETN.readings]]
+quarter = "2024Q2"
+value   = 13
+
+[[ETN.readings]]
+quarter = "2024Q3"
+value   = 14
+
+[[ETN.readings]]
+quarter = "2024Q4"
+value   = 9
+
+[[ETN.readings]]
+quarter = "2025Q1"
+value   = 13
+
+[[ETN.readings]]
+quarter = "2025Q2"
+value   = 12
+
+[[ETN.readings]]
+quarter = "2025Q3"
+value   = 9
+
+[[ETN.readings]]
+quarter = "2025Q4"
+value   = 15
+
+[[ETN.readings]]
+quarter = "2026Q1"
+value   = 14
+
+[[ETN.readings]]
+quarter = "2026Q2"
+value   = 18
+
+[[ETN.readings]]
+quarter = "2026Q3"
+value   = 22
 
 [CRCL]
 name = "Circle"
