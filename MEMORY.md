@@ -131,6 +131,20 @@ count (2 quarters below -> REVIEW). Facts only; nothing is bought.
   1/3 and 2/3 no better. Survivorship-biased universe. Floors now the
   valuation need only: PLTR 28, NOW 9, APP 12, ISRG 17, TER 10, ETN 11.
   Script: not kept in repo (scratch); method above is enough to redo it.
+- **Valuation-need floor tested the same way -- inconclusive, kept as
+  judgment.** 38 profitable names, trailing GAAP P/E: below need median
+  +6.5% vs above +3.0%; even Sightline's own YoY < 0 shows +7.8% vs +5.3%.
+  Every warning signal "works backwards" because the universe is
+  hindsight-picked winners (stumbled-and-recovered names are in, the dead
+  ones are out) -- so this sample cannot confirm or reject ANY sell rule,
+  incl. the halving result above. A fair test needs a point-in-time
+  universe (SEC frames API: every filer growing > 30% at the time; note
+  missing delisted prices). Not built -- operator parked rule-testing.
+- **Where this stopped (2026-12-14):** back to the actual goal -- is any of
+  PLTR, NOW, APP, TER, ETN a buy? (ISRG fails its floor: rolling +15.5% vs
+  17.4% its 32x needs.) Next: run each through the challenger test vs the
+  current holdings (does the same job better; edge survives sub-periods
+  and clears switching cost). Fanuc observable still open.
   ISRG is below at once (rolling +15.5% vs the 17.4% its 32x P/E needs):
   not buyable at this price. Caveats: the valuation need is company EPS,
   the observable is a segment/volume (TER robotics is ~7% of sales, so its
