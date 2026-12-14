@@ -80,27 +80,36 @@ def _earnings(ticker: str) -> str:
         return "unknown"
 
 
+def rolling_growth(rows: list[dict], kind: str = "level") -> float | None:
+    """Growth over the last 4 quarters, in percent. level: the 4 latest
+    quarters summed vs the 4 before them. growth (the company only states
+    the YoY rate): the mean of the 4 latest rates. None if too short."""
+    from sightline import _sort_key
+    vals = [float(r["value"]) for r in sorted(rows, key=lambda r: _sort_key(r["quarter"]))]
+    if kind == "growth":
+        return sum(vals[-4:]) / 4 if len(vals) >= 4 else None
+    if len(vals) < 8 or sum(vals[-8:-4]) <= 0:
+        return None
+    return (sum(vals[-4:]) / sum(vals[-8:-4]) - 1) * 100
+
+
 def sightline_line(entry: dict) -> str | None:
-    """Sightline state and growth-floor check from the entry's recorded
-    readings, using the same rules as the holdings (sightline.py). None
-    when no reading history is recorded. Facts only: CUT/REVIEW here mean
-    the drafted trigger has fired, not that anything is done."""
+    """Sightline state and the growth-floor CUT check from the entry's
+    recorded readings. Sightline uses the holdings' rules (sightline.py);
+    the floor is measured on rolling 4-quarter growth, and below it is CUT
+    (thesis weakening). None when no reading history is recorded. Facts
+    only: CUT here means the drafted rule has fired, not that anything is done."""
     rows = entry.get("readings")
     if not isinstance(rows, list) or not rows:
         return None
-    from sightline import derive_state, yoy_series
+    from sightline import derive_state
     kind = entry.get("kind_readings", "level")
     state, detail = derive_state(rows, None, kind)
     line = f"{state}  ({detail})"
     floor = entry.get("floor_growth_pct")
-    if floor is not None:
-        below = 0
-        for _, _, yoy in reversed(yoy_series(rows, kind)):
-            if yoy is None or yoy * 100 >= floor:
-                break
-            below += 1
-        line += f"; floor {floor:g}%: " + (f"{below} quarter(s) below" + (" -> REVIEW" if below >= 2 else "")
-                                          if below else "above")
+    roll = rolling_growth(rows, kind)
+    if floor is not None and roll is not None:
+        line += f"; rolling 4q {roll:+.1f}% vs floor {floor:g}%: " + ("CUT" if roll < floor else "above")
     return line
 
 

@@ -112,6 +112,21 @@ count (2 quarters below -> REVIEW). Facts only; nothing is bought.
   (FY25 $22.5bn -> FY26 $22.3bn, -1%). Fanuc is not on EDGAR -- needs the
   IR material (yen, robot orders).
 - Not yet recorded: CRCL, RHM.DE, SAAB-B.ST, KTOS, LMT.
+- **Floor = CUT on rolling growth (2026-12-14, operator: "not interested in
+  holding assets where the thesis weakens").** For the six names with
+  readings the floor is now a sell rule: rolling 4-quarter growth (4 latest
+  quarters summed vs the 4 before; mean of 4 rates for growth-kind) below
+  the floor -> CUT. Level = max(EPS growth today's price needs -- reverse
+  DCF 10 yrs, 9% discount, 18x exit, same method as the MSFT/ETN check --
+  and half of rolling growth now). Frozen once set; a floor that follows
+  growth down never fires. Rolling, not single-quarter: one lumpy quarter
+  must not trigger a sale. Fwd P/E = price / yfinance eps_trend +1y.
+  Floors: PLTR 72, NOW 11, APP 29, ISRG 17, TER 10, ETN 11.
+  ISRG is below at once (rolling +15.5% vs the 17.4% its 32x P/E needs):
+  not buyable at this price. Caveats: the valuation need is company EPS,
+  the observable is a segment/volume (TER robotics is ~7% of sales, so its
+  floor is set by the semi-test valuation). Holdings (AVGO/LLY/V) unchanged
+  -- extending the rule to them is a separate decision.
 
 ## Sightline: hold-or-cut on a disclosed observable (2026-09-16)
 

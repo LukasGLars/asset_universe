@@ -32,9 +32,23 @@ def _rows(vals, start=2024):
     return [{"quarter": f"{start + i // 4}Q{i % 4 + 1}", "value": v} for i, v in enumerate(vals)]
 
 
-def test_sightline_line_level_and_floor():
-    e = {"readings": _rows([100, 100, 100, 100, 110, 110, 110, 110]), "floor_growth_pct": 20}
-    assert w.sightline_line(e) == "HOLD  (2025Q4: 110 (+10% YoY)); floor 20%: 4 quarter(s) below -> REVIEW"
+def test_rolling_growth_level_and_growth_kind():
+    assert round(w.rolling_growth(_rows([100] * 4 + [110] * 4)), 6) == 10.0
+    assert w.rolling_growth(_rows([100] * 7)) is None
+    assert w.rolling_growth(_rows([10, 20, 30, 40]), "growth") == 25.0
+
+
+def test_sightline_line_floor_cut_on_rolling():
+    e = {"readings": _rows([100] * 4 + [110] * 4), "floor_growth_pct": 20}
+    assert w.sightline_line(e) == "HOLD  (2025Q4: 110 (+10% YoY)); rolling 4q +10.0% vs floor 20%: CUT"
+    e["floor_growth_pct"] = 5
+    assert w.sightline_line(e).endswith("floor 5%: above")
+
+
+def test_rolling_smooths_one_weak_quarter():
+    # one soft quarter (+2%) inside a +20% year does not breach a 10% floor
+    e = {"readings": _rows([100] * 4 + [120, 120, 120, 102]), "floor_growth_pct": 10}
+    assert w.sightline_line(e).endswith("above")
 
 
 def test_sightline_line_growth_kind_and_cut():
