@@ -80,6 +80,30 @@ def _earnings(ticker: str) -> str:
         return "unknown"
 
 
+def sightline_line(entry: dict) -> str | None:
+    """Sightline state and growth-floor check from the entry's recorded
+    readings, using the same rules as the holdings (sightline.py). None
+    when no reading history is recorded. Facts only: CUT/REVIEW here mean
+    the drafted trigger has fired, not that anything is done."""
+    rows = entry.get("readings")
+    if not isinstance(rows, list) or not rows:
+        return None
+    from sightline import derive_state, yoy_series
+    kind = entry.get("kind_readings", "level")
+    state, detail = derive_state(rows, None, kind)
+    line = f"{state}  ({detail})"
+    floor = entry.get("floor_growth_pct")
+    if floor is not None:
+        below = 0
+        for _, _, yoy in reversed(yoy_series(rows, kind)):
+            if yoy is None or yoy * 100 >= floor:
+                break
+            below += 1
+        line += f"; floor {floor:g}%: " + (f"{below} quarter(s) below" + (" -> REVIEW" if below >= 2 else "")
+                                          if below else "above")
+    return line
+
+
 def main() -> None:
     cfg = tomllib.loads(WATCHLIST.read_text(encoding="utf-8"))
     tickers = [v.get("ticker", t) for t, v in cfg.items() if isinstance(v, dict) and "theme" in v]
@@ -101,6 +125,12 @@ def main() -> None:
               f"{_pct(r['r20'])} | {_pct(r['r63'])} | {_pct(r['rs20'])} | "
               f"{'yes' if r['crash5d'] else 'no'} | {_earnings(t)} |")
     print("\nvs MA50 = price relative to its 50-day average. RS = 20-day return minus SPY's.")
+    lines = [(t, sightline_line(v)) for t, v in cfg.items() if isinstance(v, dict) and "theme" in v]
+    lines = [(t, ln) for t, ln in lines if ln]
+    if lines:
+        print("\nSightline on recorded readings (disclosed observable; facts only)")
+        for t, ln in lines:
+            print(f"  {t:6} {ln}")
 
 
 if __name__ == "__main__":
