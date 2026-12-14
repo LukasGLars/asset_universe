@@ -63,6 +63,10 @@ value   = 10.8
 quarter = "FY26Q3"
 value   = 16.7
 
+[[AVGO.readings]]
+quarter = "FY26Q4"
+value   = 22.3
+
 [[AVGO.guides]]
 quarter = "FY25Q2"
 value   = 4.4
