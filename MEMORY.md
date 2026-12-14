@@ -122,6 +122,15 @@ count (2 quarters below -> REVIEW). Facts only; nothing is bought.
   growth down never fires. Rolling, not single-quarter: one lumpy quarter
   must not trigger a sale. Fwd P/E = price / yfinance eps_trend +1y.
   Floors: PLTR 72, NOW 11, APP 29, ISRG 17, TER 10, ETN 11.
+  **Same day, half-of-growth part dropped** (operator asked to check it):
+  47 fast growers 2010-26 (rolling growth peak >= 30%, SEC revenue, 12m
+  excess vs SPY from quarter end + 45 d). First crossing below half the
+  8-quarter peak: n=52, median +4.7% -- the price has already moved.
+  Below vs above half, all quarters: -3.5% vs +2.0%, but 2017-21 went the
+  other way (+36% vs +23%) and 2022-26 alone (-13% vs +2%) carries it.
+  1/3 and 2/3 no better. Survivorship-biased universe. Floors now the
+  valuation need only: PLTR 28, NOW 9, APP 12, ISRG 17, TER 10, ETN 11.
+  Script: not kept in repo (scratch); method above is enough to redo it.
   ISRG is below at once (rolling +15.5% vs the 17.4% its 32x P/E needs):
   not buyable at this price. Caveats: the valuation need is company EPS,
   the observable is a segment/volume (TER robotics is ~7% of sales, so its
