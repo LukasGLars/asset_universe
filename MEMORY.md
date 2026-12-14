@@ -105,8 +105,13 @@ count (2 quarters below -> REVIEW). Facts only; nothing is bought.
   keeps da Vinci alone (consistent all quarters). Latest +14%, not +15%.
 - TER prints REQUALIFIED: robotics fell YoY through 2025 (69 vs 88 in Q1),
   then three positive quarters. That history is the point of recording it.
-- Not yet recorded: CRCL, RHM.DE, SAAB-B.ST, KTOS, LMT; and the
-  non-ready names (NOW, APP, SYM, Fanuc, ...) need an observable first.
+- Same day, NOW and APP made sightline-ready: NOW on cRPO (USD bn, platform
+  demand -- AI contract value is still only a yearly target), APP on
+  advertising revenue (all revenue since the apps sale; Axon is the ad
+  business). SYM stays watch-only: total backlog is only given once a year
+  (FY25 $22.5bn -> FY26 $22.3bn, -1%). Fanuc is not on EDGAR -- needs the
+  IR material (yen, robot orders).
+- Not yet recorded: CRCL, RHM.DE, SAAB-B.ST, KTOS, LMT.
 
 ## Sightline: hold-or-cut on a disclosed observable (2026-09-16)
 

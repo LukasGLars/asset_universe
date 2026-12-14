@@ -50,5 +50,5 @@ def test_sightline_line_without_history():
 def test_watchlist_toml_readings_parse():
     import tomllib
     cfg = tomllib.loads((Path(__file__).parent.parent / "config" / "watchlist.toml").read_text(encoding="utf-8"))
-    for t in ("PLTR", "ISRG", "TER", "ETN"):
+    for t in ("PLTR", "NOW", "APP", "ISRG", "TER", "ETN"):
         assert w.sightline_line(cfg[t]) is not None
