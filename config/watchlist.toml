@@ -15,8 +15,10 @@
 # floor_* fields are a growth floor. For names with recorded readings (PLTR,
 # NOW, APP, ISRG, TER, ETN) the floor is a CUT rule (2026-12-14): rolling
 # 4-quarter growth below it means the thesis is weakening -> sell. The level
-# is the higher of (a) the EPS growth today's price needs (reverse DCF: 10 yrs,
-# 9% discount, 18x exit) and (b) half of rolling growth at the time it was set.
+# is the EPS growth today's price needs (reverse DCF: 10 yrs, 9% discount,
+# 18x exit). A "half of rolling growth" part was dropped the same day: across
+# 47 fast growers 2010-26 a halving did not predict weak 12m excess returns
+# (first crossing median +4.7% vs SPY; the gap came from 2022-26 alone).
 # It is frozen once set: a floor that follows growth down never fires.
 # Sightline's YoY < 0 stays as the last-resort cut. Other names keep the older
 # DRAFT floors (half of latest growth; 2 quarters below = REVIEW).
@@ -45,8 +47,8 @@ action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
 readings_source = "8-K earnings releases on EDGAR: 'U.S. commercial revenue grew X% ... to $Y million', calendar quarters"
 floor_observable = "US commercial revenue YoY growth, rolling 4 quarters"
-floor_growth_pct = 72
-floor_basis = "max of (a) growth the price needs: 28.0%/yr EPS for 10 yrs at fwd P/E 70.1 (9% discount, 18x exit) and (b) half of rolling growth now (143.2%); set 2026-12-14, frozen"
+floor_growth_pct = 28
+floor_basis = "growth the price needs: 28.0%/yr EPS for 10 yrs at fwd P/E 70.1 (9% discount, 18x exit); set 2026-12-14, frozen"
 floor_action = "CUT: rolling 4-quarter growth below the floor"
 
 [[PLTR.readings]]
@@ -110,8 +112,8 @@ sightline_ready = true
 readings_source = "8-K earnings releases on EDGAR: 'Current remaining performance obligations of $X billion as of Qn YYYY'"
 sightline_note = "cRPO tests demand for the whole platform, not AI alone; the AI contract value is still only a yearly target"
 floor_observable = "cRPO YoY growth, rolling 4 quarters"
-floor_growth_pct = 11
-floor_basis = "max of (a) growth the price needs: 8.5%/yr EPS for 10 yrs at fwd P/E 15.8 (9% discount, 18x exit) and (b) half of rolling growth now (22.1%); set 2026-12-14, frozen"
+floor_growth_pct = 9
+floor_basis = "growth the price needs: 8.5%/yr EPS for 10 yrs at fwd P/E 15.8 (9% discount, 18x exit); set 2026-12-14, frozen"
 floor_action = "CUT: rolling 4-quarter growth below the floor"
 
 [[NOW.readings]]
@@ -175,8 +177,8 @@ sightline_ready = true
 readings_source = "8-K earnings releases on EDGAR: 'Advertising Revenue' line to Q1 2025, then total revenue (advertising only); 2024 values from the prior-year column"
 sightline_note = "the AI engine (Axon) is the ad business, so ad revenue tests it; a data-access cut would show here only after the fact"
 floor_observable = "Advertising revenue YoY growth, rolling 4 quarters"
-floor_growth_pct = 29
-floor_basis = "max of (a) growth the price needs: 12.3%/yr EPS for 10 yrs at fwd P/E 21.6 (9% discount, 18x exit) and (b) half of rolling growth now (57.8%); set 2026-12-14, frozen"
+floor_growth_pct = 12
+floor_basis = "growth the price needs: 12.3%/yr EPS for 10 yrs at fwd P/E 21.6 (9% discount, 18x exit); set 2026-12-14, frozen"
 floor_action = "CUT: rolling 4-quarter growth below the floor"
 
 [[APP.readings]]
@@ -241,7 +243,7 @@ kind_readings = "growth"
 readings_source = "8-K earnings releases on EDGAR: 'Da Vinci procedures grew approximately X%' vs the same quarter a year earlier. Only the growth rate is disclosed quarterly, not the count, so kind = growth"
 floor_observable = "Procedure growth YoY, rolling 4 quarters"
 floor_growth_pct = 17
-floor_basis = "max of (a) growth the price needs: 17.4%/yr EPS for 10 yrs at fwd P/E 32.3 (9% discount, 18x exit) and (b) half of rolling growth now (15.5%); set 2026-12-14, frozen"
+floor_basis = "growth the price needs: 17.4%/yr EPS for 10 yrs at fwd P/E 32.3 (9% discount, 18x exit); set 2026-12-14, frozen"
 floor_action = "CUT: rolling 4-quarter growth below the floor"
 
 [[ISRG.readings]]
@@ -305,7 +307,7 @@ sightline_ready = true
 readings_source = "8-K earnings releases on EDGAR: '... $Y million in Robotics', calendar quarters"
 floor_observable = "Robotics segment revenue YoY growth, rolling 4 quarters"
 floor_growth_pct = 10
-floor_basis = "max of (a) growth the price needs: 10.4%/yr EPS for 10 yrs at fwd P/E 18.5 (9% discount, 18x exit) and (b) half of rolling growth now (18.6%); set 2026-12-14, frozen"
+floor_basis = "growth the price needs: 10.4%/yr EPS for 10 yrs at fwd P/E 18.5 (9% discount, 18x exit); set 2026-12-14, frozen"
 floor_action = "CUT: rolling 4-quarter growth below the floor"
 
 [[TER.readings]]
@@ -408,7 +410,7 @@ kind_readings = "growth"
 readings_source = "8-K earnings releases on EDGAR: Electrical Americas organic sales growth vs the same quarter a year earlier (2024 releases: 'driven entirely by organic', so the headline rate is organic)"
 floor_observable = "Electrical Americas organic sales growth YoY, rolling 4 quarters"
 floor_growth_pct = 11
-floor_basis = "max of (a) growth the price needs: 11.0%/yr EPS for 10 yrs at fwd P/E 19.5 (9% discount, 18x exit) and (b) half of rolling growth now (17.2%); set 2026-12-14, frozen"
+floor_basis = "growth the price needs: 11.0%/yr EPS for 10 yrs at fwd P/E 19.5 (9% discount, 18x exit); set 2026-12-14, frozen"
 floor_action = "CUT: rolling 4-quarter growth below the floor"
 
 [[ETN.readings]]
