@@ -6,7 +6,7 @@
 # fields follow the real Sightline rule (eroding = YoY < 0 on a disclosed
 # figure); where false, sightline_gap says why no such trigger exists, so
 # the name stays watch-only. Reading histories ([[X.readings]]) are recorded
-# for PLTR, ISRG, TER and ETN (2024Q1-2026Q3, from the 8-K releases); the
+# for PLTR, NOW, APP, ISRG, TER and ETN (2024Q1-2026Q3, from the 8-K releases); the
 # other sightline_ready names are not recorded yet.
 #
 # latest_growth and fwd_pe_approx are as of 2026-12-13, from the sources in the primer
@@ -93,19 +93,65 @@ name = "ServiceNow"
 theme = "applied_ai"
 kind = "earnings"
 status = "watching"
-latest_growth = "Q3 2026 subscription revenue +21%"
+latest_growth = "Q3 2026 subscription revenue +21%; cRPO $13.65bn, +20.5%"
 fwd_pe_approx = "19-22 (approx)"
-observable = "Subscription revenue growth and AI annual contract value vs 2026 target"
-eroding = "DRAFT: AI contract target missed, or total growth falls on fewer licences"
-constructive = "DRAFT: target met and subscription growth holds"
+observable = "Current remaining performance obligations (cRPO): contracted revenue for the next 12 months, as reported each quarter"
+unit = "USD bn"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none: watch only"
-sightline_ready = false
-sightline_gap = "AI contract value is only disclosed as a yearly target, not a quarterly figure"
-floor_observable = "Subscription revenue YoY growth"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings_source = "8-K earnings releases on EDGAR: 'Current remaining performance obligations of $X billion as of Qn YYYY'"
+sightline_note = "cRPO tests demand for the whole platform, not AI alone; the AI contract value is still only a yearly target"
+floor_observable = "cRPO YoY growth"
 floor_growth_pct = 10
-floor_basis = "half of latest +21%"
+floor_basis = "half of latest +20.5%"
 floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
+
+[[NOW.readings]]
+quarter = "2024Q1"
+value   = 8.45
+
+[[NOW.readings]]
+quarter = "2024Q2"
+value   = 8.78
+
+[[NOW.readings]]
+quarter = "2024Q3"
+value   = 9.36
+
+[[NOW.readings]]
+quarter = "2024Q4"
+value   = 10.27
+
+[[NOW.readings]]
+quarter = "2025Q1"
+value   = 10.31
+
+[[NOW.readings]]
+quarter = "2025Q2"
+value   = 10.92
+
+[[NOW.readings]]
+quarter = "2025Q3"
+value   = 11.35
+
+[[NOW.readings]]
+quarter = "2025Q4"
+value   = 12.85
+
+[[NOW.readings]]
+quarter = "2026Q1"
+value   = 12.64
+
+[[NOW.readings]]
+quarter = "2026Q2"
+value   = 13.2
+
+[[NOW.readings]]
+quarter = "2026Q3"
+value   = 13.65
 
 [APP]
 name = "AppLovin"
@@ -114,17 +160,63 @@ kind = "earnings"
 status = "watching"
 latest_growth = "Q3 2026 revenue +55%, net margin 66%"
 fwd_pe_approx = "about 21"
-observable = "Revenue growth YoY and net margin"
-eroding = "DRAFT: growth falls well below management's ~30% long-term level, or data access cut off"
-constructive = "DRAFT: growth stays above ~30% with margin intact"
+observable = "Advertising revenue (all revenue since the apps business was sold in 2025), as reported each quarter"
+unit = "USD m"
+eroding = "YoY < 0 in any quarter"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only"
 cadence = "earnings release, quarterly"
-action = "none: watch only"
-sightline_ready = false
-sightline_gap = "no AI-specific disclosed figure; only total revenue"
-floor_observable = "Total revenue YoY growth"
+action = "CUT: sell the full position (only if ever bought)"
+sightline_ready = true
+readings_source = "8-K earnings releases on EDGAR: 'Advertising Revenue' line to Q1 2025, then total revenue (advertising only); 2024 values from the prior-year column"
+sightline_note = "the AI engine (Axon) is the ad business, so ad revenue tests it; a data-access cut would show here only after the fact"
+floor_observable = "Advertising revenue YoY growth"
 floor_growth_pct = 30
 floor_basis = "management's own ~30% long-term level (latest +55%)"
 floor_action = "REVIEW after 2 consecutive quarters below the floor: re-run the entry test, and if held, decide on a cut"
+
+[[APP.readings]]
+quarter = "2024Q1"
+value   = 678
+
+[[APP.readings]]
+quarter = "2024Q2"
+value   = 711
+
+[[APP.readings]]
+quarter = "2024Q3"
+value   = 835
+
+[[APP.readings]]
+quarter = "2024Q4"
+value   = 999
+
+[[APP.readings]]
+quarter = "2025Q1"
+value   = 1159
+
+[[APP.readings]]
+quarter = "2025Q2"
+value   = 1259
+
+[[APP.readings]]
+quarter = "2025Q3"
+value   = 1405
+
+[[APP.readings]]
+quarter = "2025Q4"
+value   = 1658
+
+[[APP.readings]]
+quarter = "2026Q1"
+value   = 1842
+
+[[APP.readings]]
+quarter = "2026Q2"
+value   = 1924
+
+[[APP.readings]]
+quarter = "2026Q3"
+value   = 2185
 
 [ISRG]
 name = "Intuitive Surgical"
@@ -268,7 +360,7 @@ constructive = "DRAFT: a second large customer lifts backlog"
 cadence = "earnings release, quarterly"
 action = "none: watch only"
 sightline_ready = false
-sightline_gap = "the risk is customer concentration, not a YoY figure"
+sightline_gap = "total backlog is only given once a year (fiscal Q4 release): FY2025 $22.5bn, FY2026 $22.3bn (-1%); the main risk is customer concentration"
 floor_observable = "Revenue YoY growth"
 floor_growth_pct = 12
 floor_basis = "half of latest +25%"
