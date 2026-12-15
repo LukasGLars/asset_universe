@@ -135,3 +135,15 @@ def test_live_history_is_seeded_and_reconciles():
     # the 2026-11-20 LF deposit and the Visa trade split over 11-24/25
     assert r.loc["2026-11-20", "flow"] == pytest.approx(12472, abs=5)
     assert abs(r.loc["2026-11-24", "flow"] + r.loc["2026-11-25", "flow"]) < 500
+
+
+def test_save_series_rebases_and_aligns(tmp_path):
+    idx = pd.to_datetime(["2026-12-01", "2026-12-02", "2026-12-03"])
+    nav = pd.Series([100.0, 101.0, 102.0], index=idx)
+    bench = pd.Series([50.0, 49.0], index=idx[:2])          # one bar behind: carried forward
+    acct = pd.DataFrame({"ret": [0.01, 0.02]}, index=idx[1:])
+    out = lt.save_series(nav, bench, acct, path=str(tmp_path / "s.csv"))
+    assert list(out.columns) == ["model", "bench", "account"]
+    assert out["model"].iloc[0] == 100 and out["bench"].iloc[0] == 100
+    assert round(out["bench"].iloc[-1], 2) == 98.0
+    assert round(out["account"].iloc[-1], 2) == 103.02

@@ -1077,6 +1077,10 @@ try:
         _lt_acct = f"    Your account   : [unavailable — {_lt_e}]"
     print()
     print("\n".join(_lt.format_lines(_lt_nav, _lt_bench, _lt_last, _lt_n, account=_lt_acct)))
+    try:    # daily curves for the dashboard; must never hide the summary above
+        _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(pd.read_csv(_lt.HISTORY)))
+    except Exception as _lt_s:
+        print(f"    Series export  : [unavailable — {_lt_s}]")
 except Exception as _e:
     print(f"\n  Live Tracking : [unavailable — {_e}]")
 

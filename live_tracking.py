@@ -102,6 +102,36 @@ def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
     return lines
 
 
+SERIES = "comparison_results/live_tracking_series.csv"
+
+
+def save_series(nav: pd.Series, bench: pd.Series, acct: pd.DataFrame | None = None,
+                path: str = SERIES, start: str = START) -> pd.DataFrame:
+    """Daily curves, each rebased to 100 at the model's first bar.
+
+    model = Reactor Core C NAV, bench = URTH (same dates and carry-forward as
+    format_lines), account = chained time-weighted account return (deposits
+    removed) from account_returns(); blank before the first account day.
+    """
+    from pathlib import Path
+    bench = bench.sort_index()
+    bench = bench.reindex(bench.index.union(nav.index)).ffill().reindex(nav.index).dropna()
+    out = pd.DataFrame({"model": nav / nav.iloc[0] * 100, "bench": bench / bench.iloc[0] * 100})
+    out = out.dropna()
+    out["account"] = float("nan")
+    if acct is not None and len(acct):
+        r = acct[acct.index > pd.Timestamp(start)]
+        if len(r):
+            idx = (1 + r["ret"]).cumprod() * 100
+            out.loc[out.index.isin(idx.index), "account"] = idx.reindex(out.index).dropna()
+            out.loc[out.index == pd.Timestamp(start), "account"] = 100.0
+            out["account"] = out["account"].ffill()
+    out.index.name = "date"
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(path, float_format="%.4f")
+    return out
+
+
 # ── Actual account return (2026-12-02) ───────────────────────────────────────
 # The nightly sync logs every position (shares, SEK price, SEK value) to
 # HISTORY. Day over day, the external flow is what the holdings changed by,
