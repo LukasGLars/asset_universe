@@ -1075,6 +1075,13 @@ try:
     except Exception as _lt_x:
         _lt_nav2, _lt_n2 = None, 0
         print(f"    Excl. LF       : [unavailable — {_lt_x}]")
+    # Scenario M2: keep part of LF, add Saab (targets in live_tracking.M2_TARGETS).
+    try:
+        _lt_frame_m2 = _lt_frame.assign(Saab=_sek(_lt.SAAB_POS))
+        _lt_nav3, _lt_n3 = _lt.model_nav(_lt_frame_m2, _lt.M2_TARGETS, _lt_band, _lt_caps)
+    except Exception as _lt_x3:
+        _lt_nav3, _lt_n3 = None, 0
+        print(f"    RC M2          : [unavailable — {_lt_x3}]")
     # Log tonight's holdings, then read the whole log back for the actual
     # account return (its own try: a history problem must not hide the model).
     try:
@@ -1089,10 +1096,13 @@ try:
     if _lt_nav2 is not None and len(_lt_nav2) > 1:
         print(f"    RC excl. LF    : {_lt._ret(_lt_nav2):+.1%}  (max drawdown {_lt._mdd(_lt_nav2):.1%}, "
               f"rebalances {_lt_n2}; LF spread pro rata, cash unchanged)")
+    if _lt_nav3 is not None and len(_lt_nav3) > 1:
+        print(f"    RC M2          : {_lt._ret(_lt_nav3):+.1%}  (max drawdown {_lt._mdd(_lt_nav3):.1%}, "
+              f"rebalances {_lt_n3}; LF 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10)")
     try:    # daily curves for the dashboard; must never hide the summary above
         _lt_h = pd.read_csv(_lt.HISTORY)
         _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(_lt_h), assets=_lt.asset_series(_lt_h),
-                        variants={"model_exlf": _lt_nav2} if _lt_nav2 is not None else None)
+                        variants={k: v for k, v in (("model_exlf", _lt_nav2), ("model_m2", _lt_nav3)) if v is not None} or None)
     except Exception as _lt_s:
         print(f"    Series export  : [unavailable — {_lt_s}]")
 except Exception as _e:

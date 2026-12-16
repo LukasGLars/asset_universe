@@ -175,3 +175,9 @@ def test_exclude_leg_pro_rata_and_cap():
     assert abs(r["A"] - .25) < 1e-9 and abs(r["B"] / r["C"] - 1.25) < 1e-9
     r2 = lt.exclude_leg(t, "LF", {"A", "B", "C"})
     assert abs(r2["A"] / r2["B"] - .8) < 1e-9
+
+
+def test_m2_targets_sum_to_one_and_respect_avgo_cap():
+    import live_tracking as lt
+    assert abs(sum(lt.M2_TARGETS.values()) - 1) < 1e-9
+    assert lt.M2_TARGETS["Broadcom"] <= .25

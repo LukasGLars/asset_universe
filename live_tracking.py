@@ -25,6 +25,12 @@ START = "2026-12-01"          # structure C adopted (PR #143), model starts at t
 BENCH = "MSCI World URTH"
 PROXY = {"category": "benchmark", "ticker": "URTH", "currency": "USD"}
 PROXIED_LEG = "LF Global Index"    # model leg priced with PROXY instead of its NAV
+# Tracked scenario "M2" (decided in chat 2026-12-16 as the lowest-regret way to act on the
+# AVGO/LLY conviction): keep 15 of LF's 25, add 8 Saab, trim AVGO 20->22 and keep the rest.
+# Run next to the model and "excl. LF"; nothing trades on it.
+M2_TARGETS = {"Broadcom": .22, "Eli Lilly": .25, "Gold": .10, "Visa": .10,
+              "LF Global Index": .15, "Saab": .08, "Reactor Core Cash": .10}
+SAAB_POS = {"category": "se_equities", "ticker": "SAAB-B.ST", "currency": "SEK"}
 STALE_DAYS = 4                # calendar days behind the newest input bar
 
 
