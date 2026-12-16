@@ -32,6 +32,9 @@ OPTIONS = {
     "Pro rata, AVGO cap":   {"GC_F": 14.4, "CASH": 10, "LLY": 36.1, "V": 14.4, "AVGO": 25},
     "Grid top split":       {"GC_F": 10, "CASH": 20, "LLY": 40, "V": 10, "AVGO": 20},
     "Cash kept at 10":      {"GC_F": 15, "CASH": 10, "LLY": 40, "V": 10, "AVGO": 25},
+    "Defensive A (Au20 Ca20)": {"GC_F": 20, "CASH": 20, "LLY": 30, "V": 10, "AVGO": 20},
+    "Defensive B (Au25 Ca20)": {"GC_F": 25, "CASH": 20, "LLY": 25, "V": 10, "AVGO": 20},
+    "Defensive C (Au20 Ca25)": {"GC_F": 20, "CASH": 25, "LLY": 25, "V": 10, "AVGO": 20},
     "URTH index only":      {"URTH": 100},
 }
 PERIODS = [("2012-2022", "2012-01-01", "2022-12-31"), ("2023-2026", "2023-01-01", "2026-12-31")]
@@ -60,7 +63,7 @@ def equal_drift(px, drift):
 
 def table(px_use, title):
     print(f"\n{title}")
-    print(f"{'':24}{'Calmar 12-22':>13}{'Calmar 23-26':>13}{'CAGR':>8}{'MaxDD':>8}{'Sharpe':>8}")
+    print(f"{'':26}{'Calmar 12-22':>13}{'Calmar 23-26':>13}{'CAGR':>8}{'MaxDD':>8}{'Sharpe':>8}")
     eqs = {}
     for n, w in OPTIONS.items():
         wf = {k: v / 100 for k, v in w.items()}
@@ -70,7 +73,7 @@ def table(px_use, title):
         for _, a, b in PERIODS:
             e = eq.loc[a:b]; c.append(perf(e / e.iloc[0])["calmar"])
         p = perf(eq)
-        print(f"{n:24}{c[0]:13.2f}{c[1]:13.2f}{p['cagr']*100:7.1f}%{p['maxdd']*100:7.1f}%{p['sharpe']:8.2f}")
+        print(f"{n:26}{c[0]:13.2f}{c[1]:13.2f}{p['cagr']*100:7.1f}%{p['maxdd']*100:7.1f}%{p['sharpe']:8.2f}")
     return eqs
 
 
@@ -99,7 +102,7 @@ def main():
             if base is None:
                 base = v
             p = np.percentile(v, [10, 50, 90])
-            print(f"  {nme:24}{p[0]:12,.0f}{p[1]:12,.0f}{p[2]:12,.0f}{np.median(dd)*100:13.1f}%{(v > base).mean()*100:11.0f}%")
+            print(f"  {nme:26}{p[0]:12,.0f}{p[1]:12,.0f}{p[2]:12,.0f}{np.median(dd)*100:13.1f}%{(v > base).mean()*100:11.0f}%")
     print("\n'vs With LF' = share of paths where the option ends ahead of today's mix.")
     print("READ WITH: in-sample risk shape; AVGO/LLY crash behaviour is from 2012-2026 only.")
 
