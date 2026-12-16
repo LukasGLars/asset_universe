@@ -177,6 +177,16 @@ def test_exclude_leg_pro_rata_and_cap():
     assert abs(r2["A"] / r2["B"] - .8) < 1e-9
 
 
+def test_slot_models_replace_saab_only():
+    import live_tracking as lt
+    for _, (leg, pos) in lt.SLOT_MODELS.items():
+        t = lt.m2_slot_targets(leg)
+        assert "Saab" not in t and t[leg] == lt.M2_TARGETS["Saab"]
+        assert abs(sum(t.values()) - 1) < 1e-9
+        assert {k: w for k, w in t.items() if k != leg} == {k: w for k, w in lt.M2_TARGETS.items() if k != "Saab"}
+        assert pos["currency"] == "USD"
+
+
 def test_m2_targets_sum_to_one_and_respect_avgo_cap():
     import live_tracking as lt
     assert abs(sum(lt.M2_TARGETS.values()) - 1) < 1e-9

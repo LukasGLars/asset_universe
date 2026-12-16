@@ -31,6 +31,23 @@ PROXIED_LEG = "LF Global Index"    # model leg priced with PROXY instead of its 
 M2_TARGETS = {"Broadcom": .22, "Eli Lilly": .25, "Gold": .10, "Visa": .10,
               "LF Global Index": .15, "Saab": .08, "Reactor Core Cash": .10}
 SAAB_POS = {"category": "se_equities", "ticker": "SAAB-B.ST", "currency": "SEK"}
+# M2 with the 8-point slot held by an AI-application name instead of Saab (2026-12-16: the slot
+# is for performance and terminal wealth, so each candidate is tracked as its own model from
+# the same start). series column -> (leg name, price position). Nothing trades on these.
+SLOT_MODELS = {
+    "model_m2_now": ("ServiceNow", {"category": "equities", "ticker": "NOW", "currency": "USD"}),
+    "model_m2_app": ("AppLovin", {"category": "equities", "ticker": "APP", "currency": "USD"}),
+    "model_m2_pltr": ("Palantir", {"category": "equities", "ticker": "PLTR", "currency": "USD"}),
+}
+
+
+def m2_slot_targets(leg: str) -> dict:
+    """M2 targets with the Saab slot given to `leg`."""
+    t = {k: w for k, w in M2_TARGETS.items() if k != "Saab"}
+    t[leg] = M2_TARGETS["Saab"]
+    return t
+
+
 STALE_DAYS = 4                # calendar days behind the newest input bar
 
 
