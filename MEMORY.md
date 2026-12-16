@@ -7,6 +7,35 @@ sleeve tests that were tried and closed, correlation analysis, etc.) lives in
 the operator's personal memory file, not in this repo — ask if you need it;
 this file is meant to be self-contained for day-to-day continuation.
 
+## Slot candidates tracked as live models: M2+NOW / M2+APP / M2+PLTR (2026-12-16)
+
+The operator's stated job for M2's 8-point slot is **performance and terminal
+wealth** (not diversification, which is what Saab was picked for). So each
+applied-AI candidate runs as its own tracked model from 2026-12-01, next to
+`model`, `model_exlf` and `model_m2` (Saab). Nothing trades on them.
+
+- Code: `live_tracking.SLOT_MODELS` (series column -> leg name + price
+  position) and `m2_slot_targets(leg)` (M2 targets with Saab's 8 pts given to
+  the leg); `fi_tracker.py` loops over them, prints an `RC M2+<name>` line and
+  exports `model_m2_now`, `model_m2_app`, `model_m2_pltr` in
+  `comparison_results/live_tracking_series.csv`. Add a candidate by adding one
+  entry. Series columns backfill from the model start on the next sync.
+- Evidence behind the choice of names (read-only, in-sample, 12-yr paired block
+  bootstrap, 2026-12-16): with the bull-run edge removed (equal drift 8%),
+  only APP raised median terminal wealth vs With LF (+11.5%, window only
+  2021-04 onward, median max drawdown -30.6% vs -26.5%); NOW -2.7% to -4.2%,
+  PLTR -4.0%, Saab -1.1% to -1.8%. Raw, most of the +21% over With LF comes from
+  M2's own AVGO 22 / LF 15, not from the slot name. Sub-period (thirds, 2022,
+  pre/post 2023): NOW's edge fades to nil after 2023; APP's whole edge is
+  2023-03..2025-01, and it lost in 2021-23 and in 2022 (-87% stand-alone).
+  Sightline entry test: both read HOLD, rolling 4q growth far above the frozen
+  floors (NOW +22.1% vs 9%, APP +57.8% vs 12%), so it does not separate them.
+- Why track instead of decide: equal drift gives every name the same mean
+  return, so it only tests risk shape; terminal wealth depends on expected
+  return, which no backtest can establish.
+- Gotcha: `_sek()` reads the store, so a candidate needs its parquet under
+  `data/raw/equities/` (NOW, APP, PLTR are there).
+
 ## Structure C review: every slot holds, no challenger wins (2026-12-06)
 
 Operator asked whether better assets exist for the current structure
