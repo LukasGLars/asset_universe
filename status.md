@@ -318,14 +318,14 @@ AVGO peer valuation snapshot -- 2026-12-16
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
-MU          $743.26    $75.51   $203.72      2.70x        +170%     3.65x      0.02
+MU          $743.26    $75.51   $203.77      2.70x        +170%     3.65x      0.02
 AMD         $415.79     $6.65    $17.64      2.65x        +165%    23.57x      0.14
 MRVL        $149.16     $3.65     $8.67      2.37x        +137%    17.21x      0.13
 AVGO*       $349.95    $13.14    $30.69      2.34x        +134%    11.40x      0.09
 NVDA        $119.22     $8.39    $16.62      1.98x         +98%     7.17x      0.07
 ASML      $1,271.99    $33.89    $57.10      1.69x         +69%    22.27x      0.33
 ANET        $190.48     $3.91     $6.04      1.54x         +54%    31.55x      0.58
-TSM         $317.41    $15.54    $23.42      1.51x         +51%    13.56x      0.27
+TSM         $317.41    $15.54    $23.42      1.51x         +51%    13.55x      0.27
 QCOM        $145.98    $10.53    $12.14      1.15x         +15%    12.02x      0.78
 
 * = AVGO
@@ -338,13 +338,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         23.57x       --    49
-ANET        31.55x       --    49
-ASML        22.27x       --    49
-AVGO        11.40x       --    49
-MRVL        17.21x       --    49
-MU           3.65x       --    49
-NVDA         7.17x       --    49
-QCOM        12.02x       --    49
-TSM         13.56x       --    49
-  accruing -- 49/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         23.57x       --    50
+ANET        31.55x       --    50
+ASML        22.27x       --    50
+AVGO        11.40x       --    50
+MRVL        17.21x       --    50
+MU           3.65x       --    50
+NVDA         7.17x       --    50
+QCOM        12.02x       --    50
+TSM         13.55x       --    50
+  accruing -- 50/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
