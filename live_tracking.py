@@ -65,6 +65,27 @@ def model_nav(prices: pd.DataFrame, targets: dict, band: float, caps: dict | Non
     return pd.Series(dict(out)).sort_index(), rebal
 
 
+def exclude_leg(targets: dict, leg: str, priced: set, caps: dict | None = None) -> dict:
+    """Targets with `leg` sold and its weight spread pro rata over the other
+    priced legs (cash keeps its weight). A leg that would land above its cap
+    is held at the cap and the excess goes pro rata to the rest."""
+    caps = caps or {}
+    keep = {n: w for n, w in targets.items() if n != leg}
+    pool = [n for n in keep if n in priced]
+    total = sum(keep[n] for n in pool) + targets.get(leg, 0.0)
+    out, free = dict(keep), list(pool)
+    while free:
+        base = sum(keep[n] for n in free)
+        room = total - sum(out[n] for n in pool if n not in free)
+        trial = {n: keep[n] * room / base for n in free}
+        hit = [n for n in free if n in caps and trial[n] > caps[n] + 1e-12]
+        if not hit:
+            out.update(trial); break
+        for n in hit:
+            out[n] = caps[n]; free.remove(n)
+    return out
+
+
 def _ret(s: pd.Series) -> float:
     return float(s.iloc[-1] / s.iloc[0] - 1)
 
@@ -124,7 +145,8 @@ def asset_series(hist: pd.DataFrame, start: str = START) -> pd.DataFrame:
 
 def save_series(nav: pd.Series, bench: pd.Series, acct: pd.DataFrame | None = None,
                 path: str = SERIES, start: str = START,
-                assets: pd.DataFrame | None = None) -> pd.DataFrame:
+                assets: pd.DataFrame | None = None,
+                variants: dict | None = None) -> pd.DataFrame:
     """Daily curves, each rebased to 100 at the model's first bar.
 
     model = Reactor Core C NAV, bench = URTH (same dates and carry-forward as
@@ -136,6 +158,10 @@ def save_series(nav: pd.Series, bench: pd.Series, acct: pd.DataFrame | None = No
     bench = bench.reindex(bench.index.union(nav.index)).ffill().reindex(nav.index).dropna()
     out = pd.DataFrame({"model": nav / nav.iloc[0] * 100, "bench": bench / bench.iloc[0] * 100})
     out = out.dropna()
+    for name, v in (variants or {}).items():      # e.g. model_exlf: same dates/rebase as model
+        v = v.sort_index()
+        out[name] = (v.reindex(v.index.union(out.index)).ffill().reindex(out.index)
+                     / v.reindex(v.index.union(out.index)).ffill().reindex(out.index).iloc[0] * 100)
     out["account"] = float("nan")
     if acct is not None and len(acct):
         r = acct[acct.index > pd.Timestamp(start)]

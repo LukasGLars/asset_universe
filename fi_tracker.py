@@ -1066,6 +1066,15 @@ try:
     _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _base_targets, _lt_band,
                                    {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"]
                                     if p.get("max_weight")})
+    # Variant: LF Global Index sold, its weight spread pro rata over the other
+    # priced legs (cash unchanged). Tracked alongside the model vs URTH.
+    _lt_caps = {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"] if p.get("max_weight")}
+    try:
+        _lt_t2 = _lt.exclude_leg(_base_targets, _lt.PROXIED_LEG, set(_lt_frame.columns), _lt_caps)
+        _lt_nav2, _lt_n2 = _lt.model_nav(_lt_frame.drop(columns=[_lt.PROXIED_LEG]), _lt_t2, _lt_band, _lt_caps)
+    except Exception as _lt_x:
+        _lt_nav2, _lt_n2 = None, 0
+        print(f"    Excl. LF       : [unavailable — {_lt_x}]")
     # Log tonight's holdings, then read the whole log back for the actual
     # account return (its own try: a history problem must not hide the model).
     try:
@@ -1077,9 +1086,13 @@ try:
         _lt_acct = f"    Your account   : [unavailable — {_lt_e}]"
     print()
     print("\n".join(_lt.format_lines(_lt_nav, _lt_bench, _lt_last, _lt_n, account=_lt_acct)))
+    if _lt_nav2 is not None and len(_lt_nav2) > 1:
+        print(f"    RC excl. LF    : {_lt._ret(_lt_nav2):+.1%}  (max drawdown {_lt._mdd(_lt_nav2):.1%}, "
+              f"rebalances {_lt_n2}; LF spread pro rata, cash unchanged)")
     try:    # daily curves for the dashboard; must never hide the summary above
         _lt_h = pd.read_csv(_lt.HISTORY)
-        _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(_lt_h), assets=_lt.asset_series(_lt_h))
+        _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(_lt_h), assets=_lt.asset_series(_lt_h),
+                        variants={"model_exlf": _lt_nav2} if _lt_nav2 is not None else None)
     except Exception as _lt_s:
         print(f"    Series export  : [unavailable — {_lt_s}]")
 except Exception as _e:
