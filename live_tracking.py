@@ -105,8 +105,26 @@ def format_lines(nav: pd.Series, bench: pd.Series, last_bars: dict, rebal: int,
 SERIES = "comparison_results/live_tracking_series.csv"
 
 
+def asset_series(hist: pd.DataFrame, start: str = START) -> pd.DataFrame:
+    """Current holdings' SEK prices from the account log, rebased to 100 at `start`.
+
+    A holding = shares > 0 and a price in the latest snapshot (cash and manual
+    rows have no price). Missing days carry the last price forward.
+    """
+    hist = hist.copy()
+    hist["date"] = pd.to_datetime(hist["date"])
+    last = hist[hist["date"] == hist["date"].max()]
+    names = sorted(last.loc[(last["shares"] > 0) & (last["price_sek"] > 0), "name"])
+    px = hist[hist["name"].isin(names)].pivot(index="date", columns="name", values="price_sek")
+    px = px[px.index >= pd.Timestamp(start)].ffill()
+    if px.empty:
+        return px
+    return px / px.iloc[0] * 100
+
+
 def save_series(nav: pd.Series, bench: pd.Series, acct: pd.DataFrame | None = None,
-                path: str = SERIES, start: str = START) -> pd.DataFrame:
+                path: str = SERIES, start: str = START,
+                assets: pd.DataFrame | None = None) -> pd.DataFrame:
     """Daily curves, each rebased to 100 at the model's first bar.
 
     model = Reactor Core C NAV, bench = URTH (same dates and carry-forward as
@@ -126,6 +144,8 @@ def save_series(nav: pd.Series, bench: pd.Series, acct: pd.DataFrame | None = No
             out.loc[out.index.isin(idx.index), "account"] = idx.reindex(out.index).dropna()
             out.loc[out.index == pd.Timestamp(start), "account"] = 100.0
             out["account"] = out["account"].ffill()
+    if assets is not None and len(assets):
+        out = out.join(assets.reindex(out.index).ffill())
     out.index.name = "date"
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path, float_format="%.4f")

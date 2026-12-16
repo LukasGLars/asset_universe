@@ -147,3 +147,21 @@ def test_save_series_rebases_and_aligns(tmp_path):
     assert out["model"].iloc[0] == 100 and out["bench"].iloc[0] == 100
     assert round(out["bench"].iloc[-1], 2) == 98.0
     assert round(out["account"].iloc[-1], 2) == 103.02
+
+
+def test_asset_series_current_holdings_only(tmp_path):
+    h = pd.DataFrame({
+        "date": ["2026-12-01"] * 3 + ["2026-12-02"] * 3,
+        "name": ["A", "B", "Cash"] * 2,
+        "shares": [1, 0, 0] * 2,
+        "price_sek": [100.0, 50.0, float("nan")] * 2,
+        "value_sek": [100.0, 0, 10.0] * 2,
+    })
+    h.loc[3, "price_sek"] = 110.0
+    a = lt.asset_series(h)
+    assert list(a.columns) == ["A"]               # sold B and unpriced Cash are left out
+    assert round(a["A"].iloc[-1], 2) == 110.0
+    idx = pd.to_datetime(["2026-12-01", "2026-12-02"])
+    out = lt.save_series(pd.Series([100.0, 101.0], index=idx), pd.Series([10.0, 10.0], index=idx),
+                         None, path=str(tmp_path / "s.csv"), assets=a)
+    assert "A" in out.columns

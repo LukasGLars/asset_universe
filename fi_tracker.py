@@ -1078,7 +1078,8 @@ try:
     print()
     print("\n".join(_lt.format_lines(_lt_nav, _lt_bench, _lt_last, _lt_n, account=_lt_acct)))
     try:    # daily curves for the dashboard; must never hide the summary above
-        _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(pd.read_csv(_lt.HISTORY)))
+        _lt_h = pd.read_csv(_lt.HISTORY)
+        _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(_lt_h), assets=_lt.asset_series(_lt_h))
     except Exception as _lt_s:
         print(f"    Series export  : [unavailable — {_lt_s}]")
 except Exception as _e:
