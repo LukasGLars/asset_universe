@@ -169,9 +169,9 @@ def test_asset_series_current_holdings_only(tmp_path):
 
 def test_exclude_leg_pro_rata_and_cap():
     import live_tracking as lt
-    t = {"A": .2, "B": .25, "C": .1, "LF": .25, "Cash": .1}
+    t = {"A": .2, "B": .25, "C": .2, "LF": .25, "Cash": .1}
     r = lt.exclude_leg(t, "LF", {"A", "B", "C"}, {"A": .25})
     assert abs(sum(r.values()) - 1) < 1e-9 and r["Cash"] == .1 and "LF" not in r
-    assert abs(r["A"] - .25) < 1e-9 and abs(r["B"] / r["C"] - 2.5) < 1e-9
+    assert abs(r["A"] - .25) < 1e-9 and abs(r["B"] / r["C"] - 1.25) < 1e-9
     r2 = lt.exclude_leg(t, "LF", {"A", "B", "C"})
     assert abs(r2["A"] / r2["B"] - .8) < 1e-9
