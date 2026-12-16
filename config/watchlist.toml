@@ -556,7 +556,8 @@ constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the
 cadence = "quarterly statement"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
-readings = "not recorded yet"
+readings = [{ quarter = "2025Q3", value = 56.7 }, { quarter = "2026Q3", value = 78.0 }]
+readings_source = "Rheinmetall Q3 2026 quarterly statement: Rheinmetall Backlog EUR bn at 30 Sep 2026 (78.0) and the prior-year figure it gives (56.7). Note the Q3 2025 release stated about EUR 63.8bn on the basis then used, so the YoY depends on the restated comparator; recorded as the company reports it now."
 floor_observable = "Rheinmetall Backlog YoY growth"
 floor_growth_pct = 19
 floor_basis = "half of latest +38%"
@@ -577,7 +578,8 @@ constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the
 cadence = "quarterly interim report"
 action = "CUT: sell the full position (only if ever bought)"
 sightline_ready = true
-readings = "not recorded yet"
+readings = [{ quarter = "2024Q3", value = 190.056 }, { quarter = "2024Q4", value = 187.223 }, { quarter = "2025Q3", value = 202.408 }, { quarter = "2025Q4", value = 274.5 }, { quarter = "2026Q3", value = 364.2 }]
+readings_source = "Saab interim reports: order backlog SEK bn at quarter end (Q3 2025 report: 202,408 and 190,056 MSEK; FY2025 report: 274.5; Q3 2026 report: 364.2). Q1 and Q2 2026 not yet recorded."
 floor_observable = "Organic sales growth"
 floor_growth_pct = 22
 floor_basis = "management's own ~22% medium-term target (latest +30.6%)"
