@@ -4,7 +4,7 @@ run_equal_drift_options.py
 Read-only. Four portfolio options tested with the bull-run alpha removed:
 every risk asset's mean daily return is set to the same annual drift (8%, then
 5% as a harsher case); volatility, correlations and crash shapes are kept.
-Cash stays 2.5%/yr. SEK, band-rebalanced. URTH stands in for LF.
+Cash earns 0%. SEK, band-rebalanced. URTH stands in for LF.
 Terminal wealth: paired block bootstrap, 12 years, start 1,144,906 SEK, +6,500/month.
 """
 from __future__ import annotations

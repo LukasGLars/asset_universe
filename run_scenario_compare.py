@@ -39,7 +39,7 @@ DATA = config.raw_data_dir()
 START_WEALTH = 1_144_906     # account total 2026-12-15, SEK
 MONTHLY = 6_500              # operator's stated 6-7k/month
 YEARS, N_SIM, BLOCK = 12, 10_000, 21
-CASH_ANN = 0.025
+CASH_ANN = 0.0   # RC cash earns nothing (matches live tracking, where cash is unpriced)
 
 W1 = {"GC_F": .10, "AVGO": .20, "LLY": .25, "V": .10, "URTH": .25, "CASH": .10}
 risk = {k: v for k, v in W1.items() if k not in ("URTH", "CASH")}
