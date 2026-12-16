@@ -220,11 +220,12 @@ NEXT CONTRIBUTION
   Live Tracking  [Reactor Core C model vs MSCI World URTH, since 2026-12-01 close]
     Reactor Core C : +0.4%  (max drawdown -1.4%, rebalances 0)
     MSCI World URTH: -3.9%  (max drawdown -4.5%)
-    Difference     : +4.3% pp  (ahead; through 2026-12-16)
+    Difference     : +4.4% pp  (ahead; through 2026-12-16)
     Your account   : +0.6%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
     Last bars      : Broadcom 2026-12-15, Eli Lilly 2026-12-15, Gold 2026-12-16, LF Global Index 2026-12-15, MSCI World URTH 2026-12-15, Visa 2026-12-15
     Note           : model at target weights (no contributions, cash 0%); not the account balance
-    RC excl. LF    : +1.8%  (max drawdown -1.1%, rebalances 3; LF spread pro rata, cash unchanged)
+    RC excl. LF    : +1.9%  (max drawdown -1.1%, rebalances 3; LF spread pro rata, cash unchanged)
+    RC M2          : +2.1%  (max drawdown -1.2%, rebalances 0; LF 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10)
 
 ==============================================================
   Regime check (2026-12-15): RY=HIGH  BAA=TIGHT  -- no confirmed flip (window=3d)
@@ -319,15 +320,15 @@ AVGO peer valuation snapshot -- 2026-12-16
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
-MU          $784.23    $75.51   $203.77      2.70x        +170%     3.85x      0.02
-AMD         $437.68     $6.65    $17.64      2.65x        +165%    24.81x      0.15
-MRVL        $154.85     $3.65     $8.67      2.37x        +137%    17.87x      0.13
-AVGO*       $357.59    $13.14    $30.69      2.34x        +134%    11.65x      0.09
-NVDA        $119.84     $8.39    $16.62      1.98x         +98%     7.21x      0.07
-ASML      $1,319.75    $33.89    $57.10      1.69x         +69%    23.11x      0.34
-ANET        $199.72     $3.91     $6.04      1.54x         +54%    33.08x      0.61
-TSM         $328.93    $15.54    $23.42      1.51x         +51%    14.04x      0.28
-QCOM        $153.67    $10.53    $12.14      1.15x         +15%    12.65x      0.83
+MU          $786.41    $75.51   $203.77      2.70x        +170%     3.86x      0.02
+AMD         $442.91     $6.65    $17.64      2.65x        +165%    25.11x      0.15
+MRVL        $155.40     $3.65     $8.67      2.37x        +137%    17.93x      0.13
+AVGO*       $356.99    $13.14    $30.69      2.34x        +134%    11.63x      0.09
+NVDA        $120.49     $8.39    $16.62      1.98x         +98%     7.25x      0.07
+ASML      $1,317.55    $33.89    $57.10      1.69x         +69%    23.07x      0.34
+ANET        $200.82     $3.91     $6.04      1.54x         +54%    33.27x      0.61
+TSM         $329.29    $15.54    $23.42      1.51x         +51%    14.06x      0.28
+QCOM        $154.03    $10.53    $12.14      1.15x         +15%    12.68x      0.83
 
 * = AVGO
 
@@ -339,13 +340,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         24.81x       --    50
-ANET        33.08x       --    50
-ASML        23.11x       --    50
-AVGO        11.65x       --    50
-MRVL        17.87x       --    50
-MU           3.85x       --    50
-NVDA         7.21x       --    50
-QCOM        12.65x       --    50
-TSM         14.04x       --    50
+AMD         25.11x       --    50
+ANET        33.27x       --    50
+ASML        23.07x       --    50
+AVGO        11.63x       --    50
+MRVL        17.93x       --    50
+MU           3.86x       --    50
+NVDA         7.25x       --    50
+QCOM        12.68x       --    50
+TSM         14.06x       --    50
   accruing -- 50/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
