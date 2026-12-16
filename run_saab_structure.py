@@ -60,7 +60,7 @@ def main():
     days = (px.index[1:] - px.index[:-1]).days
     px["CASH"] = np.concatenate([[1.0], np.cumprod(1 + 0 * days)])
     print("=" * 100)
-    print(f"PROPOSED STRUCTURE WITH SAAB, SEK, band {REBAL_BAND:.0%}, cash 0%, {px.index[0].date()} -> {px.index[-1].date()}")
+    print(f"STRUCTURES WITH SAAB (see list), SEK, band {REBAL_BAND:.0%}, cash 0%, {px.index[0].date()} -> {px.index[-1].date()}")
     print("=" * 100)
     for n, w in OPTS.items():
         print(f"  {n}: " + ", ".join(f"{k} {v:g}" for k, v in w.items()))
