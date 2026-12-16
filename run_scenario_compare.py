@@ -91,6 +91,32 @@ def main() -> None:
     yr.columns = ["1) target", "2) excl. LF"]; yr.index = yr.index.year
     print(yr.to_string())
 
+    print("\n2b. STRESS WINDOWS (URTH drawdowns, SEK, total return of each portfolio)")
+    wins = [("2015-16 correction", "2015-08-10", "2016-02-11"), ("2018 Q4", "2018-09-20", "2018-12-24"),
+            ("Covid crash", "2020-02-19", "2020-03-23"), ("2022 bear", "2022-01-03", "2022-10-12"),
+            ("2025 spring", "2025-02-19", "2025-04-08")]
+    print(f"{'':22}{'URTH':>9}{'1) target':>11}{'2) excl. LF':>13}")
+    for name, a, b in wins:
+        try:
+            u = px["URTH"].loc[a:b]; r = [u.iloc[-1] / u.iloc[0] - 1]
+            for k in ("1", "2"):
+                e = eq[k].loc[a:b]; r.append(e.iloc[-1] / e.iloc[0] - 1)
+            print(f"{name:22}{r[0]*100:8.1f}%{r[1]*100:10.1f}%{r[2]*100:12.1f}%")
+        except Exception:
+            print(f"{name:22}  (no data)")
+    print("\n2c. EQUAL-DRIFT TEST: every asset's mean return set to the same 8%/yr (cash stays 2.5%),")
+    print("    so the bull-run alpha of AVGO/LLY/Visa/Gold is removed and only risk shape differs.")
+    ar = px.pct_change().dropna()
+    cols = [c for c in px.columns if c != "CASH"]
+    adj = ar.copy()
+    for c in cols:
+        adj[c] = ar[c] - ar[c].mean() + ((1.08) ** (1 / 252) - 1)
+    for key, w in (("1", W1), ("2", W2)):
+        r = sum(adj[c] * w[c] for c in w)            # daily-rebalanced constant mix
+        e = (1 + r).cumprod()
+        p = perf(e)
+        print(fmt(f"{key}) {'target' if key == '1' else 'excl. LF'}", p))
+
     print(f"\n3. TERMINAL WEALTH, {YEARS} years, start {START_WEALTH:,} SEK, +{MONTHLY:,}/month, "
           f"{N_SIM:,} paired block-bootstrap paths")
     r1, r2 = rets["1"].values, rets["2"].values
@@ -117,6 +143,23 @@ def main() -> None:
     print(f"\nPaired difference (2 minus 1): median {np.median(d):+,.0f}, P10 {np.percentile(d,10):+,.0f}, "
           f"P90 {np.percentile(d,90):+,.0f}; scenario 2 ahead in {(d > 0).mean()*100:.0f}% of paths")
     print(f"Contributions only (no growth): {contrib:,}")
+    print("\n3b. TERMINAL WEALTH, EQUAL-DRIFT (all risk assets 8%/yr, same bootstrap blocks)")
+    ad = adj.values; cols_all = list(adj.columns)
+    nn = len(ad); idx2 = rng.integers(0, nn - BLOCK, size=(N_SIM, nb))
+    ii = (idx2[:, :, None] + np.arange(BLOCK)).reshape(N_SIM, -1)[:, : steps * per]
+    print(f"{'':26}{'P10':>12}{'Median':>12}{'P90':>12}{'Median MaxDD':>14}")
+    res = {}
+    for key, w in (("1", W1), ("2", W2)):
+        wv = np.array([w.get(c, 0.0) for c in cols_all])
+        g = (1 + (ad @ wv)[ii]).reshape(N_SIM, steps, per).prod(axis=2)
+        v = np.full(N_SIM, float(START_WEALTH)); peak = v.copy(); mdd = np.zeros(N_SIM)
+        for t in range(steps):
+            v = v * g[:, t] + MONTHLY; peak = np.maximum(peak, v); mdd = np.minimum(mdd, v / peak - 1)
+        res[key] = v
+        p = np.percentile(v, [10, 50, 90])
+        print(f"{'1) target' if key == '1' else '2) excl. LF pro rata':26}{p[0]:12,.0f}{p[1]:12,.0f}{p[2]:12,.0f}{np.median(mdd)*100:13.1f}%")
+    d2 = res["2"] - res["1"]
+    print(f"Paired difference (2 minus 1): median {np.median(d2):+,.0f}; scenario 2 ahead in {(d2 > 0).mean()*100:.0f}% of paths")
     print("\nREAD WITH: in-sample mix; 2012-2026 is an AI/bull-heavy window, so levels flatter both;"
           " pre-tax, price/adjusted, TC 10bps per leg.")
 
