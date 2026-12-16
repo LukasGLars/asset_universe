@@ -32,6 +32,7 @@ OPTIONS = {
     "Pro rata, AVGO cap":   {"GC_F": 14.4, "CASH": 10, "LLY": 36.1, "V": 14.4, "AVGO": 25},
     "Grid top split":       {"GC_F": 10, "CASH": 20, "LLY": 40, "V": 10, "AVGO": 20},
     "Cash kept at 10":      {"GC_F": 15, "CASH": 10, "LLY": 40, "V": 10, "AVGO": 25},
+    "URTH index only":      {"URTH": 100},
 }
 PERIODS = [("2012-2022", "2012-01-01", "2022-12-31"), ("2023-2026", "2023-01-01", "2026-12-31")]
 
