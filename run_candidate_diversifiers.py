@@ -30,7 +30,7 @@ from run_equal_drift_options import prices
 from run_scenario_compare import load
 
 DATA = config.raw_data_dir()
-CANDS = {"ETN": "USD", "ISRG": "USD", "SAAB-B_ST": "SEK", "RHM_DE": "EUR", "LMT": "USD", "KTOS": "USD"}
+CANDS = {"ETN": "USD", "ISRG": "USD", "SAAB_B_ST": "SEK", "RHM_DE": "EUR", "LMT": "USD", "KTOS": "USD"}
 WINS = [("2018Q4", "2018-09-20", "2018-12-24"), ("Covid", "2020-02-19", "2020-03-23"),
         ("2022", "2022-01-03", "2022-10-12"), ("2025spr", "2025-02-19", "2025-04-08")]
 
