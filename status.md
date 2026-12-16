@@ -224,6 +224,7 @@ NEXT CONTRIBUTION
     Your account   : +1.0%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
     Last bars      : Broadcom 2026-12-15, Eli Lilly 2026-12-15, Gold 2026-12-15, LF Global Index 2026-12-14, MSCI World URTH 2026-12-14, Visa 2026-12-15
     Note           : model at target weights (no contributions, cash 0%); not the account balance
+    RC excl. LF    : +2.0%  (max drawdown -1.1%, rebalances 2; LF spread pro rata, cash unchanged)
 
 ==============================================================
   Regime check (2026-12-15): RY=HIGH  BAA=TIGHT  -- no confirmed flip (window=3d)
