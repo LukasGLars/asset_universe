@@ -14,7 +14,10 @@ a snapshot of the last build: rebuild to refresh. Base = the Reactor Core accoun
 War Chest and crypto are outside it. Targets are the exact model weights, ignoring
 the rebalance band. Whole shares (LF in fractional units); cash is what is left.
 
-    python build_dashboard.py
+    python build_dashboard.py [--public | --local | --both]    (default --both)
+
+The daily sync runs --public (the runner must never produce amounts); refresh_dashboard.ps1
+runs --local on your machine after pulling the synced series and refreshing prices.
 """
 from __future__ import annotations
 
@@ -184,11 +187,14 @@ def build(trades: dict | None, out: Path) -> None:
 
 
 def main() -> None:
-    build(None, RES / "dashboard.html")
-    try:
-        build(all_trade_lists(), RES / "dashboard_local.html")
-    except Exception as e:                    # the public page must never depend on this
-        print(f"dashboard_local.html skipped: {e}")
+    which = sys.argv[1] if len(sys.argv) > 1 else "--both"     # --public (CI) | --local | --both
+    if which in ("--public", "--both"):
+        build(None, RES / "dashboard.html")
+    if which in ("--local", "--both"):
+        try:
+            build(all_trade_lists(), RES / "dashboard_local.html")
+        except Exception as e:                # the public page must never depend on this
+            print(f"dashboard_local.html skipped: {e}")
 
 
 if __name__ == "__main__":
