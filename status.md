@@ -3,9 +3,9 @@ ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT
 ==============================================================================
 Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 ------------------------------------------------------------------------------
-  Gold                     141     745 kr   104,996 kr   9.2%  10.0%   -0.8%
+  Gold                     141     755 kr   106,490 kr   9.3%  10.0%   -0.7%
   Silver                     -     396 kr         0 kr   0.0%   0.0%   +0.0%
-  Eli Lilly                 19  14,026 kr   266,487 kr  23.3%  25.0%   -1.7%
+  Eli Lilly                 19  14,026 kr   266,487 kr  23.2%  25.0%   -1.8%
   Walmart                    -   1,258 kr         0 kr   0.0%   0.0%   +0.0%
   Cameco                     -     677 kr         0 kr   0.0%   0.0%   +0.0%
   Vertiv                     -   1,909 kr         0 kr   0.0%   0.0%   +0.0%
@@ -15,12 +15,12 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
   Spiltan Räntefond     738.53     153 kr   113,231 kr   9.9%   0.0%   +9.9%
   War Chest                  -     manual        19 kr   0.0%   0.0%   +0.0%
   Reactor Core Cash          -     manual   102,948 kr   9.0%  10.0%   -1.0%
-  Virtune Bitcoin            -      75 kr         0 kr   0.0%   0.0%   +0.0%
-  Virtune Staked ETH         -      33 kr         0 kr   0.0%   0.0%   +0.0%
+  Virtune Bitcoin            -      79 kr         0 kr   0.0%   0.0%   +0.0%
+  Virtune Staked ETH         -      35 kr         0 kr   0.0%   0.0%   +0.0%
   LF Global Index       419.65     595 kr   249,611 kr  21.8%  25.0%   -3.2%
 ------------------------------------------------------------------------------
-  TPV                                        1,145,508 kr
-    Reactor Core            782,646 kr  (68.3%)   target 65.0%  drift +3.3%
+  TPV                                        1,147,003 kr
+    Reactor Core            784,141 kr  (68.4%)   target 65.0%  drift +3.4%
     Global Index            249,611 kr  (21.8%)   target 25.0%  drift -3.2%
     Home Base               113,231 kr  ( 9.9%)   target 10.0%  drift -0.1%
     Crypto Sleeve                 0 kr  ( 0.0%)   target  0.0%  drift +0.0%
@@ -30,26 +30,26 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 FI@50 PACE TRACKER
 ==============================================================
   Start  (2025-07-21)  :       925,983 kr
-  Now                     :     1,145,508 kr
+  Now                     :     1,147,003 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
   Trigger now             :    16,459,386 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
-  AWAR (trailing)         :  +16.3%
+  AWAR (trailing)         :  +16.4%
   Required CAGR           :  +25.3%
-  Status                  :  BEHIND  (-9.0% margin)
+  Status                  :  BEHIND  (-8.9% margin)
 
-  Projected @ AWAR        :     9,216,234 kr
-  vs target               :   -11,582,220 kr  (deficit)
+  Projected @ AWAR        :     9,317,384 kr
+  vs target               :   -11,481,070 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,112,928 kr       ~2056
-  Conservative   +15%       8,156,620 kr       ~2046
-  Base           +20%      12,908,780 kr       ~2042
-  Current AWAR   +16%       9,216,234 kr       ~2045
-  Bull           +30%      31,309,984 kr       ~2037
+  Bear           +10%       5,117,537 kr       ~2056
+  Conservative   +15%       8,164,414 kr       ~2046
+  Base           +20%      12,921,667 kr       ~2042
+  Current AWAR   +16%       9,317,384 kr       ~2045
+  Bull           +30%      31,343,164 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -79,9 +79,9 @@ PORTFOLIO SIGNALS
 
   Position          Wt    21d   63d   63d med  252d med  W252     N  Note
   ----------------------------------------------------------------------
-  Gold            9.2%    LOW   LOW     +0.8%     +0.8%   71%   100  
+  Gold            9.3%    LOW   LOW     +0.8%     +0.8%   71%   100  
   Silver          0.0%    LOW   LOW     +0.7%     +0.7%   61%    72  
-  Eli Lilly      23.3%    LOW  HIGH     +2.4%     +2.4%   76%    62  
+  Eli Lilly      23.2%    LOW  HIGH     +2.4%     +2.4%   76%    62  
   Walmart         0.0%    LOW  HIGH     +1.1%     +1.1%   76%    46  
   Cameco          0.0%    MID   LOW     -0.1%     -0.1%   48%    31  
   Vertiv          0.0%    LOW   LOW     -1.2%     -1.2%   45%   143  
@@ -186,26 +186,26 @@ NEXT CONTRIBUTION
     Gap                          : +4.4%
     Gate                         : OPEN
     Note: not funded by contributions -- 
-    Denominator: 1,032,258 kr (6 positions carrying a target)
+    Denominator: 1,033,753 kr (6 positions carrying a target)
 
   Recession Mode  [Growth-Trend: S&P < 10m avg AND unemployment > 12m avg, month-end; ON shifts 20% LF Global Index -> cash]
     Recession mode status: OFF  (2026-11: S&P 733 vs 10m avg 731 [above]; unemployment 4.1% vs 12m avg 4.27% [not rising])
-    Action: OFF -- targets normal (LF Global Index 25%, cash 10%); LF Global Index is ~8,453 kr below its target.
+    Action: OFF -- targets normal (LF Global Index 25%, cash 10%); LF Global Index is ~8,827 kr below its target.
 
   Rebalance Check  [existing capital, band: 10pp absolute gap to target]
     Broadcom status: HOLD  (24.3% actual vs 20.0% target, gap -4.3%)
     Eli Lilly status: HOLD  (25.8% actual vs 25.0% target, gap -0.8%)
-    Gold status: HOLD  (10.2% actual vs 10.0% target, gap -0.2%)
-    LF Global Index status: HOLD  (24.2% actual vs 25.0% target, gap +0.8%)
+    Gold status: HOLD  (10.3% actual vs 10.0% target, gap -0.3%)
+    LF Global Index status: HOLD  (24.1% actual vs 25.0% target, gap +0.9%)
     Reactor Core Cash status: HOLD  (10.0% actual vs 10.0% target, gap +0.0%)
     Visa status: HOLD  (5.6% actual vs 10.0% target, gap +4.4%)
 
   Reactor Core Cash
     Balance        : 102,948 kr  (10.0% vs 10% target)
-    Shortfall      : 278 kr below target
+    Shortfall      : 427 kr below target
     Action         : none -- hold. This is the dip sleeve; the AVGO/LLY 5d-ROC trigger spends it, not a contribution.
 
-  Crash Plan  [cash 102,948 kr; 3 tranches of 34,409 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 25%, Eli Lilly 28%, LF Global Index 38%]
+  Crash Plan  [cash 102,948 kr; 3 tranches of 34,458 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 25%, Eli Lilly 28%, LF Global Index 38%]
     Broadcom status: PAUSED  (5d +14.0%; no crash buys -- operator pause; resume: python crash_plan.py resume "Broadcom")
     Eli Lilly status: ARMED  (5d -5.4%, trigger -10%)
     LF Global Index status: ARMED  (5d -2.8%, trigger -10%)
@@ -218,17 +218,17 @@ NEXT CONTRIBUTION
     Oil shock status: OFF  (WTI 1m avg $82, +40% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
   Live Tracking  [Reactor Core C model vs MSCI World URTH, since 2026-12-01 close]
-    Reactor Core C : +0.8%  (max drawdown -1.4%, rebalances 0)
-    MSCI World URTH: -3.9%  (max drawdown -4.5%)
-    Difference     : +4.7% pp  (ahead; through 2026-12-16)
-    Your account   : +1.1%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-16, Eli Lilly 2026-12-16, Gold 2026-12-16, LF Global Index 2026-12-15, MSCI World URTH 2026-12-15, Visa 2026-12-16
+    Reactor Core C : +1.1%  (max drawdown -1.4%, rebalances 0)
+    MSCI World URTH: -3.3%  (max drawdown -4.5%)
+    Difference     : +4.4% pp  (ahead; through 2026-12-17)
+    Your account   : +1.2%  (time-weighted, deposits removed; net deposits -435 kr; dividends count as deposits)
+    Last bars      : Broadcom 2026-12-16, Eli Lilly 2026-12-16, Gold 2026-12-17, LF Global Index 2026-12-16, MSCI World URTH 2026-12-16, Visa 2026-12-16
     Note           : model at target weights (no contributions, cash 0%); not the account balance
-    RC excl. LF    : +2.2%  (max drawdown -1.1%, rebalances 3; LF spread pro rata, cash unchanged)
-    RC M2          : +2.2%  (max drawdown -1.2%, rebalances 0; LF 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10)
-    RC M2+ServiceNow: +0.2%  (max drawdown -1.8%, rebalances 0; M2 with the 8-point slot in ServiceNow instead of Saab)
-    RC M2+AppLovin  : +1.9%  (max drawdown -1.7%, rebalances 0; M2 with the 8-point slot in AppLovin instead of Saab)
-    RC M2+Palantir  : +1.6%  (max drawdown -1.4%, rebalances 0; M2 with the 8-point slot in Palantir instead of Saab)
+    RC excl. LF    : +2.4%  (max drawdown -1.1%, rebalances 3; LF spread pro rata, cash unchanged)
+    RC M2          : +2.4%  (max drawdown -1.2%, rebalances 0; LF 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10)
+    RC M2+ServiceNow: +0.4%  (max drawdown -1.8%, rebalances 0; M2 with the 8-point slot in ServiceNow instead of Saab)
+    RC M2+AppLovin  : +2.2%  (max drawdown -1.7%, rebalances 0; M2 with the 8-point slot in AppLovin instead of Saab)
+    RC M2+Palantir  : +1.9%  (max drawdown -1.4%, rebalances 0; M2 with the 8-point slot in Palantir instead of Saab)
 
 ==============================================================
   Regime check (2026-12-16): RY=HIGH  BAA=TIGHT  -- no confirmed flip (window=3d)
@@ -260,8 +260,8 @@ Computing capped 252d distributions for 51 candidates ...
   WDC       N=1218  mu=  +7.8%  sigma= 32.6%  hist=27yr  [MODERATE]
   CIEN      N=1218  mu= +11.9%  sigma= 26.3%  hist=27yr  [MODERATE]
   DECK      N=1218  mu= +31.1%  sigma= 55.0%  hist=27yr  [MODERATE]
-  EXV1.DE   no data
   CMI       N=1218  mu= +23.0%  sigma= 33.6%  hist=27yr  [MODERATE]
+  EXV1.DE   no data
   GM        N= 613  mu=  +1.3%  sigma= 14.3%  hist=16yr  [SINGLE]
   FTNT      N= 613  mu=  -7.5%  sigma= 10.2%  hist=17yr  [SINGLE]
   COHR      max_up=71%  (M&A / corporate event detected, skipped)
