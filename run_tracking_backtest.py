@@ -31,21 +31,47 @@ OUT = ROOT / "comparison_results" / "tracking_backtest_series.csv"
 DATA = config.raw_data_dir()
 
 
-def sek(pos: dict) -> pd.Series:
+def fx_series(currency: str) -> pd.Series:
+    fx = reader.load(reader.ticker_path(DATA, "fx", f"{currency}SEK=X"))["close"].dropna()
+    return fx[~fx.index.duplicated(keep="last")]
+
+
+def sek(pos: dict, freeze_fx_at: str | None = None) -> pd.Series:
+    """Close in SEK. With freeze_fx_at the FX rate is held at that date's value, so the
+    difference to the normal series is the currency effect (used by build_dashboard)."""
     s = reader.load(reader.ticker_path(DATA, pos["category"], pos["ticker"]))["close"].dropna()
     s = s[~s.index.duplicated(keep="last")]
     if pos["currency"] in ("USD", "EUR"):
-        fx = reader.load(reader.ticker_path(DATA, "fx", f"{pos['currency']}SEK=X"))["close"].dropna()
-        fx = fx[~fx.index.duplicated(keep="last")]
+        fx = fx_series(pos["currency"])
+        if freeze_fx_at is not None:
+            return (s * float(fx.asof(pd.Timestamp(freeze_fx_at)))).dropna()
         s = (s * fx.reindex(s.index.union(fx.index)).ffill().reindex(s.index)).dropna()
     return s
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--start", default="2026-01-01")
-    start = ap.parse_args().start
+GOLD_PROXY = {"category": "commodities", "ticker": "GC_F", "currency": "USD"}   # same proxy run_comparison_backtest uses
 
+
+def gold_sek(pos: dict, freeze_fx_at: str | None = None) -> pd.Series:
+    """The Gold leg (an Avanza product with ~1 year of history) extended backwards with
+    gold futures in SEK, scaled to match at the splice. The leg is treated as USD gold,
+    so freezing FX divides the USD/SEK path out of the whole spliced series."""
+    a = sek(pos)
+    usd = fx_series("USD")
+    g = sek(GOLD_PROXY)
+    pre = g[g.index < a.index[0]]
+    pre = pre * (a.iloc[0] / g.asof(a.index[0]))
+    s = pd.concat([pre, a])
+    s = s[~s.index.duplicated(keep="last")]
+    if freeze_fx_at is not None:
+        fx = usd.reindex(usd.index.union(s.index)).ffill().reindex(s.index)
+        s = (s / fx * float(usd.asof(pd.Timestamp(freeze_fx_at)))).dropna()
+    return s
+
+
+def build_navs(start: str, freeze_fx: bool = False) -> pd.DataFrame:
+    """The tracked models (plus URTH as 'bench') from `start`, rebased to 100."""
+    fz = start if freeze_fx else None
     cfg = portfolio._load_portfolio_config()
     pos = {p["name"]: p for p in cfg["positions"]}
     base = {n: float(p.get("target_weight") or 0) for n, p in pos.items() if float(p.get("target_weight") or 0) > 0}
@@ -55,18 +81,18 @@ def main() -> None:
     for n in base:
         p = lt.PROXY if n == lt.PROXIED_LEG else pos[n]
         if p.get("ticker") and p.get("category"):
-            px[n] = sek(p)
+            px[n] = gold_sek(p, fz) if n == "Gold" else sek(p, fz)
     frame = pd.DataFrame(px)
-    bench = sek(lt.PROXY)
+    bench = sek(lt.PROXY, fz)
 
     navs = {}
     navs["model"] = lt.model_nav(frame, base, REBAL_BAND, caps, start=start)[0]
     t2 = lt.exclude_leg(base, lt.PROXIED_LEG, set(frame.columns), caps)
     navs["model_exlf"] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]), t2, REBAL_BAND, caps, start=start)[0]
-    navs["model_m2"] = lt.model_nav(frame.assign(Saab=sek(lt.SAAB_POS)), lt.M2_TARGETS, REBAL_BAND, caps, start=start)[0]
+    navs["model_m2"] = lt.model_nav(frame.assign(Saab=sek(lt.SAAB_POS, fz)), lt.M2_TARGETS, REBAL_BAND, caps, start=start)[0]
     for col, (leg, p) in lt.SLOT_MODELS.items():
         try:
-            navs[col] = lt.model_nav(frame.assign(**{leg: sek(p)}), lt.m2_slot_targets(leg), REBAL_BAND, caps, start=start)[0]
+            navs[col] = lt.model_nav(frame.assign(**{leg: sek(p, fz)}), lt.m2_slot_targets(leg), REBAL_BAND, caps, start=start)[0]
         except ValueError as e:      # no complete price row on/after start (e.g. short history)
             print(f"{col}: skipped ({e})")
 
@@ -76,8 +102,18 @@ def main() -> None:
     out = out.dropna()
     out = out / out.iloc[0] * 100
     out.index.name = "date"
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    out.to_csv(OUT, float_format="%.4f")
+    return out
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--start", default="2026-01-01")
+    ap.add_argument("--out", default=str(OUT), help="CSV path (default: the 2026 backtest file)")
+    args = ap.parse_args()
+    start, path = args.start, Path(args.out)
+    out = build_navs(start)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(path, float_format="%.4f")
     print(f"BACKTEST (not live): {out.index[0].date()} -> {out.index[-1].date()}  start={start}, band {REBAL_BAND:.0%}")
     for c in out.columns:
         s = out[c]

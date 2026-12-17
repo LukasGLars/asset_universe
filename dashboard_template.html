@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Asset Universe - all models</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -21,7 +21,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 </style></head><body>
 <div id="tip" role="tooltip"></div>
 <h1>Asset Universe: all models</h1>
-<p class="s">Hover a model, card or holding to read what it is; hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), a labelled backtest from 2026-01-01, and the 2004-2026 backtest of structures A-D.</p>
+<p class="s">Hover a model, card or holding to read what it is; hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
 
 <h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
 <p class="s" id="asof"></p>
@@ -31,34 +31,33 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <table id="t1"></table>
 
 <h2>Backtest from 2026-01-01 (not live): the same models, longer record</h2>
-<p class="s">Today's targets applied to past prices, LF = URTH, in-sample, no account line. Not a live result: read it against the live view above.</p>
+<p class="s">Today's targets applied to past prices, LF = URTH, in-sample, no account line. Not a live result: read it against the live view above. <span id="fxb"></span></p>
 <div class="k" id="k5"></div>
 <div class="lg" id="lg5"></div>
 <div class="box"><canvas id="c5" role="img" aria-label="Backtest from 2026-01-01 of the tracked models vs URTH">Backtest since January.</canvas></div>
 
+<h2>Backtest from about 2021-04 (not live): a longer record incl. the 2022 drawdown</h2>
+<p class="s" id="fxb2"></p>
+<div class="k" id="k6"></div>
+<div class="lg" id="lg6"></div>
+<div class="box"><canvas id="c6" role="img" aria-label="Backtest from 2021-04 of the tracked models vs URTH">Backtest since 2021.</canvas></div>
+
 <h2>Live tracking: holdings</h2>
+<p class="s" id="fxh"></p>
 <div class="lg" id="lg2"></div>
 <div class="box" style="height:260px"><canvas id="c2" role="img" aria-label="Per-holding return since 2026-12-01">Holdings.</canvas></div>
-
-<h2>Backtest 2004-2026: structures A-D vs SPY, growth of 1 (log)</h2>
-<div class="k" id="k3"></div>
-<div class="lg" id="lg3"></div>
-<div class="box"><canvas id="c3" role="img" aria-label="Log growth of 1 for structures A to D and SPY">Backtest.</canvas></div>
-<h2>Backtest 2004-2026: drawdown</h2>
-<div class="box" style="height:260px"><canvas id="c4" role="img" aria-label="Worst monthly drawdown for structures A to D and SPY">Drawdown.</canvas></div>
 <script>
-const LT=__LT__, BT=__BT__, LB=__LB__, DESC=__DESC__, TRADES=__TRADES__;
+const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
 const L=[['model','Reactor Core C (model)',C[0],[]],['model_exlf','C ex-LF (pro rata)',C[1],[]],['model_m2','M2 + Saab',C[2],[]],['model_m2_now','M2 + ServiceNow',C[3],[4,2]],['model_m2_app','M2 + AppLovin',C[4],[4,2]],['model_m2_pltr','M2 + Palantir',C[7],[4,2]],['bench','MSCI World URTH','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
 const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]]];
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
 const tip=document.getElementById('tip'); const charts={};
 function metrics(key){const rows=[];
- const calc=(S,lab)=>{const a=S[key];if(!a)return;const v=a.filter(x=>x!=null);if(v.length<2)return;let p=0,dd=0;v.forEach(x=>{p=Math.max(p,x);dd=Math.min(dd,x/p-1)});const ret=v[v.length-1]-100,b=S.bench,rel=(b&&key!=='bench')?f(ret-(b[b.length-1]-100)).replace('%',' pp'):'';
-  rows.push(`<tr><td>${lab}</td><td>${f(ret)}</td><td>${rel}</td><td>${f(dd*100)}</td><td>${dd<0?(ret/Math.abs(dd*100)).toFixed(1):''}</td></tr>`)};
- calc(LT,'Live from '+LT.dates[0].slice(5));calc(LB,'Backtest from '+LB.dates[0]);
- if(BT.stats[key]){const s=BT.stats[key];return `<table class=tt><tr><th>2004-2026</th><th>CAGR</th><th>Max DD</th><th>Multiple</th></tr><tr><td>Backtest</td><td>${s.cagr}%</td><td>${s.maxdd}%</td><td>${s.mult}x</td></tr></table>`}
- return rows.length?`<table class=tt><tr><th>Period</th><th>Return</th><th>vs URTH</th><th>Max DD</th><th>Ret/DD</th></tr>${rows.join('')}</table><i>Ret/DD = return divided by max drawdown (backtest is today's targets on past prices).</i>`:''}
+ const fxp=tag=>{const v=FX[tag]&&FX[tag][key];return v==null?'':f(v).replace('%',' pp')};const calc=(S,lab,tag)=>{const a=S[key];if(!a)return;const v=a.filter(x=>x!=null);if(v.length<2)return;let p=0,dd=0;v.forEach(x=>{p=Math.max(p,x);dd=Math.min(dd,x/p-1)});const ret=v[v.length-1]-100,b=S.bench,rel=(b&&key!=='bench')?f(ret-(b[b.length-1]-100)).replace('%',' pp'):'';
+  rows.push(`<tr><td>${lab}</td><td>${f(ret)}</td><td>${rel}</td><td>${f(dd*100)}</td><td>${dd<0?(ret/Math.abs(dd*100)).toFixed(1):''}</td><td>${fxp(tag)}</td></tr>`)};
+ calc(LT,'Live from '+LT.dates[0].slice(5),'live');calc(LB,'Backtest from '+LB.dates[0],'bt');calc(LB2,'Backtest from '+LB2.dates[0],'bt2');
+ return rows.length?`<table class=tt><tr><th>Period</th><th>Return</th><th>vs URTH</th><th>Max DD</th><th>Ret/DD</th><th>of which FX</th></tr>${rows.join('')}</table><i>Ret/DD = return divided by max drawdown (backtest is today's targets on past prices).</i>`:''}
 function show(e,key){const t=DESC[key];if(!t)return;tip.textContent=t;const m=metrics(key);if(m||TRADES[key])tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'}
 function hl(cid,key){const c=charts[cid];if(!c)return;c.data.datasets.forEach(d=>{d.borderWidth=key==null?2:(d._key===key?4:1);d.borderColor=key==null||d._key===key?d._col:d._col+'44'});c.update('none')}
 function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mousemove',e=>show(e,k));el.addEventListener('mouseenter',()=>hl(cid,k));el.addEventListener('mouseleave',()=>{tip.style.display='none';hl(cid,null)})})}
@@ -68,27 +67,25 @@ const lineOpts=(log,fmt)=>({responsive:true,maintainAspectRatio:false,interactio
 const ds=(key,label,col,dash,data,pr)=>({label:label,_key:key,_col:col,data:data,borderColor:col,borderDash:dash||[],borderWidth:2,pointRadius:pr||0,tension:0});
 const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById(id),{type:'line',data:{labels:labels,datasets:sets},options:lineOpts(log,fmt)})};
 
-document.getElementById('asof').textContent='Through '+last(LT.dates)+'. Cash 0%, no contributions in model lines; account removes deposits.';
-cards('k1',L.map(x=>{const r=last(LT[x[0]])-100;return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(r)}</em><span>vs URTH ${f(r-(last(LT.bench)-100))} pp</span></div>`}).join(''),'c1');
+const fxv=(tag,k)=>{const v=FX[tag]&&FX[tag][k];return v==null?'':f(v).replace('%',' pp')};
+const usd=tag=>FX.usdsek&&FX.usdsek[tag]!=null?'USD/SEK '+f(FX.usdsek[tag])+' over the period ('+(FX.usdsek[tag]>=0?'a weaker':'a stronger')+' krona flatters USD assets, so part of each return is currency).':'';
+document.getElementById('asof').textContent='Through '+last(LT.dates)+'. Cash 0%, no contributions in model lines; account removes deposits. '+usd('live');
+cards('k1',L.map(x=>{const r=last(LT[x[0]])-100,fx=fxv('live',x[0]);return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(r)}</em><span>vs URTH ${f(r-(last(LT.bench)-100))} pp</span>${fx?`<span>of which FX ${fx}</span>`:''}</div>`}).join(''),'c1');
 leg('lg1',L.map(x=>[x[1],x[2],x[0]]),'c1');
 mk('c1',LT.dates,L.map(x=>ds(x[0],x[1],x[2],x[3],LT[x[0]],2)),false,v=>v.toFixed(1));
-let t='<tr><th>Series</th><th>Return</th><th>vs URTH (pp)</th><th>Worst day-end vs peak</th></tr>';
-L.forEach(x=>{const a=LT[x[0]];let p=0,dd=0;a.forEach(v=>{if(v==null)return;p=Math.max(p,v);dd=Math.min(dd,v/p-1)});t+=`<tr><td class="n" data-k="${x[0]}">${x[1]}</td><td>${f(last(a)-100)}</td><td>${f((last(a)-100)-(last(LT.bench)-100))}</td><td>${f(dd*100)}</td></tr>`});
+let t='<tr><th>Series</th><th>Return</th><th>of which FX (pp)</th><th>vs URTH (pp)</th><th>Worst day-end vs peak</th></tr>';
+L.forEach(x=>{const a=LT[x[0]];let p=0,dd=0;a.forEach(v=>{if(v==null)return;p=Math.max(p,v);dd=Math.min(dd,v/p-1)});t+=`<tr><td class="n" data-k="${x[0]}">${x[1]}</td><td>${f(last(a)-100)}</td><td>${fxv('live',x[0]).replace(' pp','')}</td><td>${f((last(a)-100)-(last(LT.bench)-100))}</td><td>${f(dd*100)}</td></tr>`});
 document.getElementById('t1').innerHTML=t;wire(document.getElementById('t1'),'c1');
 
-const L5=L.filter(x=>x[0] in LB);
-cards('k5',L5.map(x=>{const a=LB[x[0]];let p=0,dd=0;a.forEach(v=>{p=Math.max(p,v);dd=Math.min(dd,v/p-1)});return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(last(a)-100)}</em><span>max DD ${f(dd*100)}</span></div>`}).join(''),'c5');
-leg('lg5',L5.map(x=>[x[1],x[2],x[0]]),'c5');
-mk('c5',LB.dates,L5.map(x=>ds(x[0],x[1],x[2],x[3],LB[x[0]])),false,v=>v.toFixed(0));
+function backtest(S,tag,k,lg,c,note){const Lx=L.filter(x=>x[0] in S);
+ cards(k,Lx.map(x=>{const a=S[x[0]];let p=0,dd=0;a.forEach(v=>{p=Math.max(p,v);dd=Math.min(dd,v/p-1)});const fx=fxv(tag,x[0]);return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(last(a)-100)}</em><span>max DD ${f(dd*100)}</span>${fx?`<span>of which FX ${fx}</span>`:''}</div>`}).join(''),c);
+ leg(lg,Lx.map(x=>[x[1],x[2],x[0]]),c);
+ mk(c,S.dates,Lx.map(x=>ds(x[0],x[1],x[2],x[3],S[x[0]])),false,v=>v.toFixed(0));
+ document.getElementById(note).textContent='From '+S.dates[0]+' to '+last(S.dates)+'. '+usd(tag)}
+backtest(LB,'bt','k5','lg5','c5','fxb');
+backtest(LB2,'bt2','k6','lg6','c6','fxb2');
 
+{const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
 leg('lg2',H.map(x=>[x[0],x[1],x[0]]),'c2');
 mk('c2',LT.dates,H.map(x=>ds(x[0],x[0],x[1],[],LT[x[0]],2)),false,v=>v.toFixed(0));
-
-const BC={"A: Static":C[0],"B: EW Rotation":C[1],"C: Regime-Tilted":C[2],"D: Hybrid":C[5],"SPY":"#878787"};
-const BD={"SPY":[6,4],"C: Regime-Tilted":[2,2],"D: Hybrid":[8,3,2,3]};
-const bn=Object.keys(BT.eq);
-cards('k3',bn.map(n=>{const s=BT.stats[n];return `<div data-k="${n}"><b style="color:${BC[n]}">${n}</b><span>CAGR ${s.cagr}%</span><span>Max DD ${s.maxdd}%</span><span>${s.mult}x</span></div>`}).join(''),'c3');
-leg('lg3',bn.map(n=>[n,BC[n],n]),'c3');
-mk('c3',BT.months,bn.map(n=>ds(n,n,BC[n],BD[n],BT.eq[n])),true,v=>[1,2,5,10,20,50,100,200,500].includes(v)?v+'x':'');
-mk('c4',BT.months,bn.map(n=>ds(n,n,BC[n],BD[n],BT.dd[n])),false,v=>v+'%');
 </script></body></html>
