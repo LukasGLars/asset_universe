@@ -36,8 +36,9 @@ Dashboard shows an "of which FX" figure (pp of SEK return from USD/SEK: model vs
 same model with FX frozen at the start; Gold treated as USD gold; LF/Spiltan are
 SEK funds, not separated). The 2004-26 A-D charts were removed. The 2021-04-15
 backtest (APP's first bar; Gold extended back with GC=F) is in-sample: M2+APP +560%,
-+PLTR +543%, +Saab +485% (max DD -17%, the shallowest), +NOW +370%. NOT verified in
-CI yet: tonight's sync is the first run of the 2021 step.
++PLTR +543%, +Saab +485% (max DD -17%, the shallowest), +NOW +370%. CI ran the 2021
+step on 2026-12-17 (sync commit a4bad1f rewrote the whole 2021 CSV, so check that
+its Gold/price history matches the local store if the numbers look off).
 ## Slot candidates tracked as live models: M2+NOW / M2+APP / M2+PLTR (2026-12-16)
 
 The operator's stated job for M2's 8-point slot is **performance and terminal
