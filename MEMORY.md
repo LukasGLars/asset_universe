@@ -7,6 +7,18 @@ sleeve tests that were tried and closed, correlation analysis, etc.) lives in
 the operator's personal memory file, not in this repo — ask if you need it;
 this file is meant to be self-contained for day-to-day continuation.
 
+## Tracking backtest view and interactive dashboard (2026-12-17)
+
+`run_tracking_backtest.py` (read-only) replays the live-tracking models (model,
+excl. LF, M2 with Saab, M2 with NOW/APP/PLTR) from a fixed earlier start
+(`--start`, default 2026-01-01) using the same `live_tracking.model_nav`, band,
+caps and URTH proxy for LF; output `comparison_results/tracking_backtest_series.csv`.
+It is a BACKTEST (today's targets on past prices, in-sample, no account line),
+kept apart from live tracking, which stays at 2026-12-01 (structure C adoption)
+so every live line is comparable to the account. `comparison_results/dashboard.html`
+is a standalone page (Chart.js from a CDN) with hover descriptions per model and
+holding; it is built from the CSVs by a script that is not in the repo, so it
+is a snapshot until rebuilt.
 ## Slot candidates tracked as live models: M2+NOW / M2+APP / M2+PLTR (2026-12-16)
 
 The operator's stated job for M2's 8-point slot is **performance and terminal
