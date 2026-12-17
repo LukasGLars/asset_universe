@@ -25,6 +25,19 @@ target weights. Base = the Reactor Core account (Gold, AVGO, LLY, Visa, LF, Reac
 Core Cash; Spiltan, War Chest, crypto excluded), band ignored, whole shares (LF in
 fund units), cash = what is left, prices from the local store. Keep the amounts
 out of the public page: the repo is public.
+
+Daily automation (2026-12-17): `sync.yml` runs `run_tracking_backtest.py` (2026-01-01
+and `--start 2021-04-01 --out ..._2021_series.csv`) and `build_dashboard.py --public`
+(continue-on-error, never produces amounts). Locally the scheduled task
+`AssetUniverse_RefreshDashboard` (Mon-Fri 08:30, `refresh_dashboard.ps1`) pulls,
+refreshes prices (~7 min) and builds `dashboard_local.html`; serve it with the
+`dashboard` preview in `.claude/launch.json` (uncommitted) or open the file.
+Dashboard shows an "of which FX" figure (pp of SEK return from USD/SEK: model vs
+same model with FX frozen at the start; Gold treated as USD gold; LF/Spiltan are
+SEK funds, not separated). The 2004-26 A-D charts were removed. The 2021-04-15
+backtest (APP's first bar; Gold extended back with GC=F) is in-sample: M2+APP +560%,
++PLTR +543%, +Saab +485% (max DD -17%, the shallowest), +NOW +370%. NOT verified in
+CI yet: tonight's sync is the first run of the 2021 step.
 ## Slot candidates tracked as live models: M2+NOW / M2+APP / M2+PLTR (2026-12-16)
 
 The operator's stated job for M2's 8-point slot is **performance and terminal
