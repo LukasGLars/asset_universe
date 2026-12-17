@@ -6,7 +6,8 @@ contributions, deposits and trade timing, which would flatter or punish the
 structure for things it did not do. The model holds the current per-position
 targets from config/portfolio.toml, starting at the adoption-day close,
 rebalanced to target by the same rule as the live system (any leg more than
-REBAL_BAND from target, or above its max_weight cap). Cash earns 0%.
+REBAL_BAND_REL of its target away, cash more than REBAL_BAND, or a leg above its
+max_weight cap). Cash earns 0%.
 
 Benchmark: URTH (iShares MSCI World ETF), dividend-adjusted, in SEK. It also
 prices the model's LF Global Index leg: the LF NAV publishes a day late and so
@@ -52,7 +53,7 @@ STALE_DAYS = 4                # calendar days behind the newest input bar
 
 
 def model_nav(prices: pd.DataFrame, targets: dict, band: float, caps: dict | None = None,
-              start: str = START) -> tuple[pd.Series, int]:
+              start: str = START, rel_band: float | None = None) -> tuple[pd.Series, int]:
     """Daily NAV (start = 100) of a target-weight portfolio.
 
     prices: SEK closes, one column per non-cash target. Cash (any target name
@@ -79,9 +80,12 @@ def model_nav(prices: pd.DataFrame, targets: dict, band: float, caps: dict | Non
         out.append((d, nav))
         w = {n: v / nav for n, v in vals.items()}
         w_cash = cash / nav
-        drift = max([abs(w[n] - targets[n]) for n in names] + [abs(w_cash - cash_w)])
+        # rel_band (opt-in): a leg's line is rel_band x its target; cash keeps the
+        # absolute band (same rule as vol_target.rebalance_instructions).
+        off = any(abs(w[n] - targets[n]) > (rel_band * targets[n] if rel_band is not None and targets[n] > 0 else band)
+                  for n in names) or abs(w_cash - cash_w) > band
         over_cap = any(w[n] > caps[n] for n in names if n in caps)
-        if drift > band or over_cap:
+        if off or over_cap:
             hold = {n: nav * targets[n] / row[n] for n in names}
             cash = nav * cash_w
             rebal += 1

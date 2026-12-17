@@ -100,6 +100,11 @@ category = "equities"
 bucket   = "reactor_core"
 target_weight = 0.25   # 20 -> 25 on 2026-11-25 (operator: LLY tilt; backtest +0.8pp CAGR,
                        # MaxDD -20.8% vs -21.1%; increases reliance on LLY -- MEMORY.md)
+# Trim cap (2026-12-17): LLY's worst 21-session loss is -22% (SEK, 2001-26), so
+# a 10%-of-account loss budget (the rule behind Broadcom's 25%) puts the line at
+# 45%. Matters for the excl.-LF structure (LLY target ~36%), where the +-30%
+# band alone would allow ~47%.
+max_weight = 0.45
 
 [[positions]]
 name     = "Walmart"
@@ -136,11 +141,15 @@ currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
 target_weight = 0.20   # 15 -> 20 on 2026-12-01 (structure C; was 20 -> 15 on 2026-11-25)
-# Concentration cap (operator decision 2026-11-22): trim back to the 20%
-# target whenever Broadcom exceeds 25% of the account, inside the +-10pp band.
-# Insurance against a customer-loss gap: -40% at the cap ~ -9.5% of the
+# Concentration cap (operator decision 2026-11-22, 25 -> 28 on 2026-12-17):
+# trim back to target whenever Broadcom exceeds 28% of the account, inside the
+# band. Insurance against a customer-loss gap: -40% at 25% ~ -9.5% of the
 # portfolio vs -11.1% at the old 30% line; ~0.4pp CAGR cost in 2010-26.
-max_weight = 0.25
+# Raised to 28% for the excl.-LF structure, where Broadcom's TARGET is 25%:
+# a cap equal to the target trimmed it ~16 times a year (270 full rebalances
+# since 2009) and made the band irrelevant; at 28% it is ~1.7 a year. 28% =
+# crash_plan's single-stock ceiling (tests pin the two together).
+max_weight = 0.28
 
 # ── Visa (2026-11-25, operator decision) ─────────────────────────────────────
 # Takes 5pp of the AVGO slot: a broad, AI-independent compounder (payments

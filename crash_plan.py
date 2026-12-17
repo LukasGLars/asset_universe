@@ -15,8 +15,8 @@ the rule:
                2026-11-05), so only half is exposed to it.
   - Limit    : at most 2 tranches per holding, so one name can never take the
                whole reserve.
-  - Cap      : never above 28% of the account for a stock (Broadcom 25%,
-               matching its trim cap since 2026-11-22), 38% for the index.
+  - Cap      : never above 28% of the account for a stock (Broadcom 28%,
+               matching its trim cap since 2026-12-17), 38% for the index.
   - Several firing on one run split what is left equally.
 
 Tranches used and open second halves are the state prices cannot show; they
@@ -50,7 +50,7 @@ SECOND_DROP = 0.10
 
 # Holding -> (store category, ticker, cap as a fraction of the account).
 HOLDINGS = {
-    "Broadcom": ("equities", "AVGO", 0.25),   # = its max_weight trim cap (2026-11-22)
+    "Broadcom": ("equities", "AVGO", 0.28),   # = its max_weight trim cap (25% 2026-11-22, 28% 2026-12-17)
     "Eli Lilly": ("equities", "LLY", 0.28),
     "LF Global Index": ("avanza", "417655", 0.38),
 }

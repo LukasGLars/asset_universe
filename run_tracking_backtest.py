@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from asset_universe import config, portfolio
 from asset_universe.store import reader
 import live_tracking as lt
-from vol_target import REBAL_BAND
+from vol_target import REBAL_BAND, REBAL_BAND_REL
 
 OUT = ROOT / "comparison_results" / "tracking_backtest_series.csv"
 DATA = config.raw_data_dir()
@@ -86,13 +86,13 @@ def build_navs(start: str, freeze_fx: bool = False) -> pd.DataFrame:
     bench = sek(lt.PROXY, fz)
 
     navs = {}
-    navs["model"] = lt.model_nav(frame, base, REBAL_BAND, caps, start=start)[0]
+    navs["model"] = lt.model_nav(frame, base, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
     t2 = lt.exclude_leg(base, lt.PROXIED_LEG, set(frame.columns), caps)
-    navs["model_exlf"] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]), t2, REBAL_BAND, caps, start=start)[0]
-    navs["model_m2"] = lt.model_nav(frame.assign(Saab=sek(lt.SAAB_POS, fz)), lt.M2_TARGETS, REBAL_BAND, caps, start=start)[0]
+    navs["model_exlf"] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]), t2, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
+    navs["model_m2"] = lt.model_nav(frame.assign(Saab=sek(lt.SAAB_POS, fz)), lt.M2_TARGETS, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
     for col, (leg, p) in lt.SLOT_MODELS.items():
         try:
-            navs[col] = lt.model_nav(frame.assign(**{leg: sek(p, fz)}), lt.m2_slot_targets(leg), REBAL_BAND, caps, start=start)[0]
+            navs[col] = lt.model_nav(frame.assign(**{leg: sek(p, fz)}), lt.m2_slot_targets(leg), REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
         except ValueError as e:      # no complete price row on/after start (e.g. short history)
             print(f"{col}: skipped ({e})")
 
@@ -114,7 +114,7 @@ def main() -> None:
     out = build_navs(start)
     path.parent.mkdir(parents=True, exist_ok=True)
     out.to_csv(path, float_format="%.4f")
-    print(f"BACKTEST (not live): {out.index[0].date()} -> {out.index[-1].date()}  start={start}, band {REBAL_BAND:.0%}")
+    print(f"BACKTEST (not live): {out.index[0].date()} -> {out.index[-1].date()}  start={start}, band +-{REBAL_BAND_REL:.0%} of target")
     for c in out.columns:
         s = out[c]
         print(f"  {c:14} {s.iloc[-1]-100:+7.1f}%   max drawdown {(s / s.cummax() - 1).min():7.1%}")

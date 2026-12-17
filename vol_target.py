@@ -87,6 +87,19 @@ BASE_WEIGHTS = {"GC_F": 0.25, "AVGO": 0.40, "LLY": 0.35}
 # available gain is captured by 8-10% regardless.
 REBAL_BAND = 0.10
 
+# Relative add/trim lines (2026-12-17). A 10pp ABSOLUTE band is +70% of a 14%
+# target (Gold, Visa: they would essentially never add) but only +-28% of a 36%
+# target (LLY), so it protects the big leg least. Reactor Core excl. LF
+# (LLY 36 / AVGO 25 / Gold 14 / Visa 14 / cash 10) tested at +-20..50% of each
+# target, 2009-09 -> 2026 and 2021-04 -> 2026, 0.10% per traded leg, in-sample:
+# CAGR flat at 27.7-28.8% and max DD -23.8% to -25% whatever the width, so the
+# choice rests on churn and concentration. +-30% = about 2 rebalances a year and
+# peak weights AVGO ~31% / LLY ~46% (15pp absolute let LLY reach ~54%).
+# Applies to every leg with a target; cash (and any zero-target leg) stays on
+# the absolute REBAL_BAND. Callers opt in with rel_band=REBAL_BAND_REL.
+REBAL_BAND_REL = 0.30
+REBAL_ABS_ONLY = frozenset({"Reactor Core Cash"})
+
 
 def compute_vol_target_weights(avgo_prices: pd.Series) -> dict:
     """
@@ -158,6 +171,8 @@ def rebalance_instructions(
     rc_total: float,
     band: float = REBAL_BAND,
     caps: dict[str, float] | None = None,
+    rel_band: float | None = None,
+    abs_only: frozenset = REBAL_ABS_ONLY,
 ) -> dict[str, dict]:
     """For each of GC_F/AVGO/LLY: whether ALREADY-HELD capital has drifted
     more than `band` from `target_weights` (distinct from next_contribution's
@@ -195,7 +210,11 @@ def rebalance_instructions(
         # exactly the edge. 1e-9 precision is far tighter than any real
         # portfolio weight needs, so this only ever corrects float noise.
         cap = caps.get(tkr)
-        out_of_band = round(abs(gap), 9) > band or (cap is not None and round(cur - cap, 9) > 0)
+        # rel_band (opt-in): the line is rel_band x target for a targeted leg,
+        # so a small leg gets a small absolute window. Cash and zero-target
+        # legs keep the absolute `band`.
+        limit = rel_band * tgt if (rel_band is not None and tgt > 0 and tkr not in abs_only) else band
+        out_of_band = round(abs(gap), 9) > round(limit, 9) or (cap is not None and round(cur - cap, 9) > 0)
         gap_kr = gap * rc_total
         price = prices.get(tkr) or 0.0
         shares = round(abs(gap_kr) / price) if (out_of_band and price > 0) else 0
@@ -205,6 +224,7 @@ def rebalance_instructions(
             "target": tgt,
             "gap": gap,
             "gap_kr": gap_kr,
+            "limit": limit,
             "out_of_band": out_of_band,
             "action": ("BUY" if gap > 0 else "SELL") if out_of_band else "HOLD",
             "shares": shares,

@@ -10,7 +10,7 @@ Composes rules that already exist -- adds none:
               printed as NO RULE -- a gap, not a hold.
   - size    : per-asset target_weight (config/portfolio.toml) against the
               same denominator fi_tracker uses (positions carrying a target),
-              traded only outside vol_target.REBAL_BAND. CUT overrides: sell
+              traded only outside the band (vol_target.REBAL_BAND_REL of target). CUT overrides: sell
               all.
   - crypto  : the trend rule's exposure x the leg's full size
               (run_crypto_trend.sleeve_capital: target_weight x base).
@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from next_contribution import next_contribution_target
 from sightline import entry_state, CUT, REQUALIFIED, derive_state
-from vol_target import REBAL_BAND, rebalance_instructions
+from vol_target import REBAL_BAND, REBAL_BAND_REL, rebalance_instructions
 
 # Trend-rule ticker -> the ETP row that holds it. One definition, in
 # run_crypto_trend; checked against portfolio.toml by the tests.
@@ -64,6 +64,7 @@ def decide(
     crypto_signals: dict[str, dict],
     crypto_capital: dict[str, float],
     band: float = REBAL_BAND,
+    rel_band: float | None = REBAL_BAND_REL,
 ) -> dict:
     """positions: [{name, ticker, bucket, value_sek, price_sek, target}].
 
@@ -78,7 +79,7 @@ def decide(
     tgt = {p["name"]: p["target"] for p in targeted}
     px = {p["name"]: p["price_sek"] or 0.0 for p in targeted}
     caps = {p["name"]: p["max_weight"] for p in targeted if p.get("max_weight")}
-    rebal = rebalance_instructions(cur, tgt, px, denom, band, caps=caps)
+    rebal = rebalance_instructions(cur, tgt, px, denom, band, caps=caps, rel_band=rel_band)
 
     sleeve_sig = {SLEEVE_ROWS[t]: (t, s) for t, s in crypto_signals.items() if t in SLEEVE_ROWS}
 
@@ -114,7 +115,7 @@ def decide(
             else:
                 # Signed as weight minus target: "+" = overweight (2026-11-04;
                 # it printed target minus weight, so "+" read as underweight).
-                action = f"HOLD ({-r['gap']*100:+.1f}pp vs target, band {band*100:.0f}pp)"
+                action = f"HOLD ({-r['gap']*100:+.1f}pp vs target, band {r['limit']*100:.1f}pp)"
 
         rows.append({"name": name, "verdict": verdict, "rule": rule,
                      "value": value, "weight": r["current"], "target": r["target"],
