@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Asset Universe - all models</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f4f4f4;--grid:#e7e7e7;--tip:#1a1a1a;--tipfg:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--fg:#efefef;--mut:#9c9c9c;--card:#262626;--grid:#303030;--tip:#efefef;--tipfg:#191919}}
+body{font-family:system-ui,sans-serif;margin:0 auto;padding:16px;background:var(--bg);color:var(--fg);max-width:1000px}
+h1{font-size:22px;font-weight:500;margin:0 0 4px}h2{font-size:17px;font-weight:500;margin:28px 0 4px}
+p.s{color:var(--mut);font-size:13px;margin:0 0 12px}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.k div{background:var(--card);border-radius:8px;padding:10px 12px}.k b{display:block;font-size:13px;font-weight:500;margin-bottom:4px}
+.k span{font-size:12px;color:var(--mut);display:block}.k em{font-style:normal;font-size:22px;font-weight:500;color:var(--fg);display:block}
+.box{position:relative;height:320px;margin-bottom:14px}.lg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.lg span{cursor:help}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.k div,.lg span,td.n{position:relative;cursor:help}
+.k div:hover,.lg span:hover{outline:1px solid var(--grid)}
+#tip{position:fixed;z-index:9;max-width:340px;padding:8px 10px;border-radius:8px;background:var(--tip);color:var(--tipfg);font-size:12px;line-height:1.45;pointer-events:none;display:none}
+.tt{width:auto;margin:6px 0;font-size:11px}.tt th,.tt td{padding:2px 6px;border-bottom:1px solid #8884}.tt th{font-weight:500}#tip i{display:block;margin-top:4px;opacity:.75}#tip hr{border:0;border-top:1px solid #8886;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
+</style></head><body>
+<div id="tip" role="tooltip"></div>
+<h1>Asset Universe: all models</h1>
+<p class="s">Hover a model, card or holding to read what it is; hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), a labelled backtest from 2026-01-01, and the 2004-2026 backtest of structures A-D.</p>
+
+<h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
+<p class="s" id="asof"></p>
+<div class="k" id="k1"></div>
+<div class="lg" id="lg1"></div>
+<div class="box"><canvas id="c1" role="img" aria-label="Live tracking since 2026-12-01 for Reactor Core C, ex-LF, the M2 models, URTH and account">Live curves.</canvas></div>
+<table id="t1"></table>
+
+<h2>Backtest from 2026-01-01 (not live): the same models, longer record</h2>
+<p class="s">Today's targets applied to past prices, LF = URTH, in-sample, no account line. Not a live result: read it against the live view above.</p>
+<div class="k" id="k5"></div>
+<div class="lg" id="lg5"></div>
+<div class="box"><canvas id="c5" role="img" aria-label="Backtest from 2026-01-01 of the tracked models vs URTH">Backtest since January.</canvas></div>
+
+<h2>Live tracking: holdings</h2>
+<div class="lg" id="lg2"></div>
+<div class="box" style="height:260px"><canvas id="c2" role="img" aria-label="Per-holding return since 2026-12-01">Holdings.</canvas></div>
+
+<h2>Backtest 2004-2026: structures A-D vs SPY, growth of 1 (log)</h2>
+<div class="k" id="k3"></div>
+<div class="lg" id="lg3"></div>
+<div class="box"><canvas id="c3" role="img" aria-label="Log growth of 1 for structures A to D and SPY">Backtest.</canvas></div>
+<h2>Backtest 2004-2026: drawdown</h2>
+<div class="box" style="height:260px"><canvas id="c4" role="img" aria-label="Worst monthly drawdown for structures A to D and SPY">Drawdown.</canvas></div>
+<script>
+const LT=__LT__, BT=__BT__, LB=__LB__, DESC=__DESC__, TRADES=__TRADES__;
+const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
+const L=[['model','Reactor Core C (model)',C[0],[]],['model_exlf','C ex-LF (pro rata)',C[1],[]],['model_m2','M2 + Saab',C[2],[]],['model_m2_now','M2 + ServiceNow',C[3],[4,2]],['model_m2_app','M2 + AppLovin',C[4],[4,2]],['model_m2_pltr','M2 + Palantir',C[7],[4,2]],['bench','MSCI World URTH','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
+const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]]];
+const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
+const tip=document.getElementById('tip'); const charts={};
+function show(e,key){const t=DESC[key];if(!t)return;tip.textContent=t;if(TRADES[key])tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<hr>'+TRADES[key];tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'}
+function hl(cid,key){const c=charts[cid];if(!c)return;c.data.datasets.forEach(d=>{d.borderWidth=key==null?2:(d._key===key?4:1);d.borderColor=key==null||d._key===key?d._col:d._col+'44'});c.update('none')}
+function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mousemove',e=>show(e,k));el.addEventListener('mouseenter',()=>hl(cid,k));el.addEventListener('mouseleave',()=>{tip.style.display='none';hl(cid,null)})})}
+const leg=(id,items,cid)=>{const el=document.getElementById(id);el.innerHTML=items.map(x=>`<span data-k="${x[2]}"><i style="background:${x[1]}"></i>${x[0]}</span>`).join('');wire(el,cid)};
+const cards=(id,html,cid)=>{const el=document.getElementById(id);el.innerHTML=html;wire(el,cid)};
+const lineOpts=(log,fmt)=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{ticks:{maxTicksLimit:12},grid:{display:false}},y:{type:log?'logarithmic':'linear',ticks:{callback:fmt}}}});
+const ds=(key,label,col,dash,data,pr)=>({label:label,_key:key,_col:col,data:data,borderColor:col,borderDash:dash||[],borderWidth:2,pointRadius:pr||0,tension:0});
+const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById(id),{type:'line',data:{labels:labels,datasets:sets},options:lineOpts(log,fmt)})};
+
+document.getElementById('asof').textContent='Through '+last(LT.dates)+'. Cash 0%, no contributions in model lines; account removes deposits.';
+cards('k1',L.map(x=>{const r=last(LT[x[0]])-100;return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(r)}</em><span>vs URTH ${f(r-(last(LT.bench)-100))} pp</span></div>`}).join(''),'c1');
+leg('lg1',L.map(x=>[x[1],x[2],x[0]]),'c1');
+mk('c1',LT.dates,L.map(x=>ds(x[0],x[1],x[2],x[3],LT[x[0]],2)),false,v=>v.toFixed(1));
+let t='<tr><th>Series</th><th>Return</th><th>vs URTH (pp)</th><th>Worst day-end vs peak</th></tr>';
+L.forEach(x=>{const a=LT[x[0]];let p=0,dd=0;a.forEach(v=>{if(v==null)return;p=Math.max(p,v);dd=Math.min(dd,v/p-1)});t+=`<tr><td class="n" data-k="${x[0]}">${x[1]}</td><td>${f(last(a)-100)}</td><td>${f((last(a)-100)-(last(LT.bench)-100))}</td><td>${f(dd*100)}</td></tr>`});
+document.getElementById('t1').innerHTML=t;wire(document.getElementById('t1'),'c1');
+
+const L5=L.filter(x=>x[0] in LB);
+cards('k5',L5.map(x=>{const a=LB[x[0]];let p=0,dd=0;a.forEach(v=>{p=Math.max(p,v);dd=Math.min(dd,v/p-1)});return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(last(a)-100)}</em><span>max DD ${f(dd*100)}</span></div>`}).join(''),'c5');
+leg('lg5',L5.map(x=>[x[1],x[2],x[0]]),'c5');
+mk('c5',LB.dates,L5.map(x=>ds(x[0],x[1],x[2],x[3],LB[x[0]])),false,v=>v.toFixed(0));
+
+leg('lg2',H.map(x=>[x[0],x[1],x[0]]),'c2');
+mk('c2',LT.dates,H.map(x=>ds(x[0],x[0],x[1],[],LT[x[0]],2)),false,v=>v.toFixed(0));
+
+const BC={"A: Static":C[0],"B: EW Rotation":C[1],"C: Regime-Tilted":C[2],"D: Hybrid":C[5],"SPY":"#878787"};
+const BD={"SPY":[6,4],"C: Regime-Tilted":[2,2],"D: Hybrid":[8,3,2,3]};
+const bn=Object.keys(BT.eq);
+cards('k3',bn.map(n=>{const s=BT.stats[n];return `<div data-k="${n}"><b style="color:${BC[n]}">${n}</b><span>CAGR ${s.cagr}%</span><span>Max DD ${s.maxdd}%</span><span>${s.mult}x</span></div>`}).join(''),'c3');
+leg('lg3',bn.map(n=>[n,BC[n],n]),'c3');
+mk('c3',BT.months,bn.map(n=>ds(n,n,BC[n],BD[n],BT.eq[n])),true,v=>[1,2,5,10,20,50,100,200,500].includes(v)?v+'x':'');
+mk('c4',BT.months,bn.map(n=>ds(n,n,BC[n],BD[n],BT.dd[n])),false,v=>v+'%');
+</script></body></html>

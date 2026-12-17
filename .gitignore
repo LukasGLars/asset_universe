@@ -19,3 +19,6 @@ build/
 
 # Written by sync.yml's commit step; read by notify_sync_failure.py
 .sync_committed
+
+# Hover trade lists hold exact SEK/share amounts: local only (build_dashboard.py)
+comparison_results/dashboard_local.html

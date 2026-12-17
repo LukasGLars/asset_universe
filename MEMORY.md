@@ -17,8 +17,14 @@ It is a BACKTEST (today's targets on past prices, in-sample, no account line),
 kept apart from live tracking, which stays at 2026-12-01 (structure C adoption)
 so every live line is comparable to the account. `comparison_results/dashboard.html`
 is a standalone page (Chart.js from a CDN) with hover descriptions per model and
-holding; it is built from the CSVs by a script that is not in the repo, so it
-is a snapshot until rebuilt.
+holding, built from the CSVs by `build_dashboard.py` (template
+`dashboard_template.html`), so it is a snapshot until rebuilt. The same run also
+writes `comparison_results/dashboard_local.html` (GITIGNORED, local only): hovering
+a model there also lists the exact SEK and share counts to buy/sell to reach its
+target weights. Base = the Reactor Core account (Gold, AVGO, LLY, Visa, LF, Reactor
+Core Cash; Spiltan, War Chest, crypto excluded), band ignored, whole shares (LF in
+fund units), cash = what is left, prices from the local store. Keep the amounts
+out of the public page: the repo is public.
 ## Slot candidates tracked as live models: M2+NOW / M2+APP / M2+PLTR (2026-12-16)
 
 The operator's stated job for M2's 8-point slot is **performance and terminal

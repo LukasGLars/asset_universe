@@ -1,0 +1,193 @@
+"""
+build_dashboard.py
+
+Builds the standalone dashboard from the series CSVs in comparison_results/:
+
+  comparison_results/dashboard.html        public: charts + hover descriptions
+  comparison_results/dashboard_local.html  LOCAL ONLY (gitignored): the same page, and
+                                           hovering a model also lists the exact SEK
+                                           and share counts to buy/sell to reach it
+
+The trade lists read config/portfolio.toml (shares) and the price store, so they are
+a snapshot of the last build: rebuild to refresh. Base = the Reactor Core account
+(Gold, Broadcom, Eli Lilly, Visa, LF Global Index, Reactor Core Cash); Spiltan,
+War Chest and crypto are outside it. Targets are the exact model weights, ignoring
+the rebalance band. Whole shares (LF in fractional units); cash is what is left.
+
+    python build_dashboard.py
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).parent
+sys.path.insert(0, str(ROOT / "src"))
+from asset_universe import portfolio
+import live_tracking as lt
+
+RES = ROOT / "comparison_results"
+FRACTIONAL = {"LF Global Index"}          # fund units; everything else trades in whole shares
+CASH = "Reactor Core Cash"
+ACCOUNT_LEGS = ["Gold", "Broadcom", "Eli Lilly", "Visa", "LF Global Index", CASH]
+
+DESC = {
+    "model": "Reactor Core C, the model you run: AVGO 20, LLY 25, Gold 10, Visa 10, LF Global Index 25, cash 10. Rebalanced when a leg drifts past the band or hits its cap. LF is priced as URTH. Cash earns 0%.",
+    "model_exlf": "Reactor Core C with LF Global Index sold and its 25 points spread pro rata over the other priced legs (AVGO cap kept). Cash unchanged.",
+    "model_m2": "Scenario M2 with Saab: LF cut to 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10. Saab is the diversifier (about 0.1 correlation with AVGO).",
+    "model_m2_now": "M2 with the 8-point slot in ServiceNow instead of Saab. Applied AI (enterprise software). Sightline: cRPO +20% YoY, HOLD. Long history (14 yrs), but its edge over holding LF faded after 2023.",
+    "model_m2_app": "M2 with the 8-point slot in AppLovin instead of Saab. Applied AI (ad engine). Sightline: ad revenue +56% YoY, HOLD. Only 5.7 yrs of history and its edge came from 2023-03 to 2025-01.",
+    "model_m2_pltr": "M2 with the 8-point slot in Palantir instead of Saab. Applied AI (software). About 6 yrs of history, so weak evidence.",
+    "bench": "MSCI World through the URTH ETF, translated to SEK. The benchmark the model is compared with, and the proxy for the LF Global Index leg.",
+    "account": "Your actual account, time-weighted (deposits removed), from the nightly holdings log.",
+    "Broadcom": "AVGO. AI semiconductors and custom AI chips. Model target 20%: the upside and AI-capex bet.",
+    "Eli Lilly": "LLY. Pharma, GLP-1 drugs. Model target 25%: the non-AI growth leg.",
+    "Gold": "Gold in SEK. Model target 10%: the real-rate exposure.",
+    "LF Global Index": "Global index fund (broad market). Model target 25%. The model prices it as URTH because the fund has no price feed.",
+    "Spiltan Räntefond": "Swedish interest-rate fund held as Home Base, outside the Reactor Core targets.",
+    "Visa": "Payments compounder. Model target 10%: steady, offsets AVGO. Currently underfilled in the account.",
+    "A: Static": "Backtest strategy A: fixed weights (Gold 25, AVGO 40, LLY 35) with a 5-point drift rebalance. An older research portfolio, not Structure C.",
+    "B: EW Rotation": "Backtest strategy B: equal-weight rotation into the top 8 assets of the current macro regime, picked walk-forward.",
+    "C: Regime-Tilted": "Backtest strategy C: the same assets as A with softmax weights per regime (cap 40%, floor 5%), walk-forward.",
+    "D: Hybrid": "Backtest strategy D: half anchored in Gold, LLY and WMT, half in a 5-asset equal-weight regime rotation.",
+    "SPY": "S&P 500 ETF, the backtest benchmark.",
+}
+
+
+# ── trade lists ──────────────────────────────────────────────────────────────
+def model_targets(base: dict, priced: set, caps: dict) -> dict[str, dict]:
+    """Target weights of every tracked model (same definitions live_tracking uses)."""
+    out = {"model": dict(base),
+           "model_exlf": lt.exclude_leg(base, lt.PROXIED_LEG, priced, caps),
+           "model_m2": dict(lt.M2_TARGETS)}
+    for col, (leg, _) in lt.SLOT_MODELS.items():
+        out[col] = lt.m2_slot_targets(leg)
+    return out
+
+
+def trade_list(targets: dict, current: dict, price: dict, base_sek: float) -> dict:
+    """Exact SEK and shares to reach `targets` (weights of base_sek) from `current` SEK values.
+
+    Whole shares rounded to nearest (fund units to 2 decimals); the cash leg is what is
+    left after the rounded trades, so the list always balances."""
+    legs, spent = [], 0.0
+    for leg in dict.fromkeys([*targets, *current]):       # a held leg absent from the model targets 0 (sold)
+        if leg == CASH:
+            continue
+        cur = current.get(leg, 0.0)
+        tgt = targets.get(leg, 0.0) * base_sek
+        p = price[leg]
+        sh = round((tgt - cur) / p, 2) if leg in FRACTIONAL else float(round((tgt - cur) / p))
+        spent += sh * p
+        legs.append({"leg": leg, "now": cur, "target": tgt, "shares": sh, "sek": sh * p, "price": p})
+    cash_now = current.get(CASH, 0.0)
+    legs.append({"leg": CASH, "now": cash_now, "target": targets.get(CASH, 0.0) * base_sek,
+                 "shares": None, "sek": -spent, "price": None})
+    return {"base": base_sek, "legs": legs, "cash_after": cash_now - spent}
+
+
+def all_trade_lists() -> dict:
+    from run_tracking_backtest import sek as sek_series
+    snap = portfolio.snapshot()
+    cfg = portfolio._load_portfolio_config()
+    rows = snap.set_index("name")
+    current = {n: float(rows.loc[n, "value_sek"]) for n in ACCOUNT_LEGS}
+    price = {n: float(rows.loc[n, "price_sek"]) for n in ACCOUNT_LEGS if n != CASH}
+    price_date = {}
+    for leg, (_, pos) in lt.SLOT_MODELS.items():
+        s = sek_series(pos); price[_leg(leg)] = float(s.iloc[-1]); price_date[_leg(leg)] = s.index[-1]
+    s = sek_series(lt.SAAB_POS); price["Saab"] = float(s.iloc[-1])
+    base = {p["name"]: float(p.get("target_weight") or 0) for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0}
+    caps = {p["name"]: float(p["max_weight"]) for p in cfg["positions"] if p.get("max_weight")}
+    base_sek = sum(current.values())
+    out = {}
+    for col, tg in model_targets(base, set(base) - {CASH}, caps).items():
+        out[col] = trade_list(tg, current, price, base_sek)
+    return out
+
+
+def _leg(col: str) -> str:
+    return lt.SLOT_MODELS[col][0]
+
+
+def fmt_trade_html(tl: dict) -> str:
+    def k(v):
+        return f"{v:,.0f}".replace(",", " ")
+    rows = ["<table class=tt><tr><th>Leg</th><th>Now</th><th>Target</th><th>Trade</th><th>Shares</th></tr>"]
+    for l in tl["legs"]:
+        act = "Buy" if l["sek"] > 0 else "Sell"
+        if l["leg"] == CASH:
+            trade, sh = (f"{'+' if l['sek'] >= 0 else '-'}{k(abs(l['sek']))} kr", "")
+        else:
+            trade = f"{act} {k(abs(l['sek']))} kr" if abs(l["sek"]) >= 0.5 else "-"
+            sh = (f"{abs(l['shares']):,.2f}".replace(",", " ") if l["leg"] in FRACTIONAL else f"{abs(l['shares']):.0f}") if l["shares"] else ""
+            sh = f"{act.lower()} {sh}" if sh else ""
+        rows.append(f"<tr><td>{l['leg']}</td><td>{k(l['now'])}</td><td>{k(l['target'])}</td><td>{trade}</td><td>{sh}</td></tr>")
+    rows.append("</table>")
+    return (f"<b>To reach this model</b> (account {k(tl['base'])} kr)" + "".join(rows)
+            + "<i>Exact target weights, band ignored; whole shares, so cash is what is left. Snapshot of the last build.</i>")
+
+
+# ── series ───────────────────────────────────────────────────────────────────
+def read_series(path: Path) -> dict:
+    rows = list(csv.DictReader(open(path, encoding="utf-8")))
+    d = {"dates": [r["date"] for r in rows]}
+    for key in rows[0]:
+        if key != "date":
+            d[key] = [float(r[key]) if r[key] != "" else None for r in rows]
+    return d
+
+
+def backtest_ad() -> dict:
+    rows = list(csv.reader(open(RES / "comparison_equity_curves.csv", encoding="utf-8")))
+    hdr, data = rows[0][1:], rows[1:]
+    by_month = {}
+    for r in data:
+        by_month[r[0][:7]] = r
+    months = sorted(by_month)
+    eq = {h: [round(float(by_month[m][i + 1]), 3) for m in months] for i, h in enumerate(hdr)}
+    dd_m = {h: {} for h in hdr}
+    stats = {}
+    years = len(data) / 252
+    for i, h in enumerate(hdr):
+        peak = 0.0
+        worst = 0.0
+        for r in data:
+            v = float(r[i + 1]); peak = max(peak, v)
+            d = v / peak - 1
+            k = r[0][:7]
+            dd_m[h][k] = min(dd_m[h].get(k, 0), d)
+            worst = min(worst, d)
+        end = float(data[-1][i + 1])
+        stats[h] = {"cagr": round(end ** (1 / years) * 100 - 100, 1), "maxdd": round(worst * 100, 1), "mult": round(end, 1)}
+    return {"months": months, "eq": eq, "dd": {h: [round(dd_m[h][m] * 100, 1) for m in months] for h in hdr}, "stats": stats}
+
+
+TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
+
+
+def build(trades: dict | None, out: Path) -> None:
+    lt_s = read_series(RES / "live_tracking_series.csv")
+    lb_s = read_series(RES / "tracking_backtest_series.csv")
+    tr = {k: fmt_trade_html(v) for k, v in (trades or {}).items()}
+    html = (TEMPLATE.replace("__LT__", json.dumps(lt_s)).replace("__BT__", json.dumps(backtest_ad()))
+            .replace("__LB__", json.dumps(lb_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
+            .replace("__TRADES__", json.dumps(tr, ensure_ascii=False)))
+    out.write_text(html, encoding="utf-8")
+    print(f"wrote {out.relative_to(ROOT)} ({len(html) // 1024} KB){' with trade lists' if trades else ''}")
+
+
+def main() -> None:
+    build(None, RES / "dashboard.html")
+    try:
+        build(all_trade_lists(), RES / "dashboard_local.html")
+    except Exception as e:                    # the public page must never depend on this
+        print(f"dashboard_local.html skipped: {e}")
+
+
+if __name__ == "__main__":
+    main()
