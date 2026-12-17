@@ -7,6 +7,28 @@ sleeve tests that were tried and closed, correlation analysis, etc.) lives in
 the operator's personal memory file, not in this repo — ask if you need it;
 this file is meant to be self-contained for day-to-day continuation.
 
+## Relative rebalance band + caps for RC excl. LF (2026-12-17)
+
+Operator is selling LF Global Index (full) into LLY/Visa/Gold, AVGO held (tracked
+`model_exlf`: AVGO 25%). They update the config SHEET after trading; targets in
+`config/portfolio.toml` (LF 25 -> 0 etc.) are NOT changed yet: do that once they say
+the trades are done (PR; else fi_tracker keeps flagging LF).
+Findings (in-sample, 0.10% per traded leg): with AVGO target = cap (25%) the cap fired
+~16x/yr (270 full rebalances since 2009), so the band never decided anything. Band
+width barely moves returns (CAGR 27.7-28.8%, MaxDD -23.8..-25%), so the choice rests
+on churn/concentration.
+Shipped: `vol_target.REBAL_BAND_REL = 0.30` (line = 30% of each target; cash and
+zero-target legs stay on the absolute 10pp `REBAL_BAND`; opt-in via `rel_band=` in
+`rebalance_instructions` / `live_tracking.model_nav`, used by fi_tracker, decide and
+the tracking backtest, so alerts and the tracked models share one rule). Caps:
+Broadcom 25 -> 28% (= crash_plan's 28% single-stock ceiling, pinned by a test; reverses
+part of the 2026-11-22 insurance decision, operator-approved), Eli Lilly 45% (10%-of-
+account loss budget / worst 21-day loss -22%). Not changed: crash_plan's LLY cap is
+28% but LLY's excl.-LF target is ~36%, so the crash plan could not add LLY; decide
+that when the targets change. Side effect on merge: Visa (5.6% vs 10% target) is
+outside its +-3pp line, so a BUY alert fires; the tracked model lines are recomputed
+under the new band.
+
 ## Tracking backtest view and interactive dashboard (2026-12-17)
 
 `run_tracking_backtest.py` (read-only) replays the live-tracking models (model,

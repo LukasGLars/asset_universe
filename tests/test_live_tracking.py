@@ -31,6 +31,13 @@ def test_cap_forces_a_rebalance_inside_the_band():
     assert n == 1
 
 
+def test_relative_band_triggers_inside_an_absolute_band():
+    px = _px([10, 11.2], [20, 20])           # A drifts to 52.8% vs 50%: 2.8pp
+    assert lt.model_nav(px, T, band=0.10)[1] == 0
+    assert lt.model_nav(px, T, band=0.10, rel_band=0.05)[1] == 1    # 5% of 50% = 2.5pp
+    assert lt.model_nav(px, T, band=0.10, rel_band=0.30)[1] == 0    # 30% of 50% = 15pp
+
+
 def test_starts_at_the_start_date_and_ignores_earlier_bars():
     px = _px([5, 10, 12], [20, 20, 20], start="2026-11-28")   # Fri 28, Mon 1, Tue 2
     nav, _ = lt.model_nav(px, T, band=0.10, start="2026-12-01")

@@ -886,7 +886,7 @@ except Exception as _e:
 # over the marginally-better-testing 15% are in vol_target.py's REBAL_BAND
 # comment and MEMORY.md.
 try:
-    from vol_target import REBAL_BAND, rebalance_instructions
+    from vol_target import REBAL_BAND, REBAL_BAND_REL, rebalance_instructions
 
     # Prices by config name, matching the keys the weights use. A position
     # with no price (cash) gets 0.0, which rebalance_instructions already
@@ -909,22 +909,16 @@ try:
     # 2026-11-22: trimmed back to target whenever it exceeds the cap.
     _caps = {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"] if p.get("max_weight")}
     _rebal = rebalance_instructions(_current_weights, _target_weights,
-                                     _rebal_prices, _target_denom, caps=_caps)
+                                     _rebal_prices, _target_denom, caps=_caps,
+                                     rel_band=REBAL_BAND_REL)
 
-    # Band printed in the units it actually USES. REBAL_BAND is an absolute
-    # percentage-point gap (vol_target.py:88 -- "10% band -> AVGO can reach
-    # ~50% of Reactor Core" against the then-40% target), not a fraction of
-    # target. Printing it as "10%" invited reading it as 10% relative, i.e. a
-    # 22% trim line on a 20% target, when the real line is 30%.
-    #
-    # NOT changed here: the 2026-09-27 restructure halved the per-asset
-    # targets, so a constant absolute band is now proportionally twice as
-    # loose as the backtest that chose it -- and that backtest picked 10 over
-    # 15 partly to LIMIT AVGO concentration. Whether the band should become
-    # relative is a real open decision with a backtest behind the current
-    # value; it is not something to reinterpret silently in a display fix.
+    # Band printed in the units it actually USES. Since 2026-12-17 the line is
+    # a fraction of each target (vol_target.REBAL_BAND_REL, the open question
+    # left here on 2026-09-27: a constant 10pp absolute band had become twice
+    # as loose against halved per-asset targets). Cash keeps the absolute
+    # REBAL_BAND. Printing 10pp here for a relative rule would misstate it.
     print(f"\n  Rebalance Check  [existing capital, band: "
-          f"{REBAL_BAND * 100:.0f}pp absolute gap to target]")
+          f"+-{REBAL_BAND_REL:.0%} of each target; cash {REBAL_BAND * 100:.0f}pp absolute]")
     for _tkr in sorted(_target_weights):
         _r = _rebal[_tkr]
         _detail = (f" -- ~{_r['shares']} shares (~{abs(_r['gap_kr']):,.0f} kr)"
@@ -1041,7 +1035,7 @@ except Exception as _e:
 # the same store the rest of the dashboard reads.
 try:
     import live_tracking as _lt
-    from vol_target import REBAL_BAND as _lt_band
+    from vol_target import REBAL_BAND as _lt_band, REBAL_BAND_REL as _lt_rel
     from asset_universe.store import reader as _lreader
 
     def _sek(pos):
@@ -1065,20 +1059,20 @@ try:
     _lt_frame = pd.DataFrame(_lt_px)
     _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _base_targets, _lt_band,
                                    {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"]
-                                    if p.get("max_weight")})
+                                    if p.get("max_weight")}, rel_band=_lt_rel)
     # Variant: LF Global Index sold, its weight spread pro rata over the other
     # priced legs (cash unchanged). Tracked alongside the model vs URTH.
     _lt_caps = {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"] if p.get("max_weight")}
     try:
         _lt_t2 = _lt.exclude_leg(_base_targets, _lt.PROXIED_LEG, set(_lt_frame.columns), _lt_caps)
-        _lt_nav2, _lt_n2 = _lt.model_nav(_lt_frame.drop(columns=[_lt.PROXIED_LEG]), _lt_t2, _lt_band, _lt_caps)
+        _lt_nav2, _lt_n2 = _lt.model_nav(_lt_frame.drop(columns=[_lt.PROXIED_LEG]), _lt_t2, _lt_band, _lt_caps, rel_band=_lt_rel)
     except Exception as _lt_x:
         _lt_nav2, _lt_n2 = None, 0
         print(f"    Excl. LF       : [unavailable — {_lt_x}]")
     # Scenario M2: keep part of LF, add Saab (targets in live_tracking.M2_TARGETS).
     try:
         _lt_frame_m2 = _lt_frame.assign(Saab=_sek(_lt.SAAB_POS))
-        _lt_nav3, _lt_n3 = _lt.model_nav(_lt_frame_m2, _lt.M2_TARGETS, _lt_band, _lt_caps)
+        _lt_nav3, _lt_n3 = _lt.model_nav(_lt_frame_m2, _lt.M2_TARGETS, _lt_band, _lt_caps, rel_band=_lt_rel)
     except Exception as _lt_x3:
         _lt_nav3, _lt_n3 = None, 0
         print(f"    RC M2          : [unavailable — {_lt_x3}]")
@@ -1087,7 +1081,8 @@ try:
     for _lt_k, (_lt_leg, _lt_pos_s) in _lt.SLOT_MODELS.items():
         try:
             _lt_slot[_lt_k] = _lt.model_nav(_lt_frame.assign(**{_lt_leg: _sek(_lt_pos_s)}),
-                                            _lt.m2_slot_targets(_lt_leg), _lt_band, _lt_caps)
+                                            _lt.m2_slot_targets(_lt_leg), _lt_band, _lt_caps,
+                                            rel_band=_lt_rel)
         except Exception as _lt_xs:
             print(f"    RC M2+{_lt_leg:<10}: [unavailable — {_lt_xs}]")
     # Log tonight's holdings, then read the whole log back for the actual

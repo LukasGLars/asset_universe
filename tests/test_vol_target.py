@@ -196,8 +196,40 @@ def test_cap_trims_inside_the_band():
     assert rebalance_instructions(cur, tgt, {}, 1)["Broadcom"]["action"] == "HOLD"
 
 
-def test_live_config_caps_broadcom_at_25_and_crash_plan_matches():
+def test_live_config_caps_broadcom_at_28_and_crash_plan_matches():
     import tomllib, crash_plan
     pos = {p["name"]: p for p in tomllib.load(open("config/portfolio.toml", "rb"))["positions"]}
-    assert pos["Broadcom"]["max_weight"] == 0.25
+    assert pos["Broadcom"]["max_weight"] == 0.28
     assert crash_plan.HOLDINGS["Broadcom"][2] == pos["Broadcom"]["max_weight"]
+
+
+def test_live_config_caps_lilly_at_45():
+    import tomllib
+    pos = {p["name"]: p for p in tomllib.load(open("config/portfolio.toml", "rb"))["positions"]}
+    assert pos["Eli Lilly"]["max_weight"] == 0.45
+
+
+def test_relative_band_scales_the_line_with_the_target():
+    from vol_target import REBAL_BAND_REL
+    cur = {"Visa": 0.08, "Eli Lilly": 0.30}
+    tgt = {"Visa": 0.144, "Eli Lilly": 0.361}
+    # 0.144 - 0.08 = 6.4pp: inside a 10pp absolute band, outside 30% of 14.4% (4.3pp)
+    assert rebalance_instructions(cur, tgt, {}, 1)["Visa"]["action"] == "HOLD"
+    r = rebalance_instructions(cur, tgt, {}, 1, rel_band=REBAL_BAND_REL)
+    assert r["Visa"]["action"] == "BUY" and abs(r["Visa"]["limit"] - 0.3 * 0.144) < 1e-12
+    # LLY: 6.1pp gap is inside 30% of 36.1% (10.8pp)
+    assert r["Eli Lilly"]["action"] == "HOLD"
+
+
+def test_relative_band_exempts_cash_and_zero_targets():
+    r = rebalance_instructions({"Reactor Core Cash": 0.04, "Silver": 0.02}, {"Reactor Core Cash": 0.10, "Silver": 0.0},
+                               {}, 1, rel_band=0.30)
+    # cash: 6pp gap, absolute band 10pp -> HOLD (a relative line would be 3pp)
+    assert r["Reactor Core Cash"]["action"] == "HOLD" and r["Reactor Core Cash"]["limit"] == REBAL_BAND
+    # zero target: absolute line, not a zero-width one
+    assert r["Silver"]["action"] == "HOLD" and r["Silver"]["limit"] == REBAL_BAND
+
+
+def test_relative_band_still_honours_the_cap():
+    r = rebalance_instructions({"Broadcom": 0.29}, {"Broadcom": 0.25}, {}, 1, caps={"Broadcom": 0.28}, rel_band=0.30)
+    assert r["Broadcom"]["action"] == "SELL"     # inside 30% of 25% (7.5pp) but above the 28% cap
