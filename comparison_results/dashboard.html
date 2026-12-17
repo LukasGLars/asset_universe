@@ -53,7 +53,13 @@ const L=[['model','Reactor Core C (model)',C[0],[]],['model_exlf','C ex-LF (pro 
 const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]]];
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
 const tip=document.getElementById('tip'); const charts={};
-function show(e,key){const t=DESC[key];if(!t)return;tip.textContent=t;if(TRADES[key])tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'<hr>'+TRADES[key];tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'}
+function metrics(key){const rows=[];
+ const calc=(S,lab)=>{const a=S[key];if(!a)return;const v=a.filter(x=>x!=null);if(v.length<2)return;let p=0,dd=0;v.forEach(x=>{p=Math.max(p,x);dd=Math.min(dd,x/p-1)});const ret=v[v.length-1]-100,b=S.bench,rel=(b&&key!=='bench')?f(ret-(b[b.length-1]-100)).replace('%',' pp'):'';
+  rows.push(`<tr><td>${lab}</td><td>${f(ret)}</td><td>${rel}</td><td>${f(dd*100)}</td><td>${dd<0?(ret/Math.abs(dd*100)).toFixed(1):''}</td></tr>`)};
+ calc(LT,'Live from '+LT.dates[0].slice(5));calc(LB,'Backtest from '+LB.dates[0]);
+ if(BT.stats[key]){const s=BT.stats[key];return `<table class=tt><tr><th>2004-2026</th><th>CAGR</th><th>Max DD</th><th>Multiple</th></tr><tr><td>Backtest</td><td>${s.cagr}%</td><td>${s.maxdd}%</td><td>${s.mult}x</td></tr></table>`}
+ return rows.length?`<table class=tt><tr><th>Period</th><th>Return</th><th>vs URTH</th><th>Max DD</th><th>Ret/DD</th></tr>${rows.join('')}</table><i>Ret/DD = return divided by max drawdown (backtest is today's targets on past prices).</i>`:''}
+function show(e,key){const t=DESC[key];if(!t)return;tip.textContent=t;const m=metrics(key);if(m||TRADES[key])tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'}
 function hl(cid,key){const c=charts[cid];if(!c)return;c.data.datasets.forEach(d=>{d.borderWidth=key==null?2:(d._key===key?4:1);d.borderColor=key==null||d._key===key?d._col:d._col+'44'});c.update('none')}
 function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mousemove',e=>show(e,k));el.addEventListener('mouseenter',()=>hl(cid,k));el.addEventListener('mouseleave',()=>{tip.style.display='none';hl(cid,null)})})}
 const leg=(id,items,cid)=>{const el=document.getElementById(id);el.innerHTML=items.map(x=>`<span data-k="${x[2]}"><i style="background:${x[1]}"></i>${x[0]}</span>`).join('');wire(el,cid)};
