@@ -53,11 +53,6 @@ DESC = {
     "LF Global Index": "Global index fund (broad market). Model target 25%. The model prices it as URTH because the fund has no price feed.",
     "Spiltan Räntefond": "Swedish interest-rate fund held as Home Base, outside the Reactor Core targets.",
     "Visa": "Payments compounder. Model target 10%: steady, offsets AVGO. Currently underfilled in the account.",
-    "A: Static": "Backtest strategy A: fixed weights (Gold 25, AVGO 40, LLY 35) with a 5-point drift rebalance. An older research portfolio, not Structure C.",
-    "B: EW Rotation": "Backtest strategy B: equal-weight rotation into the top 8 assets of the current macro regime, picked walk-forward.",
-    "C: Regime-Tilted": "Backtest strategy C: the same assets as A with softmax weights per regime (cap 40%, floor 5%), walk-forward.",
-    "D: Hybrid": "Backtest strategy D: half anchored in Gold, LLY and WMT, half in a 5-asset equal-weight regime rotation.",
-    "SPY": "S&P 500 ETF, the backtest benchmark.",
 }
 
 
@@ -147,30 +142,29 @@ def read_series(path: Path) -> dict:
     return d
 
 
-def backtest_ad() -> dict:
-    rows = list(csv.reader(open(RES / "comparison_equity_curves.csv", encoding="utf-8")))
-    hdr, data = rows[0][1:], rows[1:]
-    by_month = {}
-    for r in data:
-        by_month[r[0][:7]] = r
-    months = sorted(by_month)
-    eq = {h: [round(float(by_month[m][i + 1]), 3) for m in months] for i, h in enumerate(hdr)}
-    dd_m = {h: {} for h in hdr}
-    stats = {}
-    years = len(data) / 252
-    for i, h in enumerate(hdr):
-        peak = 0.0
-        worst = 0.0
-        for r in data:
-            v = float(r[i + 1]); peak = max(peak, v)
-            d = v / peak - 1
-            k = r[0][:7]
-            dd_m[h][k] = min(dd_m[h].get(k, 0), d)
-            worst = min(worst, d)
-        end = float(data[-1][i + 1])
-        stats[h] = {"cagr": round(end ** (1 / years) * 100 - 100, 1), "maxdd": round(worst * 100, 1), "mult": round(end, 1)}
-    return {"months": months, "eq": eq, "dd": {h: [round(dd_m[h][m] * 100, 1) for m in months] for h in hdr}, "stats": stats}
+HOLDINGS = ["Broadcom", "Eli Lilly", "Gold", "LF Global Index", "Spiltan Räntefond", "Visa"]
 
+
+def fx_effects(live_start: str, bt_start: str, bt2_start: str, end: str) -> dict:
+    """Currency effect in percentage points: each model's SEK return minus the same model
+    with USD/SEK frozen at the start date. Holdings likewise (live window only)."""
+    import run_tracking_backtest as rt
+    pos = {p["name"]: p for p in portfolio._load_portfolio_config()["positions"]}
+    usd = rt.fx_series("USD")
+    out = {"usdsek": {}}
+    for tag, start in (("live", live_start), ("bt", bt_start), ("bt2", bt2_start)):
+        a, f = rt.build_navs(start), rt.build_navs(start, freeze_fx=True)
+        out[tag] = {c: round(float(a[c].iloc[-1] - f[c].iloc[-1]), 1) for c in a.columns if c in f}
+        out["usdsek"][tag] = round((float(usd.asof(pd.Timestamp(end))) / float(usd.asof(pd.Timestamp(start))) - 1) * 100, 1)
+    for n in HOLDINGS:
+        p = pos.get(n, {})
+        if n == "Gold" or p.get("currency") in ("USD", "EUR"):
+            s, sf = (rt.gold_sek(p), rt.gold_sek(p, live_start)) if n == "Gold" else (rt.sek(p), rt.sek(p, live_start))
+            s, sf = s[s.index >= live_start], sf[sf.index >= live_start]
+            out["live"][n] = round((s.iloc[-1] / s.iloc[0] - sf.iloc[-1] / sf.iloc[0]) * 100, 1)
+        else:
+            out["live"][n] = 0.0
+    return out
 
 TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
 
@@ -178,9 +172,15 @@ TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
 def build(trades: dict | None, out: Path) -> None:
     lt_s = read_series(RES / "live_tracking_series.csv")
     lb_s = read_series(RES / "tracking_backtest_series.csv")
+    lb2_s = read_series(RES / "tracking_backtest_2021_series.csv")
+    try:
+        fx = fx_effects(lt_s["dates"][0], lb_s["dates"][0], lb2_s["dates"][0], lt_s["dates"][-1])
+    except Exception as e:                    # needs the price store; the page still builds without it
+        print(f"FX effect skipped: {e}")
+        fx = {}
     tr = {k: fmt_trade_html(v) for k, v in (trades or {}).items()}
-    html = (TEMPLATE.replace("__LT__", json.dumps(lt_s)).replace("__BT__", json.dumps(backtest_ad()))
-            .replace("__LB__", json.dumps(lb_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
+    html = (TEMPLATE.replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
+            .replace("__LB__", json.dumps(lb_s)).replace("__LB2__", json.dumps(lb2_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
             .replace("__TRADES__", json.dumps(tr, ensure_ascii=False)))
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({len(html) // 1024} KB){' with trade lists' if trades else ''}")
