@@ -41,15 +41,10 @@ ACCOUNT_LEGS = ["Gold", "Broadcom", "Eli Lilly", "Visa", "LF Global Index", CASH
 DESC = {
     "model": "(Reactor Core C.) The structure you run: AVGO 20, LLY 25, Gold 10, Visa 10, LF Global Index 25, cash 10. Rebalanced when a leg drifts past the band or hits its cap. LF is priced as URTH. Cash earns 0%.",
     "model_exlf": "(C ex-LF.) The current structure with LF Global Index sold and its 25 points spread pro rata over the other priced legs (AVGO cap kept). Cash unchanged.",
-    "model_m2": "(M2 + Saab.) LF cut to 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10. Saab is the diversifier (about 0.1 correlation with AVGO).",
-    "model_m2_now": "(M2 + ServiceNow.) LF 15 with the 8-point slot in ServiceNow instead of Saab. Applied AI (enterprise software). Sightline: cRPO +20% YoY, HOLD. Long history (14 yrs), but its edge over holding LF faded after 2023.",
-    "model_m2_app": "(M2 + AppLovin.) LF 15 with the 8-point slot in AppLovin instead of Saab. Applied AI (ad engine). Sightline: ad revenue +56% YoY, HOLD. Only 5.7 yrs of history and its edge came from 2023-03 to 2025-01.",
-    "model_m2_app_exlf": "(M2 + AppLovin ex-LF.) LF 15 + AppLovin with LF sold too: its 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). In the 2021-04 study it returned more than No LF but with a deeper drawdown and more rebalancing, so not better after risk, and AppLovin's edge is one regime. Optimising the split did not beat pro rata out of sample.",
-    "AppLovin": "APP. Applied AI (ad engine). Held only in LF 15 + AppLovin and No LF + AppLovin, not in your account. Only 5.7 yrs of history.",
-    "Saab": "SAAB B. Defense. Held only in LF 15 + Saab, not in your account. The diversifier (about 0.1 correlation with AVGO).",
-    "ServiceNow": "NOW. Applied AI (enterprise software). Held only in LF 15 + ServiceNow, not in your account.",
-    "Palantir": "PLTR. Applied AI (software). Held only in LF 15 + Palantir, not in your account. About 6 yrs of history.",
-    "model_m2_pltr": "(M2 + Palantir.) LF 15 with the 8-point slot in Palantir instead of Saab. Applied AI (software). About 6 yrs of history, so weak evidence.",
+    "model_m2_saab_exlf": "(No LF + Saab.) LF sold in full; the M2 shape (Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10) with LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). Saab is the diversifier (about 0.1 correlation with AVGO), so this is the lower-risk way to use the slot.",
+    "model_m2_app_exlf": "(No LF + AppLovin.) The same shape with AppLovin in the 8-point slot, LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). In the 2021-04 study it returned more than No LF but with a deeper drawdown and more rebalancing, so not better after risk, and AppLovin's edge is one regime. Optimising the split did not beat pro rata out of sample.",
+    "AppLovin": "APP. Applied AI (ad engine). Held only in No LF + AppLovin, not in your account. Only 5.7 yrs of history.",
+    "Saab": "SAAB B. Defense. Held only in No LF + Saab, not in your account. The diversifier (about 0.1 correlation with AVGO).",
     "bench": "MSCI World through the URTH ETF, translated to SEK. The benchmark the model is compared with, and the proxy for the LF Global Index leg.",
     "account": "Your actual account, time-weighted (deposits removed), from the nightly holdings log.",
     "Broadcom": "AVGO. AI semiconductors and custom AI chips. Model target 20%: the upside and AI-capex bet.",
@@ -65,12 +60,9 @@ DESC = {
 def model_targets(base: dict, priced: set, caps: dict) -> dict[str, dict]:
     """Target weights of every tracked model (same definitions live_tracking uses)."""
     out = {"model": dict(base),
-           "model_exlf": lt.exclude_leg(base, lt.PROXIED_LEG, priced, lt.spread_caps(caps)),
-           "model_m2": dict(lt.M2_TARGETS)}
-    for col, (leg, _) in lt.SLOT_MODELS.items():
-        out[col] = lt.m2_slot_targets(leg)
-    for col, src in lt.EXLF_SLOT_MODELS.items():
-        out[col] = lt.m2_slot_exlf_targets(lt.SLOT_MODELS[src][0], caps)
+           "model_exlf": lt.exclude_leg(base, lt.PROXIED_LEG, priced, lt.spread_caps(caps))}
+    for col, (leg, _) in lt.EXLF_SLOT_MODELS.items():
+        out[col] = lt.m2_slot_exlf_targets(leg, caps)
     return out
 
 
@@ -102,10 +94,8 @@ def all_trade_lists() -> dict:
     rows = snap.set_index("name")
     current = {n: float(rows.loc[n, "value_sek"]) for n in ACCOUNT_LEGS}
     price = {n: float(rows.loc[n, "price_sek"]) for n in ACCOUNT_LEGS if n != CASH}
-    price_date = {}
-    for leg, (_, pos) in lt.SLOT_MODELS.items():
-        s = sek_series(pos); price[_leg(leg)] = float(s.iloc[-1]); price_date[_leg(leg)] = s.index[-1]
-    s = sek_series(lt.SAAB_POS); price["Saab"] = float(s.iloc[-1])
+    for leg, pos in model_only_positions().items():
+        price[leg] = float(sek_series(pos).iloc[-1])
     base = {p["name"]: float(p.get("target_weight") or 0) for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0}
     caps = {p["name"]: float(p["max_weight"]) for p in cfg["positions"] if p.get("max_weight")}
     base_sek = sum(current.values())
@@ -113,10 +103,6 @@ def all_trade_lists() -> dict:
     for col, tg in model_targets(base, set(base) - {CASH}, caps).items():
         out[col] = trade_list(tg, current, price, base_sek)
     return out
-
-
-def _leg(col: str) -> str:
-    return lt.SLOT_MODELS[col][0]
 
 
 def fmt_trade_html(tl: dict) -> str:
@@ -183,7 +169,7 @@ def fx_effects(live_start: str, bt_start: str, bt2_start: str, end: str) -> dict
 
 def model_only_positions() -> dict:
     """Holdings that a tracked model has but your account does not (price positions)."""
-    return {"Saab": lt.SAAB_POS, **{leg: pos for leg, pos in lt.SLOT_MODELS.values()}}
+    return {leg: pos for leg, pos in lt.EXLF_SLOT_MODELS.values()}
 
 
 def add_model_only_holdings(series: dict) -> None:

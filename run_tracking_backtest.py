@@ -1,8 +1,8 @@
 """
 run_tracking_backtest.py
 
-Read-only. The live-tracking models (model, excl. LF, M2 with Saab, M2 with
-NOW / APP / PLTR in the 8-point slot) replayed from a fixed EARLIER start than
+Read-only. The live-tracking models (model, excl. LF, no LF + Saab, no LF + AppLovin)
+replayed from a fixed EARLIER start than
 the live 2026-12-01, so the candidates have a longer record to be read against.
 
 This is a BACKTEST, not live tracking: today's targets applied to past prices,
@@ -89,18 +89,11 @@ def build_navs(start: str, freeze_fx: bool = False) -> pd.DataFrame:
     navs["model"] = lt.model_nav(frame, base, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
     t2 = lt.exclude_leg(base, lt.PROXIED_LEG, set(frame.columns), lt.spread_caps(caps))
     navs["model_exlf"] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]), t2, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
-    navs["model_m2"] = lt.model_nav(frame.assign(Saab=sek(lt.SAAB_POS, fz)), lt.M2_TARGETS, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
-    for col, (leg, p) in lt.SLOT_MODELS.items():
-        try:
-            navs[col] = lt.model_nav(frame.assign(**{leg: sek(p, fz)}), lt.m2_slot_targets(leg), REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
-        except ValueError as e:      # no complete price row on/after start (e.g. short history)
-            print(f"{col}: skipped ({e})")
-    for col, src in lt.EXLF_SLOT_MODELS.items():
-        leg, p = lt.SLOT_MODELS[src]
+    for col, (leg, p) in lt.EXLF_SLOT_MODELS.items():
         try:
             navs[col] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]).assign(**{leg: sek(p, fz)}),
                                      lt.m2_slot_exlf_targets(leg, caps), REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
-        except ValueError as e:
+        except ValueError as e:      # no complete price row on/after start (e.g. short history)
             print(f"{col}: skipped ({e})")
 
     out = pd.DataFrame(navs)

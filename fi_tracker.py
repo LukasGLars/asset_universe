@@ -1069,31 +1069,15 @@ try:
     except Exception as _lt_x:
         _lt_nav2, _lt_n2 = None, 0
         print(f"    Excl. LF       : [unavailable — {_lt_x}]")
-    # Scenario M2: keep part of LF, add Saab (targets in live_tracking.M2_TARGETS).
-    try:
-        _lt_frame_m2 = _lt_frame.assign(Saab=_sek(_lt.SAAB_POS))
-        _lt_nav3, _lt_n3 = _lt.model_nav(_lt_frame_m2, _lt.M2_TARGETS, _lt_band, _lt_caps, rel_band=_lt_rel)
-    except Exception as _lt_x3:
-        _lt_nav3, _lt_n3 = None, 0
-        print(f"    RC M2          : [unavailable — {_lt_x3}]")
-    # M2 with the Saab slot held by each AI-application candidate (live_tracking.SLOT_MODELS).
+    # No LF + an 8-point slot (live_tracking.EXLF_SLOT_MODELS): LF's points spread pro rata.
     _lt_slot = {}
-    for _lt_k, (_lt_leg, _lt_pos_s) in _lt.SLOT_MODELS.items():
+    for _lt_k, (_lt_leg, _lt_pos_s) in _lt.EXLF_SLOT_MODELS.items():
         try:
-            _lt_slot[_lt_k] = _lt.model_nav(_lt_frame.assign(**{_lt_leg: _sek(_lt_pos_s)}),
-                                            _lt.m2_slot_targets(_lt_leg), _lt_band, _lt_caps,
-                                            rel_band=_lt_rel)
-        except Exception as _lt_xs:
-            print(f"    RC M2+{_lt_leg:<10}: [unavailable — {_lt_xs}]")
-    # Same, with LF sold too (live_tracking.EXLF_SLOT_MODELS): LF's points spread pro rata.
-    for _lt_k, _lt_src in _lt.EXLF_SLOT_MODELS.items():
-        try:
-            _lt_leg, _lt_pos_s = _lt.SLOT_MODELS[_lt_src]
             _lt_slot[_lt_k] = _lt.model_nav(
                 _lt_frame.drop(columns=[_lt.PROXIED_LEG]).assign(**{_lt_leg: _sek(_lt_pos_s)}),
                 _lt.m2_slot_exlf_targets(_lt_leg, _lt_caps), _lt_band, _lt_caps, rel_band=_lt_rel)
         except Exception as _lt_xe:
-            print(f"    RC M2+{_lt.SLOT_MODELS[_lt_src][0]} excl. LF: [unavailable: {_lt_xe}]")
+            print(f"    RC no LF + {_lt_leg}: [unavailable: {_lt_xe}]")
     # Log tonight's holdings, then read the whole log back for the actual
     # account return (its own try: a history problem must not hide the model).
     try:
@@ -1108,22 +1092,14 @@ try:
     if _lt_nav2 is not None and len(_lt_nav2) > 1:
         print(f"    RC excl. LF    : {_lt._ret(_lt_nav2):+.1%}  (max drawdown {_lt._mdd(_lt_nav2):.1%}, "
               f"rebalances {_lt_n2}; LF spread pro rata, cash unchanged)")
-    if _lt_nav3 is not None and len(_lt_nav3) > 1:
-        print(f"    RC M2          : {_lt._ret(_lt_nav3):+.1%}  (max drawdown {_lt._mdd(_lt_nav3):.1%}, "
-              f"rebalances {_lt_n3}; LF 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10)")
-    for _lt_k, (_lt_leg, _) in _lt.SLOT_MODELS.items():
+    for _lt_k, (_lt_leg, _) in _lt.EXLF_SLOT_MODELS.items():
         if _lt_k in _lt_slot and len(_lt_slot[_lt_k][0]) > 1:
             _lt_sn, _lt_sr = _lt_slot[_lt_k]
-            print(f"    RC M2+{_lt_leg:<10}: {_lt._ret(_lt_sn):+.1%}  (max drawdown {_lt._mdd(_lt_sn):.1%}, "
-                  f"rebalances {_lt_sr}; M2 with the 8-point slot in {_lt_leg} instead of Saab)")
-    for _lt_k, _lt_src in _lt.EXLF_SLOT_MODELS.items():
-        if _lt_k in _lt_slot and len(_lt_slot[_lt_k][0]) > 1:
-            _lt_sn, _lt_sr = _lt_slot[_lt_k]
-            print(f"    RC M2+{_lt.SLOT_MODELS[_lt_src][0]} excl. LF: {_lt._ret(_lt_sn):+.1%}  "
-                  f"(max drawdown {_lt._mdd(_lt_sn):.1%}, rebalances {_lt_sr}; LF's 15 points spread pro rata)")
+            print(f"    RC no LF + {_lt_leg}: {_lt._ret(_lt_sn):+.1%}  "
+                  f"(max drawdown {_lt._mdd(_lt_sn):.1%}, rebalances {_lt_sr}; M2 with LF's 15 points spread pro rata)")
     try:    # daily curves for the dashboard; must never hide the summary above
         _lt_h = pd.read_csv(_lt.HISTORY)
-        _lt_vars = {"model_exlf": _lt_nav2, "model_m2": _lt_nav3, **{k: v[0] for k, v in _lt_slot.items()}}
+        _lt_vars = {"model_exlf": _lt_nav2, **{k: v[0] for k, v in _lt_slot.items()}}
         _lt.save_series(_lt_nav, _lt_bench, _lt.account_returns(_lt_h), assets=_lt.asset_series(_lt_h),
                         variants={k: v for k, v in _lt_vars.items() if v is not None} or None)
     except Exception as _lt_s:

@@ -26,20 +26,13 @@ START = "2026-12-01"          # structure C adopted (PR #143), model starts at t
 BENCH = "MSCI World URTH"
 PROXY = {"category": "benchmark", "ticker": "URTH", "currency": "USD"}
 PROXIED_LEG = "LF Global Index"    # model leg priced with PROXY instead of its NAV
-# Tracked scenario "M2" (decided in chat 2026-12-16 as the lowest-regret way to act on the
-# AVGO/LLY conviction): keep 15 of LF's 25, add 8 Saab, trim AVGO 20->22 and keep the rest.
-# Run next to the model and "excl. LF"; nothing trades on it.
+# Scenario "M2" shape (2026-12-16): LF 15, an 8-point slot, AVGO 22 and the rest unchanged. Since
+# 2026-12-18 the operator is selling ALL of LF, so M2 is no longer tracked as such: it is only the
+# base the "No LF + slot" models below are derived from (LF's 15 points spread pro rata).
 M2_TARGETS = {"Broadcom": .22, "Eli Lilly": .25, "Gold": .10, "Visa": .10,
               "LF Global Index": .15, "Saab": .08, "Reactor Core Cash": .10}
 SAAB_POS = {"category": "se_equities", "ticker": "SAAB-B.ST", "currency": "SEK"}
-# M2 with the 8-point slot held by an AI-application name instead of Saab (2026-12-16: the slot
-# is for performance and terminal wealth, so each candidate is tracked as its own model from
-# the same start). series column -> (leg name, price position). Nothing trades on these.
-SLOT_MODELS = {
-    "model_m2_now": ("ServiceNow", {"category": "equities", "ticker": "NOW", "currency": "USD"}),
-    "model_m2_app": ("AppLovin", {"category": "equities", "ticker": "APP", "currency": "USD"}),
-    "model_m2_pltr": ("Palantir", {"category": "equities", "ticker": "PLTR", "currency": "USD"}),
-}
+APP_POS = {"category": "equities", "ticker": "APP", "currency": "USD"}
 
 
 def m2_slot_targets(leg: str) -> dict:
@@ -49,10 +42,15 @@ def m2_slot_targets(leg: str) -> dict:
     return t
 
 
-# Slot models with LF sold as well (2026-12-18, operator is selling LF): its 15 points spread
-# pro rata over the other priced legs (an optimised split did not beat pro rata after the
-# training window: MEMORY.md). series column -> the SLOT_MODELS column it derives from.
-EXLF_SLOT_MODELS = {"model_m2_app_exlf": "model_m2_app"}
+# Slot models with LF sold (2026-12-18, operator is selling LF): M2 with the 8-point slot in
+# `leg`, LF's 15 points spread pro rata over the other priced legs (an optimised split did not
+# beat pro rata after the training window: MEMORY.md). series column -> (leg, price position).
+# The LF 15 variants (Saab/ServiceNow/AppLovin/Palantir) were dropped the same day: LF is being
+# sold in full, so keeping 15 points of it is no longer a live option. Nothing trades on these.
+EXLF_SLOT_MODELS = {
+    "model_m2_saab_exlf": ("Saab", SAAB_POS),
+    "model_m2_app_exlf": ("AppLovin", APP_POS),
+}
 CASH_LEG = "Reactor Core Cash"
 # When LF's points are spread over the other legs, Broadcom stops at 25% even though its trim
 # cap (config max_weight) is 28%: a target at or just under the trim cap makes the cap fire

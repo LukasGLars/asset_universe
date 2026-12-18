@@ -29,6 +29,18 @@ that when the targets change. Side effect on merge: Visa (5.6% vs 10% target) is
 outside its +-3pp line, so a BUY alert fires; the tracked model lines are recomputed
 under the new band.
 
+## Tracked models trimmed to the No-LF set; No LF + Saab added (2026-12-18)
+
+LF is being sold in full, so keeping 15 points of it is no longer an option. Tracked now:
+`model` (LF 25, what the account holds until the trades land), `model_exlf` (No LF),
+`model_m2_saab_exlf` (No LF + Saab, NEW) and `model_m2_app_exlf` (No LF + AppLovin), plus URTH
+and the account. DROPPED: `model_m2` (LF 15 + Saab) and the LF 15 + ServiceNow / AppLovin /
+Palantir slot models (`SLOT_MODELS` is gone). `live_tracking.EXLF_SLOT_MODELS` now maps
+column -> (leg, price position) directly; `M2_TARGETS` survives only as the base shape the
+No-LF slot models are derived from. Both slot models: AVGO 25 (spread cap), LLY 30.7, Gold
+12.3, Visa 12.3, slot 9.8, cash 10. The sync recomputes the series CSVs from 2026-12-01 each
+run, so the new column backfills on the next run and the dropped columns disappear.
+
 ## Tracked model M2 + AppLovin excl. LF (2026-12-18)
 
 `model_m2_app_exlf` (`live_tracking.EXLF_SLOT_MODELS`, `m2_slot_exlf_targets`): M2 + AppLovin

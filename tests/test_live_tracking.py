@@ -184,20 +184,24 @@ def test_exclude_leg_pro_rata_and_cap():
     assert abs(r2["A"] / r2["B"] - .8) < 1e-9
 
 
-def test_slot_models_replace_saab_only():
+def test_m2_slot_targets_replace_saab_only():
     import live_tracking as lt
-    for _, (leg, pos) in lt.SLOT_MODELS.items():
-        t = lt.m2_slot_targets(leg)
-        assert "Saab" not in t and t[leg] == lt.M2_TARGETS["Saab"]
-        assert abs(sum(t.values()) - 1) < 1e-9
-        assert {k: w for k, w in t.items() if k != leg} == {k: w for k, w in lt.M2_TARGETS.items() if k != "Saab"}
-        assert pos["currency"] == "USD"
+    assert lt.m2_slot_targets("Saab") == lt.M2_TARGETS
+    t = lt.m2_slot_targets("AppLovin")
+    assert "Saab" not in t and t["AppLovin"] == lt.M2_TARGETS["Saab"]
+    assert abs(sum(t.values()) - 1) < 1e-9
+    assert {k: w for k, w in t.items() if k != "AppLovin"} == {k: w for k, w in lt.M2_TARGETS.items() if k != "Saab"}
+
+
+def test_exlf_slot_models_are_saab_and_applovin():
+    import live_tracking as lt
+    assert {leg for leg, _ in lt.EXLF_SLOT_MODELS.values()} == {"Saab", "AppLovin"}
+    assert dict(lt.EXLF_SLOT_MODELS.values())["Saab"] == lt.SAAB_POS
 
 
 def test_slot_exlf_targets_spread_lf_pro_rata():
     import live_tracking as lt
-    for col, src in lt.EXLF_SLOT_MODELS.items():
-        leg = lt.SLOT_MODELS[src][0]
+    for col, (leg, _) in lt.EXLF_SLOT_MODELS.items():
         t = lt.m2_slot_exlf_targets(leg, {"Broadcom": .28, "Eli Lilly": .45})
         assert lt.PROXIED_LEG not in t and abs(sum(t.values()) - 1) < 1e-9
         assert t[lt.CASH_LEG] == lt.M2_TARGETS[lt.CASH_LEG]
