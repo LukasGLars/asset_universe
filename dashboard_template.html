@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Asset Universe - all models</title>
+<html lang="en"><head><meta charset="utf-8"><title>Asset Universe models</title>
+<meta name="claude:search" content="An interactive dashboard of portfolio models tracked against the MSCI World index. Line charts show live returns since adoption and two backtests, with cards for return and maximum drawdown, a table of each model's target weights, and a chart of per-holding returns. Also known as a portfolio tracker, model comparison or performance dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f4f4f4;--grid:#e7e7e7;--tip:#1a1a1a;--tipfg:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#191919;--fg:#efefef;--mut:#9c9c9c;--card:#262626;--grid:#303030;--tip:#efefef;--tipfg:#191919}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#191919;--fg:#efefef;--mut:#9c9c9c;--card:#262626;--grid:#303030;--tip:#efefef;--tipfg:#191919}}
+:root[data-theme=dark]{--bg:#191919;--fg:#efefef;--mut:#9c9c9c;--card:#262626;--grid:#303030;--tip:#efefef;--tipfg:#191919}
 body{font-family:system-ui,sans-serif;margin:0 auto;padding:16px;background:var(--bg);color:var(--fg);max-width:1440px}
 .lay{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:24px;align-items:start}main{min-width:0}#tip td,#tip th{white-space:nowrap}
 h1{font-size:22px;font-weight:500;margin:0 0 4px}h2{font-size:17px;font-weight:500;margin:28px 0 4px}
