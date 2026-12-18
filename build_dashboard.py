@@ -172,6 +172,15 @@ def fx_effects(live_start: str, bt_start: str, bt2_start: str, end: str) -> dict
 TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
 
 
+def model_target_weights() -> dict:
+    """Target weights (fractions of the Reactor Core account) per tracked model. Config only,
+    no prices and no account values, so it is safe on the public page."""
+    cfg = portfolio._load_portfolio_config()
+    base = {p["name"]: float(p.get("target_weight") or 0) for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0}
+    caps = {p["name"]: float(p["max_weight"]) for p in cfg["positions"] if p.get("max_weight")}
+    return model_targets(base, set(base) - {CASH}, caps)
+
+
 def build(trades: dict | None, out: Path) -> None:
     lt_s = read_series(RES / "live_tracking_series.csv")
     lb_s = read_series(RES / "tracking_backtest_series.csv")
@@ -182,7 +191,17 @@ def build(trades: dict | None, out: Path) -> None:
         print(f"FX effect skipped: {e}")
         fx = {}
     tr = {k: fmt_trade_html(v) for k, v in (trades or {}).items()}
-    html = (TEMPLATE.replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
+    try:
+        tg = model_target_weights()
+    except Exception as e:
+        print(f"model holdings skipped: {e}")
+        tg = {}
+    acct = None                                # your own weights: local page only
+    if trades and "model" in trades:
+        t0 = trades["model"]
+        acct = {l["leg"]: l["now"] / t0["base"] for l in t0["legs"]}
+    html = (TEMPLATE.replace("__TARGETS__", json.dumps(tg)).replace("__ACCT__", json.dumps(acct))
+            .replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
             .replace("__LB__", json.dumps(lb_s)).replace("__LB2__", json.dumps(lb2_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
             .replace("__TRADES__", json.dumps(tr, ensure_ascii=False)))
     out.write_text(html, encoding="utf-8")

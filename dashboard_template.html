@@ -33,6 +33,10 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <div class="box"><canvas id="c1" role="img" aria-label="Live tracking since 2026-12-01 for Reactor Core C, ex-LF, the M2 models, URTH and account">Live curves.</canvas></div>
 <table id="t1"></table>
 
+<h2>What each model holds (target weights, % of the Reactor Core account)</h2>
+<p class="s">Hover a column to highlight that model in the chart above. Weights are targets, not today's drift.</p>
+<div style="overflow-x:auto"><table id="hold"></table></div>
+
 <h2>Backtest from 2026-01-01 (not live): the same models, longer record</h2>
 <p class="s">Today's targets applied to past prices, LF = URTH, in-sample, no account line. Not a live result: read it against the live view above. <span id="fxb"></span></p>
 <div class="k" id="k5"></div>
@@ -53,6 +57,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <aside id="tip" class="e" aria-live="polite"><span class="h">Hover a model, card or holding: its description, metrics and trades show here and stay until you hover another.</span></aside>
 </div>
 <script>
+const TG=__TARGETS__, ACCT=__ACCT__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
 const L=[['model','LF 25 (current)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2','LF 15 + Saab',C[2],[]],['model_m2_now','LF 15 + ServiceNow',C[3],[4,2]],['model_m2_app','LF 15 + AppLovin',C[4],[4,2]],['model_m2_app_exlf','No LF + AppLovin',C[6],[2,3]],['model_m2_pltr','LF 15 + Palantir',C[7],[4,2]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
@@ -83,6 +88,14 @@ mk('c1',LT.dates,LL.map(x=>ds(x[0],x[1],x[2],x[3],LT[x[0]],2)),false,v=>v.toFixe
 let t='<tr><th>Series</th><th>Return</th><th>of which FX (pp)</th><th>vs URTH (pp)</th><th>Worst day-end vs peak</th></tr>';
 LL.forEach(x=>{const a=LT[x[0]];let p=0,dd=0;a.forEach(v=>{if(v==null)return;p=Math.max(p,v);dd=Math.min(dd,v/p-1)});t+=`<tr><td class="n" data-k="${x[0]}">${x[1]}</td><td>${f(last(a)-100)}</td><td>${fxv('live',x[0]).replace(' pp','')}</td><td>${f((last(a)-100)-(last(LT.bench)-100))}</td><td>${f(dd*100)}</td></tr>`});
 document.getElementById('t1').innerHTML=t;wire(document.getElementById('t1'),'c1');
+(function(){const ks=L.filter(x=>x[0] in TG);if(!ks.length)return;const CN='Reactor Core Cash';
+ const legs=[...new Set(ks.flatMap(x=>Object.keys(TG[x[0]])).concat(ACCT?Object.keys(ACCT):[]))];
+ const mx=g=>Math.max(...ks.map(x=>TG[x[0]][g]||0));legs.sort((a,b)=>(a===CN)-(b===CN)||mx(b)-mx(a));
+ const pc=v=>v?(v*100).toFixed(1)+'%':'-';
+ let h='<tr><th>Holding</th>'+ks.map(x=>`<th data-k="${x[0]}" style="color:${x[2]}">${x[1]}</th>`).join('')+(ACCT?'<th>Your account now</th>':'')+'</tr>';
+ legs.forEach(g=>{h+=`<tr><td>${g}</td>`+ks.map(x=>`<td>${pc(TG[x[0]][g])}</td>`).join('')+(ACCT?`<td>${pc(ACCT[g])}</td>`:'')+'</tr>'});
+ h+='<tr><td>Holdings (excl. cash)</td>'+ks.map(x=>`<td>${Object.entries(TG[x[0]]).filter(([n,v])=>n!==CN&&v>0).length}</td>`).join('')+(ACCT?'<td></td>':'')+'</tr>';
+ const el=document.getElementById('hold');el.innerHTML=h;wire(el,'c1')})();
 
 function backtest(S,tag,k,lg,c,note){const Lx=L.filter(x=>x[0] in S);
  cards(k,Lx.map(x=>{const a=S[x[0]];let p=0,dd=0;a.forEach(v=>{p=Math.max(p,v);dd=Math.min(dd,v/p-1)});const fx=fxv(tag,x[0]);return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(last(a)-100)}</em><span>max DD ${f(dd*100)}</span>${fx?`<span>of which FX ${fx}</span>`:''}</div>`}).join(''),c);
