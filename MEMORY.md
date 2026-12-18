@@ -29,6 +29,19 @@ that when the targets change. Side effect on merge: Visa (5.6% vs 10% target) is
 outside its +-3pp line, so a BUY alert fires; the tracked model lines are recomputed
 under the new band.
 
+## Tracked model M2 + AppLovin excl. LF (2026-12-18)
+
+`model_m2_app_exlf` (`live_tracking.EXLF_SLOT_MODELS`, `m2_slot_exlf_targets`): M2 + AppLovin
+with LF sold too, its 15 points pro rata (AVGO 26.4, LLY 30, Gold 12, Visa 12, APP 9.6,
+cash 10). Tracked live from 2026-12-01 once the daily sync backfills it, and in both
+backtests. Study behind it (in-sample, 2021-04-15 ->, 0.10% per traded leg, caps AVGO 28 /
+LLY 45, +-30% band): pro rata +658% / MaxDD -28.0% / Calmar 1.53 / ~8 rebalances a year vs
+C ex-LF +532% / -23.8% / 1.61 / 2.6. Optimising LF's 15 points over the 5 legs (110 splits)
+gave Calmar 1.5-1.7 (median 1.57) and did NOT beat pro rata out of sample (fit 2021-04..
+2024-06, test 2024-07 ->: 35-37% CAGR vs 37.1% for pro rata), so pro rata it is. AppLovin's
+edge is 2023-25 on 5.7 years of history. The dashboard hides a model from the live section
+until its column exists in `live_tracking_series.csv` (the sync adds it).
+
 ## Tracking backtest view and interactive dashboard (2026-12-17)
 
 `run_tracking_backtest.py` (read-only) replays the live-tracking models (model,

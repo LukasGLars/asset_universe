@@ -95,6 +95,13 @@ def build_navs(start: str, freeze_fx: bool = False) -> pd.DataFrame:
             navs[col] = lt.model_nav(frame.assign(**{leg: sek(p, fz)}), lt.m2_slot_targets(leg), REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
         except ValueError as e:      # no complete price row on/after start (e.g. short history)
             print(f"{col}: skipped ({e})")
+    for col, src in lt.EXLF_SLOT_MODELS.items():
+        leg, p = lt.SLOT_MODELS[src]
+        try:
+            navs[col] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]).assign(**{leg: sek(p, fz)}),
+                                     lt.m2_slot_exlf_targets(leg, caps), REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
+        except ValueError as e:
+            print(f"{col}: skipped ({e})")
 
     out = pd.DataFrame(navs)
     b = bench.reindex(bench.index.union(out.index)).ffill().reindex(out.index)
