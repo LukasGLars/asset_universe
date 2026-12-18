@@ -194,6 +194,23 @@ def test_slot_models_replace_saab_only():
         assert pos["currency"] == "USD"
 
 
+def test_slot_exlf_targets_spread_lf_pro_rata():
+    import live_tracking as lt
+    for col, src in lt.EXLF_SLOT_MODELS.items():
+        leg = lt.SLOT_MODELS[src][0]
+        t = lt.m2_slot_exlf_targets(leg)
+        assert lt.PROXIED_LEG not in t and abs(sum(t.values()) - 1) < 1e-9
+        assert t[lt.CASH_LEG] == lt.M2_TARGETS[lt.CASH_LEG]
+        k = (1 - lt.M2_TARGETS[lt.CASH_LEG]) / (1 - lt.M2_TARGETS[lt.CASH_LEG] - lt.M2_TARGETS[lt.PROXIED_LEG])
+        src_t = lt.m2_slot_targets(leg)
+        for n, w in t.items():
+            if n != lt.CASH_LEG:
+                assert abs(w - src_t[n] * k) < 1e-9
+    # a cap is respected and the excess goes to the others
+    capped = lt.m2_slot_exlf_targets("AppLovin", {"Broadcom": .25})
+    assert capped["Broadcom"] == .25 and abs(sum(capped.values()) - 1) < 1e-9
+
+
 def test_m2_targets_sum_to_one_and_respect_avgo_cap():
     import live_tracking as lt
     assert abs(sum(lt.M2_TARGETS.values()) - 1) < 1e-9

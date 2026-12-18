@@ -44,6 +44,7 @@ DESC = {
     "model_m2": "Scenario M2 with Saab: LF cut to 15, Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10. Saab is the diversifier (about 0.1 correlation with AVGO).",
     "model_m2_now": "M2 with the 8-point slot in ServiceNow instead of Saab. Applied AI (enterprise software). Sightline: cRPO +20% YoY, HOLD. Long history (14 yrs), but its edge over holding LF faded after 2023.",
     "model_m2_app": "M2 with the 8-point slot in AppLovin instead of Saab. Applied AI (ad engine). Sightline: ad revenue +56% YoY, HOLD. Only 5.7 yrs of history and its edge came from 2023-03 to 2025-01.",
+    "model_m2_app_exlf": "M2 + AppLovin with LF Global Index sold too: its 15 points spread pro rata (AVGO 26.4, LLY 30, Gold 12, Visa 12, AppLovin 9.6, cash 10). Backtest from 2021-04: +658% but max drawdown -28% (C ex-LF -24%) and about 8 rebalances a year (C ex-LF 2.6). Not better after risk, and AppLovin's edge is one regime. Optimising the split did not beat pro rata out of sample.",
     "model_m2_pltr": "M2 with the 8-point slot in Palantir instead of Saab. Applied AI (software). About 6 yrs of history, so weak evidence.",
     "bench": "MSCI World through the URTH ETF, translated to SEK. The benchmark the model is compared with, and the proxy for the LF Global Index leg.",
     "account": "Your actual account, time-weighted (deposits removed), from the nightly holdings log.",
@@ -64,6 +65,8 @@ def model_targets(base: dict, priced: set, caps: dict) -> dict[str, dict]:
            "model_m2": dict(lt.M2_TARGETS)}
     for col, (leg, _) in lt.SLOT_MODELS.items():
         out[col] = lt.m2_slot_targets(leg)
+    for col, src in lt.EXLF_SLOT_MODELS.items():
+        out[col] = lt.m2_slot_exlf_targets(lt.SLOT_MODELS[src][0], caps)
     return out
 
 

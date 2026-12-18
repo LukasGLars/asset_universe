@@ -49,6 +49,19 @@ def m2_slot_targets(leg: str) -> dict:
     return t
 
 
+# Slot models with LF sold as well (2026-12-18, operator is selling LF): its 15 points spread
+# pro rata over the other priced legs (an optimised split did not beat pro rata after the
+# training window: MEMORY.md). series column -> the SLOT_MODELS column it derives from.
+EXLF_SLOT_MODELS = {"model_m2_app_exlf": "model_m2_app"}
+CASH_LEG = "Reactor Core Cash"
+
+
+def m2_slot_exlf_targets(leg: str, caps: dict | None = None) -> dict:
+    """m2_slot_targets(leg) with LF Global Index sold, pro rata over the other priced legs."""
+    t = m2_slot_targets(leg)
+    return exclude_leg(t, PROXIED_LEG, {n for n in t if n != CASH_LEG}, caps)
+
+
 STALE_DAYS = 4                # calendar days behind the newest input bar
 
 

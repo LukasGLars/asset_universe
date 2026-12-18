@@ -55,7 +55,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <script>
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
-const L=[['model','Reactor Core C (model)',C[0],[]],['model_exlf','C ex-LF (pro rata)',C[1],[]],['model_m2','M2 + Saab',C[2],[]],['model_m2_now','M2 + ServiceNow',C[3],[4,2]],['model_m2_app','M2 + AppLovin',C[4],[4,2]],['model_m2_pltr','M2 + Palantir',C[7],[4,2]],['bench','MSCI World URTH','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
+const L=[['model','Reactor Core C (model)',C[0],[]],['model_exlf','C ex-LF (pro rata)',C[1],[]],['model_m2','M2 + Saab',C[2],[]],['model_m2_now','M2 + ServiceNow',C[3],[4,2]],['model_m2_app','M2 + AppLovin',C[4],[4,2]],['model_m2_app_exlf','M2 + AppLovin ex-LF',C[6],[2,3]],['model_m2_pltr','M2 + Palantir',C[7],[4,2]],['bench','MSCI World URTH','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
 const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]]];
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
 const tip=document.getElementById('tip'); const charts={};
@@ -76,11 +76,12 @@ const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById
 const fxv=(tag,k)=>{const v=FX[tag]&&FX[tag][k];return v==null?'':f(v).replace('%',' pp')};
 const usd=tag=>FX.usdsek&&FX.usdsek[tag]!=null?'USD/SEK '+f(FX.usdsek[tag])+' over the period ('+(FX.usdsek[tag]>=0?'a weaker':'a stronger')+' krona flatters USD assets, so part of each return is currency).':'';
 document.getElementById('asof').textContent='Through '+last(LT.dates)+'. Cash 0%, no contributions in model lines; account removes deposits. '+usd('live');
-cards('k1',L.map(x=>{const r=last(LT[x[0]])-100,fx=fxv('live',x[0]);return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(r)}</em><span>vs URTH ${f(r-(last(LT.bench)-100))} pp</span>${fx?`<span>of which FX ${fx}</span>`:''}</div>`}).join(''),'c1');
-leg('lg1',L.map(x=>[x[1],x[2],x[0]]),'c1');
-mk('c1',LT.dates,L.map(x=>ds(x[0],x[1],x[2],x[3],LT[x[0]],2)),false,v=>v.toFixed(1));
+const LL=L.filter(x=>x[0] in LT);   // a model newer than the last sync has no live column yet
+cards('k1',LL.map(x=>{const r=last(LT[x[0]])-100,fx=fxv('live',x[0]);return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(r)}</em><span>vs URTH ${f(r-(last(LT.bench)-100))} pp</span>${fx?`<span>of which FX ${fx}</span>`:''}</div>`}).join(''),'c1');
+leg('lg1',LL.map(x=>[x[1],x[2],x[0]]),'c1');
+mk('c1',LT.dates,LL.map(x=>ds(x[0],x[1],x[2],x[3],LT[x[0]],2)),false,v=>v.toFixed(1));
 let t='<tr><th>Series</th><th>Return</th><th>of which FX (pp)</th><th>vs URTH (pp)</th><th>Worst day-end vs peak</th></tr>';
-L.forEach(x=>{const a=LT[x[0]];let p=0,dd=0;a.forEach(v=>{if(v==null)return;p=Math.max(p,v);dd=Math.min(dd,v/p-1)});t+=`<tr><td class="n" data-k="${x[0]}">${x[1]}</td><td>${f(last(a)-100)}</td><td>${fxv('live',x[0]).replace(' pp','')}</td><td>${f((last(a)-100)-(last(LT.bench)-100))}</td><td>${f(dd*100)}</td></tr>`});
+LL.forEach(x=>{const a=LT[x[0]];let p=0,dd=0;a.forEach(v=>{if(v==null)return;p=Math.max(p,v);dd=Math.min(dd,v/p-1)});t+=`<tr><td class="n" data-k="${x[0]}">${x[1]}</td><td>${f(last(a)-100)}</td><td>${fxv('live',x[0]).replace(' pp','')}</td><td>${f((last(a)-100)-(last(LT.bench)-100))}</td><td>${f(dd*100)}</td></tr>`});
 document.getElementById('t1').innerHTML=t;wire(document.getElementById('t1'),'c1');
 
 function backtest(S,tag,k,lg,c,note){const Lx=L.filter(x=>x[0] in S);
