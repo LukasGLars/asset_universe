@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 </style></head><body>
 <div class="lay"><main>
 <h1>Asset Universe: all models</h1>
-<p class="s">Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
+<p class="s">Model names say what they hold: "LF 25" is the structure you run (LF Global Index 25%), "LF 15 + X" keeps 15 points of LF and puts 8 in X, "No LF" sells LF and spreads its points pro rata. Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
 
 <h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
 <p class="s" id="asof"></p>
@@ -55,7 +55,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <script>
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
-const L=[['model','Reactor Core C (model)',C[0],[]],['model_exlf','C ex-LF (pro rata)',C[1],[]],['model_m2','M2 + Saab',C[2],[]],['model_m2_now','M2 + ServiceNow',C[3],[4,2]],['model_m2_app','M2 + AppLovin',C[4],[4,2]],['model_m2_app_exlf','M2 + AppLovin ex-LF',C[6],[2,3]],['model_m2_pltr','M2 + Palantir',C[7],[4,2]],['bench','MSCI World URTH','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
+const L=[['model','LF 25 (current)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2','LF 15 + Saab',C[2],[]],['model_m2_now','LF 15 + ServiceNow',C[3],[4,2]],['model_m2_app','LF 15 + AppLovin',C[4],[4,2]],['model_m2_app_exlf','No LF + AppLovin',C[6],[2,3]],['model_m2_pltr','LF 15 + Palantir',C[7],[4,2]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
 const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]]];
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
 const tip=document.getElementById('tip'); const charts={};
@@ -64,7 +64,7 @@ function metrics(key){const rows=[];
   rows.push(`<tr><td>${lab}</td><td>${f(ret)}</td><td>${rel}</td><td>${f(dd*100)}</td><td>${dd<0?(ret/Math.abs(dd*100)).toFixed(1):''}</td><td>${fxp(tag)}</td></tr>`)};
  calc(LT,'Live from '+LT.dates[0].slice(5),'live');calc(LB,'Backtest from '+LB.dates[0],'bt');calc(LB2,'Backtest from '+LB2.dates[0],'bt2');
  return rows.length?`<table class=tt><tr><th>Period</th><th>Return</th><th>vs URTH</th><th>Max DD</th><th>Ret/DD</th><th>of which FX</th></tr>${rows.join('')}</table><i>Ret/DD = return divided by max drawdown (backtest is today's targets on past prices).</i>`:''}
-function show(key){const t=DESC[key];if(!t)return;const m=metrics(key);tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.classList.remove('e');tip.scrollTop=0}
+function show(key){const t=DESC[key];if(!t)return;const m=metrics(key);const nm=(L.find(x=>x[0]===key)||[])[1]||key;tip.innerHTML='<b style="font-size:14px">'+nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><br>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.classList.remove('e');tip.scrollTop=0}
 function hl(cid,key){const c=charts[cid];if(!c)return;c.data.datasets.forEach(d=>{d.borderWidth=key==null?2:(d._key===key?4:1);d.borderColor=key==null||d._key===key?d._col:d._col+'44'});c.update('none')}
 function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mouseenter',()=>{show(k);hl(cid,k)});el.addEventListener('mouseleave',()=>hl(cid,null))})}
 const leg=(id,items,cid)=>{const el=document.getElementById(id);el.innerHTML=items.map(x=>`<span data-k="${x[2]}"><i style="background:${x[1]}"></i>${x[0]}</span>`).join('');wire(el,cid)};
