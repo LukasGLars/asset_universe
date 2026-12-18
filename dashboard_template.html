@@ -5,7 +5,8 @@
 <style>
 :root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f4f4f4;--grid:#e7e7e7;--tip:#1a1a1a;--tipfg:#fff}
 @media(prefers-color-scheme:dark){:root{--bg:#191919;--fg:#efefef;--mut:#9c9c9c;--card:#262626;--grid:#303030;--tip:#efefef;--tipfg:#191919}}
-body{font-family:system-ui,sans-serif;margin:0 auto;padding:16px;background:var(--bg);color:var(--fg);max-width:1000px}
+body{font-family:system-ui,sans-serif;margin:0 auto;padding:16px;background:var(--bg);color:var(--fg);max-width:1440px}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:24px;align-items:start}main{min-width:0}#tip td,#tip th{white-space:nowrap}
 h1{font-size:22px;font-weight:500;margin:0 0 4px}h2{font-size:17px;font-weight:500;margin:28px 0 4px}
 p.s{color:var(--mut);font-size:13px;margin:0 0 12px}
 .k{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
@@ -15,13 +16,15 @@ p.s{color:var(--mut);font-size:13px;margin:0 0 12px}
 .lg span{cursor:help}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .k div,.lg span,td.n{position:relative;cursor:help}
 .k div:hover,.lg span:hover{outline:1px solid var(--grid)}
-#tip{position:fixed;z-index:9;max-width:480px;padding:8px 10px;border-radius:8px;background:var(--tip);color:var(--tipfg);font-size:12px;line-height:1.45;pointer-events:none;display:none}
+#tip{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px 14px;border-radius:10px;background:var(--card);font-size:12.5px;line-height:1.5}
+#tip .h{color:var(--mut)}
+@media(max-width:1150px){.lay{display:block}#tip.e{display:none}#tip{position:fixed;z-index:9;left:8px;right:8px;top:auto;bottom:8px;max-height:38vh;box-shadow:0 2px 14px #0005;border:1px solid var(--grid)}body{padding-bottom:42vh}}
 .tt{width:auto;margin:6px 0;font-size:11px}.tt th,.tt td{padding:2px 6px;border-bottom:1px solid #8884}.tt th{font-weight:500}#tip i{display:block;margin-top:4px;opacity:.75}#tip hr{border:0;border-top:1px solid #8886;margin:6px 0}
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
 </style></head><body>
-<div id="tip" role="tooltip"></div>
+<div class="lay"><main>
 <h1>Asset Universe: all models</h1>
-<p class="s">Hover a model, card or holding to read what it is; hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
+<p class="s">Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
 
 <h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
 <p class="s" id="asof"></p>
@@ -46,6 +49,9 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <p class="s" id="fxh"></p>
 <div class="lg" id="lg2"></div>
 <div class="box" style="height:260px"><canvas id="c2" role="img" aria-label="Per-holding return since 2026-12-01">Holdings.</canvas></div>
+</main>
+<aside id="tip" class="e" aria-live="polite"><span class="h">Hover a model, card or holding: its description, metrics and trades show here and stay until you hover another.</span></aside>
+</div>
 <script>
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
@@ -58,9 +64,9 @@ function metrics(key){const rows=[];
   rows.push(`<tr><td>${lab}</td><td>${f(ret)}</td><td>${rel}</td><td>${f(dd*100)}</td><td>${dd<0?(ret/Math.abs(dd*100)).toFixed(1):''}</td><td>${fxp(tag)}</td></tr>`)};
  calc(LT,'Live from '+LT.dates[0].slice(5),'live');calc(LB,'Backtest from '+LB.dates[0],'bt');calc(LB2,'Backtest from '+LB2.dates[0],'bt2');
  return rows.length?`<table class=tt><tr><th>Period</th><th>Return</th><th>vs URTH</th><th>Max DD</th><th>Ret/DD</th><th>of which FX</th></tr>${rows.join('')}</table><i>Ret/DD = return divided by max drawdown (backtest is today's targets on past prices).</i>`:''}
-function show(e,key){const t=DESC[key];if(!t)return;tip.textContent=t;const m=metrics(key);if(m||TRADES[key])tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16+h>innerHeight?e.clientY-h-12:e.clientY+16)+'px'}
+function show(key){const t=DESC[key];if(!t)return;const m=metrics(key);tip.innerHTML=t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.classList.remove('e');tip.scrollTop=0}
 function hl(cid,key){const c=charts[cid];if(!c)return;c.data.datasets.forEach(d=>{d.borderWidth=key==null?2:(d._key===key?4:1);d.borderColor=key==null||d._key===key?d._col:d._col+'44'});c.update('none')}
-function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mousemove',e=>show(e,k));el.addEventListener('mouseenter',()=>hl(cid,k));el.addEventListener('mouseleave',()=>{tip.style.display='none';hl(cid,null)})})}
+function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mouseenter',()=>{show(k);hl(cid,k)});el.addEventListener('mouseleave',()=>hl(cid,null))})}
 const leg=(id,items,cid)=>{const el=document.getElementById(id);el.innerHTML=items.map(x=>`<span data-k="${x[2]}"><i style="background:${x[1]}"></i>${x[0]}</span>`).join('');wire(el,cid)};
 const cards=(id,html,cid)=>{const el=document.getElementById(id);el.innerHTML=html;wire(el,cid)};
 const lineOpts=(log,fmt)=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{ticks:{maxTicksLimit:12},grid:{display:false}},y:{type:log?'logarithmic':'linear',ticks:{callback:fmt}}}});
