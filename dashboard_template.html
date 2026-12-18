@@ -61,7 +61,8 @@ const TG=__TARGETS__, ACCT=__ACCT__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
 const L=[['model','LF 25 (current)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2','LF 15 + Saab',C[2],[]],['model_m2_now','LF 15 + ServiceNow',C[3],[4,2]],['model_m2_app','LF 15 + AppLovin',C[4],[4,2]],['model_m2_app_exlf','No LF + AppLovin',C[6],[2,3]],['model_m2_pltr','LF 15 + Palantir',C[7],[4,2]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
-const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]]];
+const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]],['AppLovin','#e83e8c','AppLovin (model only)'],['Saab','#17a2b8','Saab (model only)'],['ServiceNow','#8d6e63','ServiceNow (model only)'],['Palantir','#6f42c1','Palantir (model only)']];
+const HH=H.filter(x=>x[0] in LT);   // model-only holdings need the price store at build time
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
 const tip=document.getElementById('tip'); const charts={};
 function metrics(key){const rows=[];
@@ -105,7 +106,7 @@ function backtest(S,tag,k,lg,c,note){const Lx=L.filter(x=>x[0] in S);
 backtest(LB,'bt','k5','lg5','c5','fxb');
 backtest(LB2,'bt2','k6','lg6','c6','fxb2');
 
-{const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
-leg('lg2',H.map(x=>[x[0],x[1],x[0]]),'c2');
-mk('c2',LT.dates,H.map(x=>ds(x[0],x[0],x[1],[],LT[x[0]],2)),false,v=>v.toFixed(0));
+{const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. Dashed lines are holdings a model has but your account does not (AppLovin, Saab, ServiceNow, Palantir), so every holding of No LF, No LF + AppLovin and the other models is here. '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
+leg('lg2',HH.map(x=>[x[2]||x[0],x[1],x[0]]),'c2');
+mk('c2',LT.dates,HH.map(x=>ds(x[0],x[2]||x[0],x[1],x[2]?[4,2]:[],LT[x[0]],2)),false,v=>v.toFixed(0));
 </script></body></html>

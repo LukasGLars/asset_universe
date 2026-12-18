@@ -87,7 +87,7 @@ def build_navs(start: str, freeze_fx: bool = False) -> pd.DataFrame:
 
     navs = {}
     navs["model"] = lt.model_nav(frame, base, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
-    t2 = lt.exclude_leg(base, lt.PROXIED_LEG, set(frame.columns), caps)
+    t2 = lt.exclude_leg(base, lt.PROXIED_LEG, set(frame.columns), lt.spread_caps(caps))
     navs["model_exlf"] = lt.model_nav(frame.drop(columns=[lt.PROXIED_LEG]), t2, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
     navs["model_m2"] = lt.model_nav(frame.assign(Saab=sek(lt.SAAB_POS, fz)), lt.M2_TARGETS, REBAL_BAND, caps, start=start, rel_band=REBAL_BAND_REL)[0]
     for col, (leg, p) in lt.SLOT_MODELS.items():

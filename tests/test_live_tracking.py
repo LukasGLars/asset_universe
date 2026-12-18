@@ -198,17 +198,31 @@ def test_slot_exlf_targets_spread_lf_pro_rata():
     import live_tracking as lt
     for col, src in lt.EXLF_SLOT_MODELS.items():
         leg = lt.SLOT_MODELS[src][0]
-        t = lt.m2_slot_exlf_targets(leg)
+        t = lt.m2_slot_exlf_targets(leg, {"Broadcom": .28, "Eli Lilly": .45})
         assert lt.PROXIED_LEG not in t and abs(sum(t.values()) - 1) < 1e-9
         assert t[lt.CASH_LEG] == lt.M2_TARGETS[lt.CASH_LEG]
-        k = (1 - lt.M2_TARGETS[lt.CASH_LEG]) / (1 - lt.M2_TARGETS[lt.CASH_LEG] - lt.M2_TARGETS[lt.PROXIED_LEG])
+        # Broadcom is held at its 25% spread cap (not the 28% trim cap); the rest scale pro rata
+        assert t["Broadcom"] == .25
         src_t = lt.m2_slot_targets(leg)
-        for n, w in t.items():
-            if n != lt.CASH_LEG:
-                assert abs(w - src_t[n] * k) < 1e-9
-    # a cap is respected and the excess goes to the others
-    capped = lt.m2_slot_exlf_targets("AppLovin", {"Broadcom": .25})
-    assert capped["Broadcom"] == .25 and abs(sum(capped.values()) - 1) < 1e-9
+        ratios = {round(t[n] / src_t[n], 9) for n in t if n not in (lt.CASH_LEG, "Broadcom")}
+        assert len(ratios) == 1 and ratios.pop() > 1
+
+
+def test_spread_caps_tighten_but_never_loosen():
+    import live_tracking as lt
+    assert lt.spread_caps({"Broadcom": .28})["Broadcom"] == .25
+    assert lt.spread_caps({"Broadcom": .20})["Broadcom"] == .20
+    assert lt.spread_caps(None) == lt.SPREAD_CAPS
+    assert lt.spread_caps({"Eli Lilly": .45})["Eli Lilly"] == .45
+
+
+def test_no_lf_model_keeps_broadcom_off_its_trim_cap():
+    import tomllib, live_tracking as lt
+    cfg = tomllib.load(open("config/portfolio.toml", "rb"))["positions"]
+    base = {p["name"]: float(p["target_weight"]) for p in cfg if float(p.get("target_weight") or 0) > 0}
+    caps = {p["name"]: float(p["max_weight"]) for p in cfg if p.get("max_weight")}
+    t = lt.exclude_leg(base, lt.PROXIED_LEG, set(base) - {lt.CASH_LEG}, lt.spread_caps(caps))
+    assert t["Broadcom"] == .25 < caps["Broadcom"] and abs(sum(t.values()) - 1) < 1e-9
 
 
 def test_m2_targets_sum_to_one_and_respect_avgo_cap():

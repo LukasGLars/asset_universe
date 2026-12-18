@@ -54,12 +54,24 @@ def m2_slot_targets(leg: str) -> dict:
 # training window: MEMORY.md). series column -> the SLOT_MODELS column it derives from.
 EXLF_SLOT_MODELS = {"model_m2_app_exlf": "model_m2_app"}
 CASH_LEG = "Reactor Core Cash"
+# When LF's points are spread over the other legs, Broadcom stops at 25% even though its trim
+# cap (config max_weight) is 28%: a target at or just under the trim cap makes the cap fire
+# constantly (270 rebalances since 2009 at 25/25) and the band never decides anything.
+SPREAD_CAPS = {"Broadcom": .25}
+
+
+def spread_caps(caps: dict | None = None) -> dict:
+    """Caps for exclude_leg: the trim caps, tightened by SPREAD_CAPS."""
+    out = dict(caps or {})
+    for n, c in SPREAD_CAPS.items():
+        out[n] = min(c, out.get(n, c))
+    return out
 
 
 def m2_slot_exlf_targets(leg: str, caps: dict | None = None) -> dict:
     """m2_slot_targets(leg) with LF Global Index sold, pro rata over the other priced legs."""
     t = m2_slot_targets(leg)
-    return exclude_leg(t, PROXIED_LEG, {n for n in t if n != CASH_LEG}, caps)
+    return exclude_leg(t, PROXIED_LEG, {n for n in t if n != CASH_LEG}, spread_caps(caps))
 
 
 STALE_DAYS = 4                # calendar days behind the newest input bar

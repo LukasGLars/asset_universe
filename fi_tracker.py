@@ -1064,7 +1064,7 @@ try:
     # priced legs (cash unchanged). Tracked alongside the model vs URTH.
     _lt_caps = {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"] if p.get("max_weight")}
     try:
-        _lt_t2 = _lt.exclude_leg(_base_targets, _lt.PROXIED_LEG, set(_lt_frame.columns), _lt_caps)
+        _lt_t2 = _lt.exclude_leg(_base_targets, _lt.PROXIED_LEG, set(_lt_frame.columns), _lt.spread_caps(_lt_caps))
         _lt_nav2, _lt_n2 = _lt.model_nav(_lt_frame.drop(columns=[_lt.PROXIED_LEG]), _lt_t2, _lt_band, _lt_caps, rel_band=_lt_rel)
     except Exception as _lt_x:
         _lt_nav2, _lt_n2 = None, 0

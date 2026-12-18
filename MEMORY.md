@@ -32,8 +32,12 @@ under the new band.
 ## Tracked model M2 + AppLovin excl. LF (2026-12-18)
 
 `model_m2_app_exlf` (`live_tracking.EXLF_SLOT_MODELS`, `m2_slot_exlf_targets`): M2 + AppLovin
-with LF sold too, its 15 points pro rata (AVGO 26.4, LLY 30, Gold 12, Visa 12, APP 9.6,
-cash 10). Tracked live from 2026-12-01 once the daily sync backfills it, and in both
+with LF sold too, its 15 points pro rata with Broadcom held at 25% (weights: see the
+dashboard's holdings table). SPREAD CAP (2026-12-18): when LF's points are spread (No LF
+and No LF + AppLovin), `live_tracking.SPREAD_CAPS` stops Broadcom at 25% although its
+trim cap is 28%. Without it the pro rata spread put Broadcom at 27.7%, just under the
+28% cap, and the cap fired constantly (the defect the 28% cap was meant to fix). The
+study numbers below were run at AVGO 26.4 before this and are approximate. Tracked live from 2026-12-01 once the daily sync backfills it, and in both
 backtests. Study behind it (in-sample, 2021-04-15 ->, 0.10% per traded leg, caps AVGO 28 /
 LLY 45, +-30% band): pro rata +658% / MaxDD -28.0% / Calmar 1.53 / ~8 rebalances a year vs
 C ex-LF +532% / -23.8% / 1.61 / 2.6. Optimising LF's 15 points over the 5 legs (110 splits)
