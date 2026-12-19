@@ -184,6 +184,67 @@ def add_model_only_holdings(series: dict) -> None:
             continue
         series[name] = [round(float(v), 4) for v in s / s.iloc[0] * 100]
 
+# ── Sightline section (2026-12-19) ───────────────────────────────────────────
+# Config only (config/sightline.toml is public), so safe on the public page.
+# Per holding: state, latest reading, the number the NEXT report must beat (the
+# same quarter a year earlier -- below it is YoY < 0, the CUT rule), the room
+# left to fall, any pending guide, the manual-reading status, and the YoY history.
+
+def _next_label(label: str) -> str:
+    import sightline as sl
+    prefix, year, q = sl.parse_quarter(label)
+    width = 2 if year < 100 else 4
+    year, q = (year + 1, 1) if q == 4 else (year, q + 1)
+    return f"{prefix}{year:0{width}d}Q{q}"
+
+
+def _series_card(readings: list[dict], kind: str, guides: list[dict] | None = None) -> dict:
+    import sightline as sl
+    ys = sl.yoy_series(readings, kind)
+    hist = [[q, round(y * 100, 1)] for q, _, y in ys if y is not None]
+    latest_q, latest_v, latest_y = ys[-1] if ys else (None, None, None)
+    out = {"hist": hist, "latest_q": latest_q, "latest_v": latest_v,
+           "latest_yoy": None if latest_y is None else round(latest_y * 100, 1)}
+    if latest_q is None:
+        return out
+    nxt = _next_label(latest_q)
+    out["next_q"] = nxt
+    if kind == "growth":                       # the reading IS the YoY: CUT below 0%
+        out["threshold"], out["room_pp"] = 0.0, round(latest_v, 1)
+    else:
+        prior = {r["quarter"].upper(): float(r["value"]) for r in readings}.get(sl.prior_year_label(nxt))
+        if prior:
+            out["threshold"], out["room_pct"] = prior, round((prior / latest_v - 1) * 100, 1)
+    g = [x for x in (guides or []) if x["quarter"].upper() == nxt]
+    if g:
+        gv = float(g[0]["value"])
+        out["guide"] = gv
+        if out.get("threshold"):
+            out["guide_yoy"] = round((gv / out["threshold"] - 1) * 100, 1)
+    return out
+
+
+def sightline_cards(today=None) -> list[dict]:
+    import sightline as sl
+    cfg = sl.load_config()
+    cards = []
+    for t, e in cfg.items():
+        if t == "exemptions":
+            continue
+        state, detail = sl.entry_state(e)
+        c = {"ticker": t, "name": e.get("name", t), "observable": e["observable"], "unit": e.get("unit", ""),
+             "kind": e.get("kind", "level"), "state": state, "detail": detail, "action": e["action"],
+             "main": _series_card(e.get("readings", []), e.get("kind", "level"), e.get("guides"))}
+        if e.get("readings2"):
+            c["second"] = dict(_series_card(e["readings2"], e.get("kind2", "level")),
+                               label=e.get("short2", "second"), kind=e.get("kind2", "level"))
+        due = sl.reading_due(e, today)
+        c["reading"] = ({"status": due[0], "detail": due[1].replace("{ticker}", t)} if due
+                        else {"status": "AUTO", "detail": "read automatically from the 8-K on EDGAR"})
+        cards.append(c)
+    return cards
+
+
 TEMPLATE = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
 
 
@@ -215,6 +276,11 @@ def build(trades: dict | None, out: Path) -> None:
     except Exception as e:
         print(f"model holdings skipped: {e}")
         tg = {}
+    try:
+        slc = sightline_cards()
+    except Exception as e:
+        print(f"sightline section skipped: {e}")
+        slc = []
     acct = None                                # your own weights: local page only
     if trades and "model" in trades:
         t0 = trades["model"]
@@ -222,7 +288,8 @@ def build(trades: dict | None, out: Path) -> None:
     html = (TEMPLATE.replace("__TARGETS__", json.dumps(tg)).replace("__ACCT__", json.dumps(acct))
             .replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
             .replace("__LB__", json.dumps(lb_s)).replace("__LB2__", json.dumps(lb2_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
-            .replace("__TRADES__", json.dumps(tr, ensure_ascii=False)))
+            .replace("__TRADES__", json.dumps(tr, ensure_ascii=False))
+            .replace("__SL__", json.dumps(slc, ensure_ascii=False)))
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({len(html) // 1024} KB){' with trade lists' if trades else ''}")
 

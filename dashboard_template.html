@@ -21,12 +21,27 @@ p.s{color:var(--mut);font-size:13px;margin:0 0 12px}
 #tip{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:12px 14px;border-radius:10px;background:var(--card);font-size:12.5px;line-height:1.5}
 #tip .h{color:var(--mut)}
 @media(max-width:1150px){.lay{display:block}#tip.e{display:none}#tip{position:fixed;z-index:9;left:8px;right:8px;top:auto;bottom:8px;max-height:38vh;box-shadow:0 2px 14px #0005;border:1px solid var(--grid)}body{padding-bottom:42vh}}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:8px}
+.sl>div{background:var(--card);border-radius:10px;padding:12px 14px;min-width:0}
+.sl h3{font-size:15px;font-weight:600;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.sl .o{font-size:12px;color:var(--mut);margin:2px 0 8px}.sl .big{font-size:20px;font-weight:500}
+.sl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:12.5px;margin:8px 0}.sl dt{color:var(--mut)}.sl dd{margin:0}
+.sl .bars{display:flex;align-items:center;gap:3px;height:70px;margin-top:6px;position:relative;border-top:1px dashed transparent}
+.sl .bars span{flex:1;position:relative;height:100%}.sl .bars i{position:absolute;left:0;right:0;border-radius:2px}
+.sl .zero{position:absolute;left:0;right:0;border-top:1.5px solid #ec4647;z-index:1}
+.sl .ql{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut);margin-top:2px}
+.sl .due{color:#ec4647;font-weight:600}
 .tt{width:auto;margin:6px 0;font-size:11px}.tt th,.tt td{padding:2px 6px;border-bottom:1px solid #8884}.tt th{font-weight:500}#tip i{display:block;margin-top:4px;opacity:.75}#tip hr{border:0;border-top:1px solid #8886;margin:6px 0}
 table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
 </style></head><body>
 <div class="lay"><main>
 <h1>Asset Universe: all models</h1>
 <p class="s">Model names say what they hold: "LF 25" is the structure you run (LF Global Index 25%), "No LF" sells LF and spreads its points pro rata, "No LF + X" also puts an 8-point slot in X (Broadcom held at 25%). Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
+
+<h2>Sightline: is any thesis weakening?</h2>
+<p class="s">Hold-or-cut on each holding's own reported number. CUT when it is lower than the same quarter a year earlier (the red line at 0% in each chart). "Must beat" is that year-earlier value for the next report; "room" is how far the number can fall from the latest reading before it trips. Sightline never resizes.</p>
+<div class="sl" id="sl"></div>
 
 <h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
 <p class="s" id="asof"></p>
@@ -60,6 +75,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 </div>
 <script>
 const TG=__TARGETS__, ACCT=__ACCT__;
+const SL=__SL__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
 const L=[['model','LF 25 (current)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2_saab_exlf','No LF + Saab',C[2],[2,3]],['model_m2_app_exlf','No LF + AppLovin',C[4],[2,3]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
@@ -81,6 +97,19 @@ const lineOpts=(log,fmt)=>({responsive:true,maintainAspectRatio:false,interactio
 const ds=(key,label,col,dash,data,pr)=>({label:label,_key:key,_col:col,data:data,borderColor:col,borderDash:dash||[],borderWidth:2,pointRadius:pr||0,tension:0});
 const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById(id),{type:'line',data:{labels:labels,datasets:sets},options:lineOpts(log,fmt)})};
 
+{const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const CH={HOLD:'#00a07a',CUT:'#ec4647',REQUALIFIED:'#d48a00'};
+ const num=(v,u)=>v==null?'-':(+v).toLocaleString('en-US',{maximumFractionDigits:2})+(u?' '+u:'');
+ const pc=v=>v==null?'-':(v>=0?'+':'')+v.toFixed(1)+'%';
+ const bars=h=>{if(!h.length)return '';const hs=h.slice(-8),mx=Math.max(5,...hs.map(x=>Math.abs(x[1]))),lo=Math.min(0,...hs.map(x=>x[1])),hi=Math.max(0,...hs.map(x=>x[1])),rng=(hi-lo)||1,z=hi/rng*100;
+  return `<div class="bars" role="img" aria-label="YoY by quarter"><div class="zero" style="top:${z}%"></div>`+hs.map(x=>{const v=x[1],top=v>=0?(hi-v)/rng*100:z,ht=Math.abs(v)/rng*100;return `<span title="${E(x[0])}: ${pc(v)}"><i style="top:${top}%;height:${Math.max(ht,1)}%;background:${v<0?'#ec4647':'#257de0'}"></i></span>`}).join('')+`</div><div class="ql"><span>${E(hs[0][0])}</span><span>YoY, last ${hs.length} qtrs</span><span>${E(hs[hs.length-1][0])}</span></div>`};
+ const block=(m,u,lab)=>{if(!m||!m.latest_q)return '';let r='';
+  if(m.room_pp!=null)r=`<dt>CUT if</dt><dd>${E(m.next_q)} growth below 0% (now ${pc(m.latest_yoy)}, room ${m.room_pp.toFixed(1)} pp)</dd>`;
+  else if(m.threshold!=null)r=`<dt>Must beat</dt><dd>${num(m.threshold,u)} in ${E(m.next_q)} (room ${pc(m.room_pct)})</dd>`;
+  if(m.guide!=null)r+=`<dt>Guided</dt><dd>${num(m.guide,u)} for ${E(m.next_q)}${m.guide_yoy!=null?' ('+pc(m.guide_yoy)+' YoY)':''}</dd>`;
+  return (lab?`<div class="o" style="margin-top:10px"><b>${E(lab)}</b></div>`:'')+`<dl><dt>Latest</dt><dd>${E(m.latest_q)}: ${m.room_pp!=null?pc(m.latest_v):num(m.latest_v,u)+' ('+pc(m.latest_yoy)+' YoY)'}</dd>${r}</dl>`+bars(m.hist)};
+ const el=document.getElementById('sl');
+ el.innerHTML=SL.length?SL.map(c=>`<div><h3><span>${E(c.name)} <span class="o">${E(c.ticker)}</span></span><span class="chip" style="background:${CH[c.state]||'#878787'}">${E(c.state)}</span></h3><div class="o">${E(c.observable)}</div>`+block(c.main,c.unit)+(c.second?block(c.second,'',c.second.label):'')+`<dl><dt>Reading</dt><dd class="${c.reading.status==='DUE'?'due':''}">${E(c.reading.status==='AUTO'?'auto':c.reading.status)}: ${E(c.reading.detail)}</dd></dl>`+(c.state==='CUT'?`<div class="due">${E(c.action)}</div>`:'')+'</div>').join(''):'<p class="s">Sightline data unavailable in this build.</p>'}
 const fxv=(tag,k)=>{const v=FX[tag]&&FX[tag][k];return v==null?'':f(v).replace('%',' pp')};
 const usd=tag=>FX.usdsek&&FX.usdsek[tag]!=null?'USD/SEK '+f(FX.usdsek[tag])+' over the period ('+(FX.usdsek[tag]>=0?'a weaker':'a stronger')+' krona flatters USD assets, so part of each return is currency).':'';
 document.getElementById('asof').textContent='Through '+last(LT.dates)+'. Cash 0%, no contributions in model lines; account removes deposits. '+usd('live');
