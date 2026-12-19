@@ -32,7 +32,7 @@ FI@50 PACE TRACKER
   Start  (2025-07-21)  :       925,983 kr
   Now                     :     1,174,229 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,460,278 kr
+  Trigger now             :    16,461,171 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
@@ -40,16 +40,16 @@ FI@50 PACE TRACKER
   Required CAGR           :  +25.1%
   Status                  :  BEHIND  (-6.8% margin)
 
-  Projected @ AWAR        :    11,307,190 kr
-  vs target               :    -9,491,264 kr  (deficit)
+  Projected @ AWAR        :    11,261,846 kr
+  vs target               :    -9,536,608 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,199,943 kr       ~2056
-  Conservative   +15%       8,303,002 kr       ~2046
-  Base           +20%      13,149,636 kr       ~2042
-  Current AWAR   +18%      11,307,190 kr       ~2043
-  Bull           +30%      31,924,411 kr       ~2037
+  Bear           +10%       5,198,388 kr       ~2056
+  Conservative   +15%       8,299,627 kr       ~2046
+  Base           +20%      13,142,875 kr       ~2042
+  Current AWAR   +18%      11,261,846 kr       ~2043
+  Bull           +30%      31,901,288 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -164,6 +164,13 @@ TACTICAL RULES
       Also       : Net revenue growth, as stated in each quarterly release -- YoY < 0 in any quarter (fee-model break: spending can grow while Visa earns less per transaction -- the regulatory risk)
       Action     : CUT: sell the full position
       Auto-read  : already_recorded 2026Q3 (8-K 2026-10-27)
+    SAAB (Saab)
+      Observable : Order backlog at quarter end (SEK bn), as reported in each interim report
+      Latest     : 2026Q3: 364.2 (+80% YoY)
+      State      : HOLD
+      Eroding    : YoY < 0 in any quarter (rearmament demand for Saab itself is shrinking, not just the war trade)
+      Action     : CUT: sell the full position
+      Reading    : OK -- up to date through 2026Q3; next 2026Q4 report expected by 2027-02-14
     gold: EXEMPT -- Strategic anchor, held for a portfolio-level reason. No disclosed observable exists. Exit only on a mission change, which is outside Sightline's scope by construction.
     crypto_sleeve: EXEMPT -- Mechanical sleeve (BTC + staked ETH ETPs): hold-or-cut is delegated to its own MA50/100/200 ensemble rule and the 3-losing-cycles kill switch. No disclosed observable exists.
     global_index: EXEMPT -- Broad market index fund: no single thesis to break. Held for diversification; governed by its target and the rebalance band only.
@@ -320,7 +327,7 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2026-12-18
+AVGO peer valuation snapshot -- 2026-12-19
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
@@ -328,7 +335,7 @@ AMD         $512.84     $6.65    $17.64      2.65x        +165%    29.07x      0
 MRVL        $175.20     $3.65     $8.67      2.37x        +137%    20.22x      0.15
 AVGO*       $391.05    $13.14    $30.69      2.34x        +134%    12.74x      0.10
 NVDA        $141.22     $8.39    $16.62      1.98x         +98%     8.50x      0.09
-MU          $806.37   $110.66   $203.25      1.84x         +84%     3.97x      0.05
+MU          $806.37   $110.66   $206.04      1.86x         +86%     3.91x      0.05
 ASML      $1,434.43    $33.89    $57.03      1.68x         +68%    25.15x      0.37
 ANET        $226.20     $3.91     $6.07      1.55x         +55%    37.29x      0.68
 TSM         $355.06    $15.54    $23.42      1.51x         +51%    15.16x      0.30
@@ -349,7 +356,7 @@ ANET        37.29x       --    52
 ASML        25.15x       --    52
 AVGO        12.74x       --    52
 MRVL        20.22x       --    52
-MU           3.97x       --    52
+MU           3.91x       --    52
 NVDA         8.50x       --    52
 QCOM        13.91x       --    52
 TSM         15.16x       --    52
