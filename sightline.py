@@ -17,6 +17,7 @@ earnings_verdict.py / sync_sheet.py.
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 from pathlib import Path
 
@@ -212,6 +213,7 @@ def _write(cfg: dict, path: Path) -> None:
         lines.append(f"[{ticker}]")
         for k in ("name", "observable", "unit", "kind", "eroding",
                   "observable2", "short2", "kind2", "eroding2", "constructive", "cadence", "action",
+                  "reader", "report_lag_days",
                   "auto_last_accession", "auto_last_status"):
             if k in entry:
                 lines.append(f'{k:<12} = "{_escape(entry[k])}"')
@@ -242,8 +244,51 @@ def _write(cfg: dict, path: Path) -> None:
     path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
+# ── Manual readers (2026-12-19, Saab) ────────────────────────────────────────
+# An entry with reader = "manual" has no automatic reader (Saab is not on
+# EDGAR), so nothing would ever notice a missing quarter. report_lag_days
+# ("Q1,Q2,Q3,Q4" days after calendar quarter end by which the report is out)
+# turns that into a dated expectation: once a report should be out and its
+# quarter is not recorded, the reading is DUE. Calendar quarters only.
+
+def _quarter_end(year: int, q: int) -> dt.date:
+    return dt.date(year, 12, 31) if q == 4 else dt.date(year, 3 * q + 1, 1) - dt.timedelta(days=1)
+
+
+def _step(year: int, q: int, n: int) -> tuple[int, int]:
+    i = year * 4 + (q - 1) + n
+    return i // 4, i % 4 + 1
+
+
+def reading_due(entry: dict, today: dt.date | None = None) -> tuple[str, str] | None:
+    """(status, detail) for a manual-reader entry, None for any other.
+
+    status is DUE when the latest quarter whose report should be out by
+    `today` has no reading, else OK. The detail names the quarter, the date
+    its report was expected by and the command to record it."""
+    if entry.get("reader") != "manual":
+        return None
+    today = today or dt.date.today()
+    lags = [int(x) for x in str(entry.get("report_lag_days", "30,30,30,45")).split(",")]
+    y, q = today.year, (today.month - 1) // 3 + 1
+    y, q = _step(y, q, -1)
+    while _quarter_end(y, q) + dt.timedelta(days=lags[q - 1]) > today:
+        y, q = _step(y, q, -1)
+    expected = f"{y}Q{q}"
+    have = {r["quarter"].upper() for r in entry.get("readings", [])}
+    latest = max(have, key=_sort_key) if have else None
+    if latest is None or _sort_key(latest) < (y, q):
+        by = _quarter_end(y, q) + dt.timedelta(days=lags[q - 1])
+        return "DUE", (f"{expected} report expected by {by.isoformat()}, not recorded -- "
+                       f"python record_sightline.py {{ticker}} {expected} <{entry.get('unit', 'value')}>")
+    ny, nq = _step(y, q, 1)
+    nby = _quarter_end(ny, nq) + dt.timedelta(days=lags[nq - 1])
+    return "OK", f"up to date through {expected}; next {ny}Q{nq} report expected by {nby.isoformat()}"
+
+
 def format_dashboard_lines(cfg: dict | None = None,
-                           auto_lines: dict[str, str] | None = None) -> list[str]:
+                           auto_lines: dict[str, str] | None = None,
+                           today: dt.date | None = None) -> list[str]:
     """The block fi_tracker.py prints. Field labels are what
     check_signal_changes.py greps, so keep them stable. `auto_lines` is
     sightline_reader's per-ticker 'Auto-read' text, if it ran."""
@@ -262,6 +307,9 @@ def format_dashboard_lines(cfg: dict | None = None,
         if entry.get("observable2"):
             out.append(f"      Also       : {entry['observable2']} -- {entry.get('eroding2', '')}")
         out.append(f"      Action     : {entry['action']}")
+        due = reading_due(entry, today)
+        if due:
+            out.append(f"      Reading    : {due[0]} -- {due[1].replace('{ticker}', ticker)}")
         if ticker in auto_lines:
             out.append(f"      Auto-read  : {auto_lines[ticker]}")
     for name, ex in cfg.get("exemptions", {}).items():

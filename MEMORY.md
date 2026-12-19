@@ -29,6 +29,22 @@ that when the targets change. Side effect on merge: Visa (5.6% vs 10% target) is
 outside its +-3pp line, so a BUY alert fires; the tracked model lines are recomputed
 under the new band.
 
+## Saab in Sightline, manual reader (2026-12-19, PR -- see git log)
+
+Operator is leaning to the No LF + Saab model, so Saab moved from `watchlist.toml` into
+`config/sightline.toml` BEFORE any buy. Observable: order backlog at quarter end (SEK bn),
+eroding = YoY < 0, CUT = sell the full position -- same rules as the holdings. Saab is not
+on EDGAR, so `reader = "manual"`: no auto-read; `sightline.reading_due` dates each report
+(`report_lag_days` "30,30,30,45" after calendar quarter end) and prints a `Reading : DUE/OK`
+line; `check_signal_changes.py` alerts once on OK -> DUE (with the record command) and on
+any Saab state change (CUT quotes the action). Readings in: 2024Q3/Q4, 2025Q3/Q4, 2026Q3
+(from the watchlist, read from the interim reports). MISSING 2024Q1-Q2, 2025Q1-Q2,
+2026Q1-Q2: saab.com / mb.cision.com were blocked by the session's network; secondary
+sources gave 2024Q1 158.369, 2025Q1 189.207, 2026Q2 317.7 -- not entered until checked
+against the reports. The watchlist entry's organic-sales floor (22%, REVIEW) is NOT part
+of the Sightline rule; the watchlist entry still exists, so record readings in
+sightline.toml (the source of truth for alerts) and treat the watchlist copy as stale.
+
 ## Tracked models trimmed to the No-LF set; No LF + Saab added (2026-12-18)
 
 LF is being sold in full, so keeping 15 points of it is no longer an option. Tracked now:
