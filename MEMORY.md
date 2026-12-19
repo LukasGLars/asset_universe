@@ -29,6 +29,22 @@ that when the targets change. Side effect on merge: Visa (5.6% vs 10% target) is
 outside its +-3pp line, so a BUY alert fires; the tracked model lines are recomputed
 under the new band.
 
+## "Slowing two quarters in a row" -- tested, REJECTED as a cut or no-add rule (2026-12-19)
+
+Operator: "I'd rather cut early than late"; proposed a no-add gate (block contributions
+and crash buys while YoY growth has slowed 2 quarters in a row, still positive).
+Pre-registered: S&P 500 (current members -- survivorship-biased), quarterly revenue from
+SEC companyfacts (Q4 = FY - 3Q), signal available at quarter end + 60 d, 12m return vs
+SPY; PASS = ON median >= 2pp worse than OFF in >= 2 of 3 sub-periods.
+Result: FAIL. n = 3,819 ON / 13,926 OFF. Median diff -0.6pp (mean -1.1), beat-SPY 50% vs
+51%; by period -0.3 / -1.1 / +0.8pp (2009-15 / 2016-20 / 2021-26); same-quarter control
+-0.4pp. For fast growers (YoY >= 15%, closest to the holdings) the sign flips: +0.9pp.
+Read: a two-quarter slowdown is noise for forward returns -- it neither justifies an early
+cut nor a no-add gate. Joins the 12-02 LLY guide-cut and 12-14 half-of-peak tests: every
+"early" signal tried so far is priced by the time it is observable. Sightline stays on the
+single lagging rule (YoY < 0 -> CUT). Saab 2025 is the worked example: +19.5 -> +8.1 ->
++6.5% would have fired, then +80%. Scripts: scratch only (method above is enough).
+
 ## Saab in Sightline, manual reader (2026-12-19, PR -- see git log)
 
 Operator is leaning to the No LF + Saab model, so Saab moved from `watchlist.toml` into
