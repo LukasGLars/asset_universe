@@ -37,11 +37,12 @@ eroding = YoY < 0, CUT = sell the full position -- same rules as the holdings. S
 on EDGAR, so `reader = "manual"`: no auto-read; `sightline.reading_due` dates each report
 (`report_lag_days` "30,30,30,45" after calendar quarter end) and prints a `Reading : DUE/OK`
 line; `check_signal_changes.py` alerts once on OK -> DUE (with the record command) and on
-any Saab state change (CUT quotes the action). Readings in: 2024Q3/Q4, 2025Q3/Q4, 2026Q3
-(from the watchlist, read from the interim reports). MISSING 2024Q1-Q2, 2025Q1-Q2,
-2026Q1-Q2: saab.com / mb.cision.com were blocked by the session's network; secondary
-sources gave 2024Q1 158.369, 2025Q1 189.207, 2026Q2 317.7 -- not entered until checked
-against the reports. The watchlist entry's organic-sales floor (22%, REVIEW) is NOT part
+any Saab state change (CUT quotes the action). Full history 2024Q1-2026Q3 read from Saab's
+own interim reports (www.saab.com, allowed in the environment 2026-12-19): YoY +19.5 / +8.1 /
++6.5 / +46.6 / +44.9 / +60.8 / +79.9% for 2025Q1-2026Q3. Note 2025Q2-Q3 was the slow patch
+(single digits) before the large orders (A26 Poland, Gripen) landed -- a big-order lull can
+take YoY toward zero quickly, so a CUT here is plausible within a year of the orders peaking.
+The watchlist entry's organic-sales floor (22%, REVIEW) is NOT part
 of the Sightline rule; the watchlist entry still exists, so record readings in
 sightline.toml (the source of truth for alerts) and treat the watchlist copy as stale.
 

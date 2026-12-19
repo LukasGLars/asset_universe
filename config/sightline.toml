@@ -277,6 +277,14 @@ reader       = "manual"
 report_lag_days = "30,30,30,45"
 
 [[SAAB.readings]]
+quarter = "2024Q1"
+value   = 158.369
+
+[[SAAB.readings]]
+quarter = "2024Q2"
+value   = 182.721
+
+[[SAAB.readings]]
 quarter = "2024Q3"
 value   = 190.056
 
@@ -285,12 +293,28 @@ quarter = "2024Q4"
 value   = 187.223
 
 [[SAAB.readings]]
+quarter = "2025Q1"
+value   = 189.207
+
+[[SAAB.readings]]
+quarter = "2025Q2"
+value   = 197.552
+
+[[SAAB.readings]]
 quarter = "2025Q3"
 value   = 202.408
 
 [[SAAB.readings]]
 quarter = "2025Q4"
-value   = 274.5
+value   = 274.532
+
+[[SAAB.readings]]
+quarter = "2026Q1"
+value   = 274.108
+
+[[SAAB.readings]]
+quarter = "2026Q2"
+value   = 317.7
 
 [[SAAB.readings]]
 quarter = "2026Q3"
