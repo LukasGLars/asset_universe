@@ -8,8 +8,9 @@ hold-or-cut verdict the rule derives from it.
 Usage:
     python record_sightline.py AVGO FY26Q3 16.7
     python record_sightline.py LLY  2026Q2 14.8
+    python record_sightline.py SAAB 2026Q4 380.5   (order backlog, SEK bn)
 
-Values are in the unit config/sightline.toml declares (USD bn). The
+Values are in the unit config/sightline.toml declares for the ticker. The
 verdict is HOLD / CUT / REQUALIFIED; CUT means the pre-committed action
 in the config applies. Nothing else in the system reads this except the
 dashboard block and its Telegram diff.

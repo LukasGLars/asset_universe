@@ -230,6 +230,13 @@ def extract_fingerprint(text: str) -> dict:
         "sightline_v_action": _find(r"Sightline.*?\n\s+V \(.*?Action\s*:\s*([^\n]+)", text),
         "sightline_v_autoread": _find(r"Sightline.*?\n\s+V \(.*?Auto-read\s*:\s*([^\n]+)", text),
         "sightline_lly_autoread": _find(r"Sightline.*?LLY \(.*?Auto-read\s*:\s*([^\n]+)", text),
+        # Saab (2026-12-19): no auto-reader (not on EDGAR); "Reading" is the
+        # manual-reading DUE/OK line that replaces the auto-read alert.
+        "sightline_saab_state": _find(r"Sightline.*?SAAB \(.*?State\s*:\s*(\S+)", text),
+        "sightline_saab_latest": _find(r"Sightline.*?SAAB \(.*?Latest\s*:\s*([^\n]+)", text),
+        "sightline_saab_observable": _find(r"Sightline.*?SAAB \(.*?Observable\s*:\s*([^\n]+)", text),
+        "sightline_saab_action": _find(r"Sightline.*?SAAB \(.*?Action\s*:\s*([^\n]+)", text),
+        "sightline_saab_reading": _find(r"Sightline.*?SAAB \(.*?Reading\s*:\s*([^\n]+)", text),
         # Parsed generically from whatever rows the block prints, keyed by
         # position name -- see _rebal_rows. Was three hardcoded Gold/AVGO/LLY
         # regexes anchored on the literal "AVGO Rebalance Check" heading;
@@ -257,6 +264,7 @@ LABELS = {
     "sightline_avgo_state": "Sightline AVGO",
     "sightline_lly_state": "Sightline LLY",
     "sightline_v_state": "Sightline V",
+    "sightline_saab_state": "Sightline SAAB",
 }
 
 
@@ -561,12 +569,24 @@ def build_actionable_message(prev: dict, curr: dict) -> tuple[str, str] | None:
             )
             subject_parts.append(f"Sightline {_label} needs manual reading")
 
+    # Manual-reader entries (Saab): one alert when a report should be out and
+    # its quarter is not recorded (OK -> DUE), quoting the line's own command.
+    for _tkr in ("saab",):
+        _prev, _curr = prev[f"sightline_{_tkr}_reading"], curr[f"sightline_{_tkr}_reading"]
+        if (_curr.startswith("DUE") and not _prev.startswith("DUE")
+                and "unknown" not in (_prev, _curr)):
+            blocks.append(
+                f"SIGHTLINE {_tkr.upper()}: reading due -- {_curr.split(' -- ', 1)[-1]}\n"
+                f"Observable: {curr[f'sightline_{_tkr}_observable']} (read it from the report)"
+            )
+            subject_parts.append(f"Sightline {_tkr.upper()} reading due")
+
     # Sightline: fires on any state change. HOLD -> CUT is the one that
     # matters and is the pre-committed action, so the message quotes it
     # verbatim from config rather than paraphrasing. CUT -> REQUALIFIED
     # only re-opens the entry test -- said explicitly so it can't be read
     # as a buy.
-    for _tkr in ("avgo", "lly", "v"):
+    for _tkr in ("avgo", "lly", "v", "saab"):
         _prev, _curr = prev[f"sightline_{_tkr}_state"], curr[f"sightline_{_tkr}_state"]
         if _prev != _curr and "unknown" not in (_prev, _curr):
             _label = _tkr.upper()

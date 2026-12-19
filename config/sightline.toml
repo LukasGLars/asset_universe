@@ -19,6 +19,13 @@
 #   python record_sightline.py AVGO FY26Q3 16.7
 #   python record_sightline.py LLY  2026Q2 14.8
 #
+# reader = "manual" (Saab, 2026-12-19): no automatic reader -- Saab is not
+# on EDGAR. Every reading is typed in from the interim report. So a missed
+# quarter can't go unnoticed, report_lag_days ("Q1,Q2,Q3,Q4" days after
+# quarter end) dates each report; once one should be out and its quarter is
+# not recorded, the dashboard's Reading line turns DUE and Telegram says so.
+#   python record_sightline.py SAAB 2026Q4 380.5
+#
 # Quarter labels: AVGO uses fiscal quarters (FY26Q3 = quarter ended
 # 2026-08-02); LLY uses calendar quarters (2026Q2). YoY compares against
 # the same-numbered quarter one year earlier, so labels must be consistent
@@ -257,6 +264,61 @@ value   = 14
 [[V.readings2]]
 quarter = "2026Q3"
 value   = 13
+
+[SAAB]
+name         = "Saab"
+observable   = "Order backlog at quarter end (SEK bn), as reported in each interim report"
+unit         = "SEK bn"
+eroding      = "YoY < 0 in any quarter (rearmament demand for Saab itself is shrinking, not just the war trade)"
+constructive = "YoY > 0 for two consecutive quarters after a CUT -- re-opens the entry test only, never an automatic re-buy"
+cadence      = "interim report: Q1-Q3 within ~4 weeks of quarter end, year-end report in February (label = calendar quarter)"
+action       = "CUT: sell the full position"
+reader       = "manual"
+report_lag_days = "30,30,30,45"
+
+[[SAAB.readings]]
+quarter = "2024Q1"
+value   = 158.369
+
+[[SAAB.readings]]
+quarter = "2024Q2"
+value   = 182.721
+
+[[SAAB.readings]]
+quarter = "2024Q3"
+value   = 190.056
+
+[[SAAB.readings]]
+quarter = "2024Q4"
+value   = 187.223
+
+[[SAAB.readings]]
+quarter = "2025Q1"
+value   = 189.207
+
+[[SAAB.readings]]
+quarter = "2025Q2"
+value   = 197.552
+
+[[SAAB.readings]]
+quarter = "2025Q3"
+value   = 202.408
+
+[[SAAB.readings]]
+quarter = "2025Q4"
+value   = 274.532
+
+[[SAAB.readings]]
+quarter = "2026Q1"
+value   = 274.108
+
+[[SAAB.readings]]
+quarter = "2026Q2"
+value   = 317.7
+
+[[SAAB.readings]]
+quarter = "2026Q3"
+value   = 364.2
 
 # Holdings Sightline does NOT govern. Stated explicitly so an absent entry
 # reads as a decision, not a gap.
