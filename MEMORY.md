@@ -7304,3 +7304,10 @@ target, the band and the 25% cap. Resume is one command.
 
 ## Crash plan stays paused until balanced (operator, 2026-12-03)
 - "No tactics before portfolio is balanced, for now." Broadcom stays PAUSED until every leg is at its Reactor Core C target. As of 2026-12-03 only Visa is short (5.6% vs 10%, ~45k kr); contributions fill it. Resume with `python crash_plan.py resume "Broadcom"` once Visa reaches target.
+
+## 2026-12-19 — Sightline section on the dashboard
+- `build_dashboard.sightline_cards()` builds it from `config/sightline.toml` only, so it is safe for the public page. It is injected through `__SL__`.
+- Each holding's card shows: state chip, latest reading, a "must beat" figure (the same quarter a year earlier, since YoY<0 means CUT), room to fall, AVGO's pending guide, reading status, and a bar chart of the last 8 quarters' YoY drawn in plain CSS (no Chart.js).
+- Visa is growth-kind, so its threshold is 0% and room is shown in pp; its net-revenue series is shown as a second block.
+- Tests: `tests/test_dashboard_sightline.py`.
+- A local `--public` build has no price store, so it skips holdings and FX. Don't commit that `dashboard.html`: trigger sync and pull instead.
