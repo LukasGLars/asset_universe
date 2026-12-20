@@ -203,7 +203,9 @@ def _series_card(readings: list[dict], kind: str, guides: list[dict] | None = No
     ys = sl.yoy_series(readings, kind)
     hist = [[q, round(y * 100, 1)] for q, _, y in ys if y is not None]
     latest_q, latest_v, latest_y = ys[-1] if ys else (None, None, None)
-    out = {"hist": hist, "latest_q": latest_q, "latest_v": latest_v,
+    out = {"hist": hist, "levels": [[r["quarter"].upper(), float(r["value"])] for r in
+                                    sorted(readings, key=lambda r: sl._sort_key(r["quarter"]))][-7:],
+           "latest_q": latest_q, "latest_v": latest_v,
            "latest_yoy": None if latest_y is None else round(latest_y * 100, 1)}
     if latest_q is None:
         return out
@@ -224,6 +226,12 @@ def _series_card(readings: list[dict], kind: str, guides: list[dict] | None = No
     return out
 
 
+# Plain-language name of the number each card tracks (the config's
+# `observable` is the precise definition and is shown as small print).
+SL_SHORT = {"AVGO": "AI chip revenue", "LLY": "Mounjaro + Zepbound revenue",
+            "V": "Payments volume", "SAAB": "Order backlog"}
+
+
 def sightline_cards(today=None) -> list[dict]:
     import sightline as sl
     cfg = sl.load_config()
@@ -232,7 +240,8 @@ def sightline_cards(today=None) -> list[dict]:
         if t == "exemptions":
             continue
         state, detail = sl.entry_state(e)
-        c = {"ticker": t, "name": e.get("name", t), "observable": e["observable"], "unit": e.get("unit", ""),
+        c = {"ticker": t, "name": e.get("name", t), "short": SL_SHORT.get(t, e["observable"]),
+             "observable": e["observable"], "unit": e.get("unit", ""),
              "kind": e.get("kind", "level"), "state": state, "detail": detail, "action": e["action"],
              "main": _series_card(e.get("readings", []), e.get("kind", "level"), e.get("guides"))}
         if e.get("readings2"):
