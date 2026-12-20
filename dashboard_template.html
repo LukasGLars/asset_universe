@@ -119,7 +119,9 @@ const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById
  const body=c=>{const m=c.main,u=unit(c.unit);if(!m||!m.latest_q)return '<p>No readings yet.</p>';
   if(c.kind==='growth'){let s=`<p>${E(c.short)} grew <b>${n(m.latest_v)}%</b> in ${ql(m.latest_q)}`+(c.second&&c.second.latest_q?`; ${E(c.second.label)} grew <b>${n(c.second.latest_v)}%</b>`:'')+`.</p>`;
    s+=`<p>Sell if either stops growing (falls below 0%) in ${ql(m.next_q)}.</p>`;
-   return s+chart(m.levels.slice(-7),0,m.next_q,null,true)}
+   s+=`<p class="o" style="margin:10px 0 0"><b>${E(c.short)} growth</b></p>`+chart(m.levels.slice(-7),0,m.next_q,null,true);
+   if(c.second&&c.second.levels&&c.second.levels.length)s+=`<p class="o" style="margin:12px 0 0"><b>${E(c.second.label[0].toUpperCase()+c.second.label.slice(1))} growth</b></p>`+chart(c.second.levels.slice(-7),0,c.second.next_q,null,true);
+   return s}
   let s=`<p>${E(c.short)}: <b>${n(m.latest_v)} ${E(u)}</b> in ${ql(m.latest_q)}, up ${n(m.latest_yoy)}% on a year earlier.</p>`;
   if(m.threshold!=null)s+=`<p>Sell if ${ql(m.next_q)} comes in below <b>${n(m.threshold)}</b> (what it was a year earlier). It can drop ${n(-m.room_pct)}% from today and still pass.</p>`;
   if(m.guide!=null)s+=`<p>The company has guided ${n(m.guide)} for ${ql(m.next_q)}${m.guide>=m.threshold?', above the line':', <span class="due">below the line: that alone is a sell</span>'}.</p>`;
