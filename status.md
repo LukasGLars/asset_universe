@@ -271,8 +271,8 @@ Computing capped 252d distributions for 51 candidates ...
   CMI       N=1218  mu= +23.0%  sigma= 33.6%  hist=27yr  [MODERATE]
   EXV1.DE   no data
   GM        N= 613  mu=  +1.3%  sigma= 14.3%  hist=16yr  [SINGLE]
-  FTNT      N= 613  mu=  -7.5%  sigma= 10.2%  hist=17yr  [SINGLE]
   COHR      max_up=71%  (M&A / corporate event detected, skipped)
+  FTNT      N= 613  mu=  -7.5%  sigma= 10.2%  hist=17yr  [SINGLE]
   GS        N=1218  mu=  +7.5%  sigma= 24.8%  hist=27yr  [MODERATE]
   TPR       N=1218  mu= +12.1%  sigma= 25.0%  hist=26yr  [MODERATE]
   CFG       N= 613  mu=  +7.3%  sigma= 19.1%  hist=12yr  [SINGLE]
@@ -351,13 +351,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         29.07x       --    53
-ANET        37.29x       --    53
-ASML        25.15x       --    53
-AVGO        12.74x       --    53
-MRVL        20.22x       --    53
-MU           3.91x       --    53
-NVDA         8.50x       --    53
-QCOM        13.91x       --    53
-TSM         15.16x       --    53
-  accruing -- 53/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         29.07x       --    54
+ANET        37.29x       --    54
+ASML        25.15x       --    54
+AVGO        12.74x       --    54
+MRVL        20.22x       --    54
+MU           3.91x       --    54
+NVDA         8.50x       --    54
+QCOM        13.91x       --    54
+TSM         15.16x       --    54
+  accruing -- 54/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
