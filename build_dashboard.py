@@ -167,6 +167,48 @@ def fx_effects(live_start: str, bt_start: str, bt2_start: str, end: str) -> dict
     return out
 
 
+KC_CORR, KC_CAPTURE = 0.5, 0.5     # warning levels (operator can change): correlation with AVGO, share of AVGO's loss
+
+
+def kc_status(n_now: int, n_prev: int) -> str:
+    """Keep / Watch / Trim: two or more warnings at both of the last two quarter reads = Trim."""
+    if n_now >= 2 and n_prev >= 2:
+        return "Trim"
+    return "Watch" if n_now >= 1 else "Keep"
+
+
+def keep_or_cut() -> dict:
+    """Per holding: rolling 52-week correlation with AVGO, loss in AVGO's worst 5% of weeks as a
+    share of AVGO's loss, and the 3-year CAGR edge over URTH, now and 3 months ago. Weekly SEK."""
+    import run_tracking_backtest as rt
+    pos = {p["name"]: p for p in portfolio._load_portfolio_config()["positions"]}
+    s = {"AVGO": rt.sek(pos["Broadcom"]), "Visa": rt.sek(pos["Visa"]), "Eli Lilly": rt.sek(pos["Eli Lilly"]),
+         "Saab": rt.sek(lt.SAAB_POS), "Gold": rt.gold_sek(pos["Gold"]), "URTH": rt.sek(lt.PROXY)}
+    d = pd.concat(s, axis=1, sort=True).ffill().dropna()
+    end = d.index[-1]
+    prev = end - pd.DateOffset(months=3)
+
+    def read(asof, c):
+        dd = d[d.index <= asof]
+        w = dd.resample("W-FRI").last().pct_change().dropna()
+        corr = float(w["AVGO"].rolling(52).corr(w[c]).iloc[-1])
+        q = w["AVGO"] <= w["AVGO"].quantile(.05)
+        cap = float(w.loc[q, c].mean() / w.loc[q, "AVGO"].mean())
+        x = dd[dd.index >= asof - pd.DateOffset(years=3)]
+        yrs = (x.index[-1] - x.index[0]).days / 365.25
+        edge = float((x[c].iloc[-1] / x[c].iloc[0]) ** (1 / yrs) - (x["URTH"].iloc[-1] / x["URTH"].iloc[0]) ** (1 / yrs))
+        warn = [corr > KC_CORR, cap > KC_CAPTURE, False if c == "Gold" else edge <= 0]   # gold is not meant to beat URTH
+        return {"corr": round(corr, 2), "cap": round(cap, 2), "edge": None if c == "Gold" else round(edge, 3),
+                "w": warn, "n": int(sum(warn))}
+
+    rows = []
+    for c in ("Visa", "Eli Lilly", "Saab", "Gold"):
+        now, before = read(end, c), read(prev, c)
+        rows.append({"k": c, "now": now, "prev": before, "status": kc_status(now["n"], before["n"])})
+    return {"asof": str(end.date()), "prev": str(prev.date()), "rows": rows,
+            "th": {"corr": KC_CORR, "cap": KC_CAPTURE}}
+
+
 def risk_stats(x: pd.Series) -> dict:
     """Return, CAGR, max drawdown and efficiency ratios of one NAV curve (rf = 0)."""
     yrs = (x.index[-1] - x.index[0]).days / 365.25
@@ -310,6 +352,11 @@ def build(trades: dict | None, out: Path) -> None:
         print(f"risk table skipped: {e}")
         risk = {}
     try:
+        kc = keep_or_cut()
+    except Exception as e:                    # needs the price store; the page still builds without it
+        print(f"keep-or-cut skipped: {e}")
+        kc = None
+    try:
         tg = model_target_weights()
     except Exception as e:
         print(f"model holdings skipped: {e}")
@@ -323,7 +370,7 @@ def build(trades: dict | None, out: Path) -> None:
     if trades and "model" in trades:
         t0 = trades["model"]
         acct = {l["leg"]: l["now"] / t0["base"] for l in t0["legs"]}
-    html = (TEMPLATE.replace("__RISK__", json.dumps(risk)).replace("__TARGETS__", json.dumps(tg)).replace("__ACCT__", json.dumps(acct))
+    html = (TEMPLATE.replace("__KC__", json.dumps(kc)).replace("__RISK__", json.dumps(risk)).replace("__TARGETS__", json.dumps(tg)).replace("__ACCT__", json.dumps(acct))
             .replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
             .replace("__LB__", json.dumps(lb_s)).replace("__LB2__", json.dumps(lb2_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
             .replace("__TRADES__", json.dumps(tr, ensure_ascii=False))

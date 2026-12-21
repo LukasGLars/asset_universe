@@ -48,6 +48,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <div class="slsum" id="slsum"></div>
 <div class="sl" id="sl"></div>
 
+<div id="kcbox" style="display:none">
+<h2>Keep or cut: is each holding still earning its place?</h2>
+<p class="s" id="kcnote"></p>
+<div style="overflow-x:auto"><table id="kc"></table></div>
+</div>
+
 <h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
 <p class="s" id="asof"></p>
 <div class="k" id="k1"></div>
@@ -84,7 +90,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <aside id="tip" class="e" aria-live="polite"><span class="h">Hover a model, card or holding for its description, metrics and trades. Click to pin it here; click again to unpin.</span></aside>
 </div>
 <script>
-const TG=__TARGETS__, ACCT=__ACCT__, RISK=__RISK__;
+const TG=__TARGETS__, ACCT=__ACCT__, RISK=__RISK__, KC=__KC__;
 const SL=__SL__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
@@ -183,6 +189,14 @@ function risk(tag,S,tid,hid,cid){const R=RISK[tag];if(!R)return;const ks=L.filte
  ks.forEach(x=>{h+=`<tr><td class="n" data-k="${x[0]}" style="color:${x[2]}">${x[1]}</td>`+cols.map((c,i)=>{const v=R[x[0]][c[1]][c[2]];return `<td${v===best[i]?' style="font-weight:700"':''}>${c[3](v)}</td>`}).join('')+'</tr>'});
  document.getElementById(hid).textContent='From '+S.dates[0]+' to '+last(S.dates);const el=document.getElementById(tid);el.innerHTML=h;wire(el,cid)}
 risk('bt2',LB2,'rk2','rk2h','c6');risk('bt',LB,'rk1','rk1h','c5');
+(function(){if(!KC)return;const G='#00a07a',A='#d48a00',ok=(w,t)=>`<span style="color:${w?A:G};font-weight:600">${t}</span>`;
+ const S={Keep:G,Watch:A,Trim:'#ec4647'};
+ const pc=v=>(v*100).toFixed(0)+'%',pp=v=>(v>=0?'+':'')+(v*100).toFixed(1)+' pp',cr=v=>(v>=0?'+':'')+v.toFixed(2);
+ let h='<tr><th>Holding</th><th>Correlation with AVGO<br><small>52 weeks, warn above '+KC.th.corr+'</small></th><th>Loss in AVGO\'s worst weeks<br><small>share of AVGO\'s loss, warn above '+pc(KC.th.cap)+'</small></th><th>3-yr CAGR vs URTH<br><small>warn at 0 or below</small></th><th>Warnings<br><small>now / 3 months ago</small></th><th>Status</th></tr>';
+ KC.rows.forEach(r=>{const n=r.now;h+=`<tr><td class="n" data-k="${r.k}">${r.k}</td><td>${ok(n.w[0],cr(n.corr))}</td><td>${ok(n.w[1],pc(n.cap))}</td><td>${n.edge==null?'<span style="color:var(--mut)">not used</span>':ok(n.w[2],pp(n.edge))}</td><td>${n.n} / ${r.prev.n}</td><td><b style="color:${S[r.status]}">${r.status}</b></td></tr>`});
+ const el=document.getElementById('kc');el.innerHTML=h;wire(el,'c2');
+ document.getElementById('kcnote').textContent='As of '+KC.asof+', weekly SEK returns. Amber = a warning is on. Trim = two or more warnings at both of the last two quarterly reads (now and '+KC.prev+'); one warning is only Watch. Gold is not meant to beat URTH, so only its first two measures count. The warning levels are suggestions, not fixed rules. Saab\'s low correlation is mostly post-2021; AVGO is the reference and is not measured.';
+ document.getElementById('kcbox').style.display=''})();
 
 {const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. Dashed lines are holdings a model has but your account does not (AppLovin, Saab), so every holding of every model is here. '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
 leg('lg2',HH.map(x=>[x[2]||x[0],x[1],x[0]]),'c2');
