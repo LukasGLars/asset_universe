@@ -167,6 +167,30 @@ def fx_effects(live_start: str, bt_start: str, bt2_start: str, end: str) -> dict
     return out
 
 
+def risk_stats(x: pd.Series) -> dict:
+    """Return, CAGR, max drawdown and efficiency ratios of one NAV curve (rf = 0)."""
+    yrs = (x.index[-1] - x.index[0]).days / 365.25
+    tot = float(x.iloc[-1] / x.iloc[0] - 1)
+    cagr = (1 + tot) ** (1 / yrs) - 1
+    dd = float((x / x.cummax() - 1).min())
+    r = x.pct_change().dropna()
+    return {"tot": round(tot, 4), "cagr": round(cagr, 4), "dd": round(dd, 4),
+            "calmar": round(cagr / -dd, 2) if dd < 0 else None,
+            "tdd": round(tot / -dd, 1) if dd < 0 else None,
+            "sharpe": round(float(r.mean() / r.std() * 252 ** .5), 2)}
+
+
+def risk_tables(starts: dict) -> dict:
+    """Risk-adjusted metrics per backtest window and model, in SEK and with USD/SEK frozen at the
+    window start (ex-FX). Same navs as the backtest charts; no amounts, safe on the public page."""
+    import run_tracking_backtest as rt
+    out = {}
+    for tag, start in starts.items():
+        a, f = rt.build_navs(start), rt.build_navs(start, freeze_fx=True)
+        out[tag] = {c: {"sek": risk_stats(a[c]), "exfx": risk_stats(f[c])} for c in a.columns if c in f}
+    return out
+
+
 def model_only_positions() -> dict:
     """Holdings that a tracked model has but your account does not (price positions)."""
     return {leg: pos for leg, pos in lt.EXLF_SLOT_MODELS.values()}
@@ -281,6 +305,11 @@ def build(trades: dict | None, out: Path) -> None:
         fx = {}
     tr = {k: fmt_trade_html(v) for k, v in (trades or {}).items()}
     try:
+        risk = risk_tables({"bt2": lb2_s["dates"][0], "bt": lb_s["dates"][0]})
+    except Exception as e:                    # needs the price store; the page still builds without it
+        print(f"risk table skipped: {e}")
+        risk = {}
+    try:
         tg = model_target_weights()
     except Exception as e:
         print(f"model holdings skipped: {e}")
@@ -294,7 +323,7 @@ def build(trades: dict | None, out: Path) -> None:
     if trades and "model" in trades:
         t0 = trades["model"]
         acct = {l["leg"]: l["now"] / t0["base"] for l in t0["legs"]}
-    html = (TEMPLATE.replace("__TARGETS__", json.dumps(tg)).replace("__ACCT__", json.dumps(acct))
+    html = (TEMPLATE.replace("__RISK__", json.dumps(risk)).replace("__TARGETS__", json.dumps(tg)).replace("__ACCT__", json.dumps(acct))
             .replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
             .replace("__LB__", json.dumps(lb_s)).replace("__LB2__", json.dumps(lb2_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
             .replace("__TRADES__", json.dumps(tr, ensure_ascii=False))

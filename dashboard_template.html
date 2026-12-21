@@ -59,6 +59,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <p class="s">Hover a column to highlight that model in the chart above. Weights are targets, not today's drift.</p>
 <div style="overflow-x:auto"><table id="hold"></table></div>
 
+<h2>Risk-adjusted return (backtests, not live)</h2>
+<p class="s">Sorted by CAGR ÷ max drawdown. Best in each column in bold. <b>ex-FX</b> freezes USD/SEK at the window start, so it shows the strategy without the krona. Return ÷ DD uses total return, so compare it only inside one window. Sharpe: daily, risk-free rate 0. In-sample: today's targets on past prices, LF = URTH, one worst drawdown per window.</p>
+<h3 id="rk2h"></h3><div style="overflow-x:auto"><table id="rk2"></table></div>
+<h3 id="rk1h"></h3><div style="overflow-x:auto"><table id="rk1"></table></div>
+
 <h2>Backtest from 2026-01-01 (not live): the same models, longer record</h2>
 <p class="s">Today's targets applied to past prices, LF = URTH, in-sample, no account line. Not a live result: read it against the live view above. <span id="fxb"></span></p>
 <div class="k" id="k5"></div>
@@ -79,7 +84,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <aside id="tip" class="e" aria-live="polite"><span class="h">Hover a model, card or holding: its description, metrics and trades show here and stay until you hover another.</span></aside>
 </div>
 <script>
-const TG=__TARGETS__, ACCT=__ACCT__;
+const TG=__TARGETS__, ACCT=__ACCT__, RISK=__RISK__;
 const SL=__SL__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
@@ -157,6 +162,14 @@ function backtest(S,tag,k,lg,c,note){const Lx=L.filter(x=>x[0] in S);
  document.getElementById(note).textContent='From '+S.dates[0]+' to '+last(S.dates)+'. '+usd(tag)}
 backtest(LB,'bt','k5','lg5','c5','fxb');
 backtest(LB2,'bt2','k6','lg6','c6','fxb2');
+function risk(tag,S,tid,hid,cid){const R=RISK[tag];if(!R)return;const ks=L.filter(x=>x[0] in R).sort((a,b)=>R[b[0]].sek.calmar-R[a[0]].sek.calmar);
+ const P0=v=>(v>=0?'+':'')+(v*100).toFixed(0)+'%',P1=v=>(v*100).toFixed(1)+'%',D2=v=>v==null?'-':v.toFixed(2),D1=v=>v==null?'-':v.toFixed(1);
+ const cols=[['Return','sek','tot',P0],['CAGR','sek','cagr',P1],['Max DD','sek','dd',P1],['CAGR ÷ DD','sek','calmar',D2],['CAGR ÷ DD ex-FX','exfx','calmar',D2],['Return ÷ DD','sek','tdd',D1],['Sharpe','sek','sharpe',D2]];
+ const best=cols.map(c=>Math.max(...ks.map(x=>R[x[0]][c[1]][c[2]]).filter(v=>v!=null)));
+ let h='<tr><th>Model</th>'+cols.map(c=>`<th>${c[0]}</th>`).join('')+'</tr>';
+ ks.forEach(x=>{h+=`<tr><td class="n" data-k="${x[0]}" style="color:${x[2]}">${x[1]}</td>`+cols.map((c,i)=>{const v=R[x[0]][c[1]][c[2]];return `<td${v===best[i]?' style="font-weight:700"':''}>${c[3](v)}</td>`}).join('')+'</tr>'});
+ document.getElementById(hid).textContent='From '+S.dates[0]+' to '+last(S.dates);const el=document.getElementById(tid);el.innerHTML=h;wire(el,cid)}
+risk('bt2',LB2,'rk2','rk2h','c6');risk('bt',LB,'rk1','rk1h','c5');
 
 {const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. Dashed lines are holdings a model has but your account does not (AppLovin, Saab), so every holding of every model is here. '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
 leg('lg2',HH.map(x=>[x[2]||x[0],x[1],x[0]]),'c2');
