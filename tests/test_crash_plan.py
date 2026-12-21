@@ -225,4 +225,5 @@ def test_avgo_crash_while_paused_is_silent():
 
 def test_live_state_broadcom_paused():
     # Paused again 2026-12-01 at the operator's request (structure C kept).
-    assert cp.load_state()["paused"] == ["Broadcom"] and cp.load_state()["pending"] == {}
+    # LF Global Index added 2026-12-21: sold in full, the plan must not buy it back.
+    assert cp.load_state()["paused"] == ["Broadcom", "LF Global Index"] and cp.load_state()["pending"] == {}

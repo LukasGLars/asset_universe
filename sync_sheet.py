@@ -36,6 +36,7 @@ ASSET_MAP: dict[str, str] = {
     "Vertiv":    "Vertiv",
     "Broadcom":  "Broadcom",
     "Visa":      "Visa",              # 2026-11-25
+    "Saab":      "Saab",              # 2026-12-21 (No LF + Saab adopted)
     "HWM":       "Howmet Aerospace",
     "Howmet":    "Howmet Aerospace",
     "Spiltan":   "Spiltan Räntefond",

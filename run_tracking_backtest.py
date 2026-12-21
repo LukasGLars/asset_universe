@@ -74,7 +74,7 @@ def build_navs(start: str, freeze_fx: bool = False) -> pd.DataFrame:
     fz = start if freeze_fx else None
     cfg = portfolio._load_portfolio_config()
     pos = {p["name"]: p for p in cfg["positions"]}
-    base = {n: float(p.get("target_weight") or 0) for n, p in pos.items() if float(p.get("target_weight") or 0) > 0}
+    base = dict(lt.STRUCTURE_C)          # frozen: the config now holds the live structure
     caps = {n: float(p["max_weight"]) for n, p in pos.items() if p.get("max_weight")}
 
     px = {}

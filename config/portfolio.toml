@@ -55,8 +55,8 @@ monthly_contribution_sek = 6000
 # Derived from the per-asset target_weight values below (2026-09-04
 # restructure). Per-asset targets are authoritative; this table is a grouping
 # of them, not the other way round.
-reactor_core  = 0.65   # AVGO 20 + LLY 25 + Gold 10 + Visa 10 (structure C, 2026-12-01)
-global_index  = 0.25   # LF Global Index (30 -> 25 on 2026-11-25: 5pp to LLY)
+reactor_core  = 0.90   # AVGO 25 + LLY 30.66 + Gold 12.26 + Visa 12.26 + Saab 9.81 (No LF + Saab, 2026-12-21)
+global_index  = 0.00   # LF Global Index sold in full 2026-12-21 (was 25 under structure C)
 home_base     = 0.10   # cash
 crypto_sleeve = 0.00   # exited 2026-10-28 (Virtune BTC/ETH targets 0)
 war_chest     = 0.00
@@ -67,8 +67,11 @@ war_chest     = 0.00
 # to `sink` until either clears (recession_mode.py). Tested 2000-2026: MaxDD
 # -38.2% -> -28.3% at ~zero CAGR cost; missed the Calmar bar by 0.01, so this
 # is an operator call (MEMORY.md). The crash plan keeps the BASE cash target.
+# OFF since 2026-12-21: the source leg (LF Global Index) is sold, so there is nothing to
+# shift (its target is 0) and the alert text would still announce a 30% cash target.
+# Re-enable only with a new source leg, tested first (MEMORY.md).
 [recession_mode]
-enabled = true
+enabled = false
 source  = "LF Global Index"
 sink    = "Reactor Core Cash"
 shift   = 0.20
@@ -80,7 +83,7 @@ shares   = 174
 currency = "EUR"
 category = "avanza"
 bucket   = "reactor_core"
-target_weight = 0.10   # 20 -> 10 on 2026-12-01 (structure C: 10pp to Visa; backtest MaxDD -22.9%)
+target_weight = 0.12264   # 20 -> 10 on 2026-12-01 (structure C), 10 -> 12.26 on 2026-12-21 (No LF + Saab: LF's 15 points spread pro rata)
 
 [[positions]]
 name     = "Silver"
@@ -98,8 +101,9 @@ shares   = 21
 currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
-target_weight = 0.25   # 20 -> 25 on 2026-11-25 (operator: LLY tilt; backtest +0.8pp CAGR,
-                       # MaxDD -20.8% vs -21.1%; increases reliance on LLY -- MEMORY.md)
+target_weight = 0.30660   # 20 -> 25 on 2026-11-25 (operator: LLY tilt; backtest +0.8pp CAGR,
+                       # MaxDD -20.8% vs -21.1%; increases reliance on LLY -- MEMORY.md),
+                       # 25 -> 30.66 on 2026-12-21 (No LF + Saab: LF's 15 points spread pro rata)
 # Trim cap (2026-12-17): LLY's worst 21-session loss is -22% (SEK, 2001-26), so
 # a 10%-of-account loss budget (the rule behind Broadcom's 25%) puts the line at
 # 45%. Matters for the excl.-LF structure (LLY target ~36%), where the +-30%
@@ -140,7 +144,7 @@ shares   = 66
 currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
-target_weight = 0.20   # 15 -> 20 on 2026-12-01 (structure C; was 20 -> 15 on 2026-11-25)
+target_weight = 0.25   # 15 -> 20 on 2026-12-01 (structure C; was 20 -> 15 on 2026-11-25), 20 -> 25 on 2026-12-21 (No LF + Saab)
 # Concentration cap (operator decision 2026-11-22, 25 -> 28 on 2026-12-17):
 # trim back to target whenever Broadcom exceeds 28% of the account, inside the
 # band. Insurance against a customer-loss gap: -40% at 25% ~ -9.5% of the
@@ -163,7 +167,18 @@ shares   = 26
 currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
-target_weight = 0.10   # 5 -> 10 on 2026-12-01 (structure C)
+target_weight = 0.12264   # 5 -> 10 on 2026-12-01 (structure C), 10 -> 12.26 on 2026-12-21 (No LF + Saab)
+
+[[positions]]
+name     = "Saab"
+ticker   = "SAAB-B.ST"
+shares   = 142
+currency = "SEK"
+category = "se_equities"
+bucket   = "reactor_core"
+# Added 2026-12-21: the 8-point slot of No LF + Saab (9.81% after LF's points are spread pro
+# rata). Defence diversifier, about 0.1 correlation with AVGO, mostly post-2021 (MEMORY.md).
+target_weight = 0.09812
 
 [[positions]]
 name     = "Howmet Aerospace"
@@ -247,4 +262,4 @@ shares    = 0
 currency  = "SEK"
 category  = "avanza"
 bucket    = "global_index"
-target_weight = 0.25   # 30 -> 25 on 2026-11-25: 5pp to LLY
+target_weight = 0.0   # 30 -> 25 on 2026-11-25 (5pp to LLY); sold in full, 25 -> 0 on 2026-12-21 (No LF + Saab)

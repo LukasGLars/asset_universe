@@ -73,7 +73,8 @@ def test_live_targets_have_prices_except_cash():
     held = [p for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0]
     unpriced = [p["name"] for p in held if not (p.get("ticker") and p.get("category"))]
     assert unpriced == ["Reactor Core Cash"]
-    assert lt.PROXIED_LEG in {p["name"] for p in held}
+    # No LF + Saab (2026-12-21): Saab is in the live structure, LF is sold (target 0).
+    assert "Saab" in {p["name"] for p in held} and lt.PROXIED_LEG not in {p["name"] for p in held}
 
 
 def test_all_index_model_equals_the_benchmark_with_a_lagging_nav():
@@ -223,7 +224,7 @@ def test_spread_caps_tighten_but_never_loosen():
 def test_no_lf_model_keeps_broadcom_off_its_trim_cap():
     import tomllib, live_tracking as lt
     cfg = tomllib.load(open("config/portfolio.toml", "rb"))["positions"]
-    base = {p["name"]: float(p["target_weight"]) for p in cfg if float(p.get("target_weight") or 0) > 0}
+    base = dict(lt.STRUCTURE_C)       # the config now holds No LF + Saab; the No LF model is defined on Structure C
     caps = {p["name"]: float(p["max_weight"]) for p in cfg if p.get("max_weight")}
     t = lt.exclude_leg(base, lt.PROXIED_LEG, set(base) - {lt.CASH_LEG}, lt.spread_caps(caps))
     assert t["Broadcom"] == .25 < caps["Broadcom"] and abs(sum(t.values()) - 1) < 1e-9
@@ -233,3 +234,10 @@ def test_m2_targets_sum_to_one_and_respect_avgo_cap():
     import live_tracking as lt
     assert abs(sum(lt.M2_TARGETS.values()) - 1) < 1e-9
     assert lt.M2_TARGETS["Broadcom"] <= .25
+
+
+def test_structure_c_is_frozen_and_sums_to_one():
+    # The LF 25 / No LF comparison models read this, not the config (which holds the live structure).
+    import live_tracking as lt
+    assert abs(sum(lt.STRUCTURE_C.values()) - 1) < 1e-9
+    assert lt.STRUCTURE_C["LF Global Index"] == .25 and lt.STRUCTURE_C["Broadcom"] == .20

@@ -7,23 +7,24 @@ sleeve tests that were tried and closed, correlation analysis, etc.) lives in
 the operator's personal memory file, not in this repo — ask if you need it;
 this file is meant to be self-contained for day-to-day continuation.
 
-## DECISION: adopting No LF + Saab as the live structure (2026-12-21) -- IN PROGRESS
+## DECISION: No LF + Saab is the live structure (2026-12-21) -- ADOPTED
 
-Operator is moving the account from "LF 25" to **No LF + Saab** (AVGO 25, LLY 30.7, Gold 12.3,
-Visa 12.3, Saab 9.8, cash 10: `live_tracking.m2_slot_exlf_targets("Saab", caps)`). AVGO is
-held, not sold. Status: LF sold and Gold filled; Visa, LLY and the Saab buy are pending. The
-operator updates the config sheet after each fill and **will say when the new structure is
-fully implemented**.
-
-**Do not change `config/portfolio.toml` targets until the operator says so.** Until then the
-tracker keeps flagging LF as underweight (known, expected). When told:
-1. PR (touches live alerts): LF target 0, LLY 0.307, Gold 0.123, Visa 0.123, add Saab 0.098
-   (needs a sheet mapping "Saab" and a price source), AVGO 0.25, keep caps AVGO 28 / LLY 45
-   and `SPREAD_CAPS` Broadcom 25. `crash_plan.HOLDINGS` needs a Saab entry. Fix tests that pin
-   the old targets.
-2. Rename the tracked "LF 25 (current)" model to a historical name, make No LF + Saab the
-   "model", and decide what the old structure's series is called.
-3. Why: No LF + Saab had the best risk-adjusted result in both backtests (Calmar 2.21 / 3.19)
+The account is now **No LF + Saab** (AVGO 25, LLY 30.66, Gold 12.26, Visa 12.26, Saab 9.81,
+cash 10). LF is sold, Saab (142 sh) is held, AVGO is held. Done in the adoption PR:
+- `config/portfolio.toml`: new targets (sum 1.0), LF target 0, Saab position added
+  (`SAAB-B.ST`, `se_equities`), `[buckets]` updated, **`[recession_mode]` switched OFF** (its
+  source leg is LF, now 0: nothing to shift and the alert would still announce a 30% cash
+  target; re-enable only with a new, tested source leg).
+- `sync_sheet.ASSET_MAP`: "Saab" mapped. Before this the Saab row was ignored (warning in the
+  sync log only) and the dashboard account base came out ~100k short.
+- `live_tracking.STRUCTURE_C`: the old structure is FROZEN as a constant. The "LF 25
+  (previous)" and "No LF" comparison models, the dashboard hover plans and the tracking
+  backtests read it, not the config (the config now holds the live structure; reading it
+  would have rewritten those models' history).
+- `config/crash_plan.toml`: LF Global Index paused (sold; the plan must not buy it back).
+  Saab is NOT in `crash_plan.HOLDINGS`: that is a new buying rule nobody asked for.
+Gotcha: any new sheet row needs an `ASSET_MAP` entry AND a `[[positions]]` block.
+Why: No LF + Saab had the best risk-adjusted result in both backtests (Calmar 2.21 / 3.19)
    and the shallowest 2025 drawdown (-18% vs -24%); its edge over No LF is mostly 2025 (one
    episode), Saab-AVGO correlation is ~0 since 2021 but 0.2-0.47 in 2013-2020. Visa kept
    (dropping it only wins in 2020-2026, loses 2013-2019: LLY regime). Operator's reasons:
@@ -38,9 +39,7 @@ tracker keeps flagging LF as underweight (known, expected). When told:
 ## Relative rebalance band + caps for RC excl. LF (2026-12-17)
 
 Operator is selling LF Global Index (full) into LLY/Visa/Gold, AVGO held (tracked
-`model_exlf`: AVGO 25%). They update the config SHEET after trading; targets in
-`config/portfolio.toml` (LF 25 -> 0 etc.) are NOT changed yet: do that once they say
-the trades are done (PR; else fi_tracker keeps flagging LF).
+`model_exlf`: AVGO 25%). (Superseded 2026-12-21: targets moved to No LF + Saab, see above.)
 Findings (in-sample, 0.10% per traded leg): with AVGO target = cap (25%) the cap fired
 ~16x/yr (270 full rebalances since 2009), so the band never decided anything. Band
 width barely moves returns (CAGR 27.7-28.8%, MaxDD -23.8..-25%), so the choice rests
