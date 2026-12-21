@@ -44,7 +44,7 @@ DESC = {
     "model_m2_saab_exlf": "(No LF + Saab.) LF sold in full; the M2 shape (Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10) with LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). Saab is the diversifier (about 0.1 correlation with AVGO), so this is the lower-risk way to use the slot.",
     "model_m2_app_exlf": "(No LF + AppLovin.) The same shape with AppLovin in the 8-point slot, LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). In the 2021-04 study it returned more than No LF but with a deeper drawdown and more rebalancing, so not better after risk, and AppLovin's edge is one regime. Optimising the split did not beat pro rata out of sample.",
     "AppLovin": "APP. Applied AI (ad engine). Held only in No LF + AppLovin, not in your account. Only 5.7 yrs of history.",
-    "Saab": "SAAB B. Defense. Held only in No LF + Saab, not in your account. The diversifier (about 0.1 correlation with AVGO).",
+    "Saab": "SAAB B. Defense. Part of the No LF + Saab structure (9.8%), the one you are adopting. The diversifier (about 0.1 correlation with AVGO).",
     "bench": "MSCI World through the URTH ETF, translated to SEK. The benchmark the model is compared with, and the proxy for the LF Global Index leg.",
     "account": "Your actual account, time-weighted (deposits removed), from the nightly holdings log.",
     "Broadcom": "AVGO. AI semiconductors and custom AI chips. Model target 20%: the upside and AI-capex bet.",
