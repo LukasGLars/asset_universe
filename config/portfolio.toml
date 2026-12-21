@@ -97,7 +97,7 @@ target_weight = 0.0
 [[positions]]
 name     = "Eli Lilly"
 ticker   = "LLY"
-shares   = 21
+shares   = 23
 currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
@@ -163,7 +163,7 @@ max_weight = 0.28
 [[positions]]
 name     = "Visa"
 ticker   = "V"
-shares   = 26
+shares   = 28
 currency = "USD"
 category = "equities"
 bucket   = "reactor_core"
@@ -224,7 +224,7 @@ shares    = 0
 currency  = "SEK"
 category  = ""
 bucket    = "reactor_core"
-value_sek = 149585
+value_sek = 113175
 
 # ── Crypto trend sleeve ETPs (Virtune, Nasdaq Stockholm) ──────────────────────
 # Manual value_sek, updated from the Google Sheet like Spiltan/War Chest --
