@@ -81,7 +81,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <div class="lg" id="lg2"></div>
 <div class="box" style="height:260px"><canvas id="c2" role="img" aria-label="Per-holding return since 2026-12-01">Holdings.</canvas></div>
 </main>
-<aside id="tip" class="e" aria-live="polite"><span class="h">Hover a model, card or holding: its description, metrics and trades show here and stay until you hover another.</span></aside>
+<aside id="tip" class="e" aria-live="polite"><span class="h">Hover a model, card or holding for its description, metrics and trades. Click to pin it here; click again to unpin.</span></aside>
 </div>
 <script>
 const TG=__TARGETS__, ACCT=__ACCT__, RISK=__RISK__;
@@ -100,12 +100,25 @@ function metrics(key){const rows=[];
  return rows.length?`<table class=tt><tr><th>Period</th><th>Return</th><th>vs URTH</th><th>Max DD</th><th>Ret/DD</th><th>of which FX</th></tr>${rows.join('')}</table><i>Ret/DD = return divided by max drawdown (backtest is today's targets on past prices).</i>`:''}
 function show(key){const t=DESC[key];if(!t)return;const m=metrics(key);const nm=(L.find(x=>x[0]===key)||[])[1]||key;tip.innerHTML='<b style="font-size:14px">'+nm.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</b><br>'+t.replace(/&/g,'&amp;').replace(/</g,'&lt;')+(m?'<hr>'+m:'')+(TRADES[key]?'<hr>'+TRADES[key]:'');tip.classList.remove('e');tip.scrollTop=0}
 function hl(cid,key){const c=charts[cid];if(!c)return;c.data.datasets.forEach(d=>{d.borderWidth=key==null?2:(d._key===key?4:1);d.borderColor=key==null||d._key===key?d._col:d._col+'44'});c.update('none')}
-function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.addEventListener('mouseenter',()=>{show(k);hl(cid,k)});el.addEventListener('mouseleave',()=>hl(cid,null))})}
+const HINT='<span class="h">Hover a model, card or holding for its description, metrics and trades. Click to pin it here; click again to unpin.</span>';
+let pinned=null,tmr=null;
+function clearTip(){if(pinned){show(pinned);return}tip.classList.add('e');tip.innerHTML=HINT}
+const later=()=>{clearTimeout(tmr);tmr=setTimeout(clearTip,300)};
+tip.addEventListener('mouseenter',()=>clearTimeout(tmr));tip.addEventListener('mouseleave',later);
+function wire(root,cid){root.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;el.style.cursor='pointer';
+ el.addEventListener('mouseenter',()=>{clearTimeout(tmr);show(k);hl(cid,k)});
+ el.addEventListener('mouseleave',()=>{hl(cid,null);later()});
+ el.addEventListener('click',()=>{pinned=pinned===k?null:k;if(pinned)show(k);else later()})})}
+// thin vertical date line that follows the cursor on a chart (no values: the panel and cards carry those)
+const dateLine={id:'dateLine',afterEvent(c,a){const e=a.event;if(e.type==='mousemove'&&e.x>=c.chartArea.left&&e.x<=c.chartArea.right){c._dl=e.x}else if(e.type==='mouseout'||e.type==='mousemove'){c._dl=null}a.changed=true},
+ afterDatasetsDraw(c){if(c._dl==null)return;const x=c._dl,a=c.chartArea,g=c.ctx,i=Math.max(0,Math.min(c.data.labels.length-1,Math.round(c.scales.x.getValueForPixel(x))));
+  g.save();g.strokeStyle=getComputedStyle(document.body).getPropertyValue('--mut')||'#888';g.globalAlpha=.55;g.lineWidth=1;g.beginPath();g.moveTo(x,a.top);g.lineTo(x,a.bottom);g.stroke();
+  g.globalAlpha=1;g.fillStyle=g.strokeStyle;g.font='11px system-ui,sans-serif';const t=String(c.data.labels[i]),w=g.measureText(t).width;g.fillText(t,Math.min(Math.max(x-w/2,a.left),a.right-w),a.top+11);g.restore()}};
 const leg=(id,items,cid)=>{const el=document.getElementById(id);el.innerHTML=items.map(x=>`<span data-k="${x[2]}"><i style="background:${x[1]}"></i>${x[0]}</span>`).join('');wire(el,cid)};
 const cards=(id,html,cid)=>{const el=document.getElementById(id);el.innerHTML=html;wire(el,cid)};
-const lineOpts=(log,fmt)=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{ticks:{maxTicksLimit:12},grid:{display:false}},y:{type:log?'logarithmic':'linear',ticks:{callback:fmt}}}});
+const lineOpts=(log,fmt)=>({responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{enabled:false}},scales:{x:{ticks:{maxTicksLimit:12},grid:{display:false}},y:{type:log?'logarithmic':'linear',ticks:{callback:fmt}}}});
 const ds=(key,label,col,dash,data,pr)=>({label:label,_key:key,_col:col,data:data,borderColor:col,borderDash:dash||[],borderWidth:2,pointRadius:pr||0,tension:0});
-const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById(id),{type:'line',data:{labels:labels,datasets:sets},options:lineOpts(log,fmt)})};
+const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById(id),{type:'line',data:{labels:labels,datasets:sets},options:lineOpts(log,fmt),plugins:[dateLine]})};
 
 {const E=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
  const CH={HOLD:'#00a07a',CUT:'#ec4647',REQUALIFIED:'#d48a00'}, WORD={HOLD:'Hold',CUT:'Sell',REQUALIFIED:'Can rebuy'};
