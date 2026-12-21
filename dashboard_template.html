@@ -95,7 +95,7 @@ const SL=__SL__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
 const L=[['model','LF 25 (current)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2_saab_exlf','No LF + Saab',C[2],[2,3]],['model_m2_app_exlf','No LF + AppLovin',C[4],[2,3]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
-const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]],['AppLovin','#e83e8c','AppLovin (model only)'],['Saab','#17a2b8','Saab (model only)']];
+const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Spiltan Räntefond','#878787'],['Visa',C[5]],['Saab','#17a2b8','Saab (model only)']];
 const HH=H.filter(x=>x[0] in LT);   // model-only holdings need the price store at build time
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';
 const tip=document.getElementById('tip'); const charts={};
@@ -198,7 +198,7 @@ risk('bt2',LB2,'rk2','rk2h','c6');risk('bt',LB,'rk1','rk1h','c5');
  document.getElementById('kcnote').textContent='As of '+KC.asof+', weekly SEK returns. Amber = a warning is on. Trim = two or more warnings at both of the last two quarterly reads (now and '+KC.prev+'); one warning is only Watch. Gold is not meant to beat URTH, so only its first two measures count. The warning levels are suggestions, not fixed rules. Saab\'s low correlation is mostly post-2021; AVGO is the reference and is not measured.';
  document.getElementById('kcbox').style.display=''})();
 
-{const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. Dashed lines are holdings a model has but your account does not (AppLovin, Saab), so every holding of every model is here. '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
+{const u=H.filter(x=>FX.live&&FX.live[x[0]]).map(x=>x[0]+' '+fxv('live',x[0])).join(', ');document.getElementById('fxh').textContent='Return in SEK. Dashed lines are holdings a model has but your account does not (Saab). '+(u?'Of which FX: '+u+'. ':'')+'Gold is treated as USD gold; LF Global Index and Spiltan are SEK-priced funds, so any currency effect sits inside their price and is not separated. '+usd('live')}
 leg('lg2',HH.map(x=>[x[2]||x[0],x[1],x[0]]),'c2');
 mk('c2',LT.dates,HH.map(x=>ds(x[0],x[2]||x[0],x[1],x[2]?[4,2]:[],LT[x[0]],2)),false,v=>v.toFixed(0));
 </script></body></html>
