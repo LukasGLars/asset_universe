@@ -26,6 +26,12 @@ START = "2026-12-01"          # structure C adopted (PR #143), model starts at t
 BENCH = "MSCI World URTH"
 PROXY = {"category": "benchmark", "ticker": "URTH", "currency": "USD"}
 PROXIED_LEG = "LF Global Index"    # model leg priced with PROXY instead of its NAV
+# Structure C, FROZEN (adopted 2026-12-01, replaced 2026-12-21 by No LF + Saab as the live
+# structure). The "LF 25" and "No LF" comparison models are defined from this, not from
+# config/portfolio.toml: the config now holds the live structure, and reading it here would
+# silently rewrite those two models' history.
+STRUCTURE_C = {"Broadcom": .20, "Eli Lilly": .25, "Gold": .10, "Visa": .10,
+               "LF Global Index": .25, "Reactor Core Cash": .10}
 # Scenario "M2" shape (2026-12-16): LF 15, an 8-point slot, AVGO 22 and the rest unchanged. Since
 # 2026-12-18 the operator is selling ALL of LF, so M2 is no longer tracked as such: it is only the
 # base the "No LF + slot" models below are derived from (LF's 15 points spread pro rata).

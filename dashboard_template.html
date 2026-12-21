@@ -41,7 +41,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 </style></head><body>
 <div class="lay"><main>
 <h1>Asset Universe: all models</h1>
-<p class="s">Model names say what they hold: "LF 25" is the structure you run (LF Global Index 25%), "No LF" sells LF and spreads its points pro rata, "No LF + X" also puts an 8-point slot in X (Broadcom held at 25%). Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
+<p class="s">Model names say what they hold: "LF 25" is the structure you ran until 2026-12-21 (LF Global Index 25%), "No LF" sells LF and spreads its points pro rata, "No LF + X" also puts an 8-point slot in X (Broadcom held at 25%). "No LF + Saab" is the structure you run now. Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
 
 <h2>Sightline: should I sell anything?</h2>
 <p class="s">Each holding is judged on one number the company reports every quarter. The rule: if that number comes in lower than the same quarter a year earlier, sell the whole position. Otherwise hold.</p>
@@ -94,7 +94,7 @@ const TG=__TARGETS__, ACCT=__ACCT__, RISK=__RISK__, KC=__KC__;
 const SL=__SL__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
-const L=[['model','LF 25 (current)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2_saab_exlf','No LF + Saab',C[2],[2,3]],['model_m2_app_exlf','No LF + AppLovin',C[4],[2,3]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
+const L=[['model','LF 25 (previous)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2_saab_exlf','No LF + Saab',C[2],[2,3]],['model_m2_app_exlf','No LF + AppLovin',C[4],[2,3]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
 const H=[['Broadcom',C[6]],['Eli Lilly',C[1]],['Gold',C[3]],['LF Global Index',C[0]],['Visa',C[5]],['Saab','#17a2b8']];
 const HH=H.filter(x=>x[0] in LT);   // model-only holdings need the price store at build time
 const last=a=>a[a.length-1], f=(v,d=1)=>(v>=0?'+':'')+v.toFixed(d)+'%';

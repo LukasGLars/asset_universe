@@ -52,12 +52,14 @@ def test_visa_cut_alert_quotes_the_action():
 
 def test_live_config_has_visa_wired_end_to_end():
     pos = {p["name"]: p for p in tomllib.load(open("config/portfolio.toml", "rb"))["positions"]}
-    assert pos["Visa"]["ticker"] == "V" and pos["Visa"]["target_weight"] == 0.10
-    assert pos["Broadcom"]["target_weight"] == 0.20 and pos["Gold"]["target_weight"] == 0.10
-    assert pos["Eli Lilly"]["target_weight"] == 0.25 and pos["LF Global Index"]["target_weight"] == 0.25
+    # No LF + Saab (2026-12-21): LF sold, its 15 points spread pro rata, Saab 9.81.
+    assert pos["Visa"]["ticker"] == "V" and pos["Visa"]["target_weight"] == 0.12264
+    assert pos["Broadcom"]["target_weight"] == 0.25 and pos["Gold"]["target_weight"] == 0.12264
+    assert pos["Eli Lilly"]["target_weight"] == 0.3066 and pos["LF Global Index"]["target_weight"] == 0.0
+    assert pos["Saab"]["ticker"] == "SAAB-B.ST" and pos["Saab"]["target_weight"] == 0.09812
     assert abs(sum(float(p.get("target_weight") or 0) for p in pos.values()) - 1.0) < 1e-9
     import sync_sheet
-    assert sync_sheet._lookup("Visa") == "Visa"
+    assert sync_sheet._lookup("Visa") == "Visa" and sync_sheet._lookup("Saab") == "Saab"
     entry = sightline.load_config()["V"]
     assert entry["kind"] == "growth" and sightline.entry_state(entry)[0] == "HOLD"
     assert "V" in sr.PARSERS and "V" in sr.CIKS

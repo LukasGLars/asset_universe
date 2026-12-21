@@ -1049,7 +1049,8 @@ try:
 
     _lt_pos = {p["name"]: p for p in _pf_cfg["positions"]}
     _lt_px, _lt_last = {}, {}
-    for _n in _base_targets:
+    _lt_base = dict(_lt.STRUCTURE_C)   # frozen Structure C: the config now holds the live structure
+    for _n in _lt_base:
         _p = _lt.PROXY if _n == _lt.PROXIED_LEG else _lt_pos[_n]
         if _p.get("ticker") and _p.get("category"):
             _lt_px[_n] = _sek(_p)
@@ -1057,14 +1058,14 @@ try:
     _lt_bench = _sek(_lt.PROXY)
     _lt_last[_lt.BENCH] = _lt_bench.index[-1]
     _lt_frame = pd.DataFrame(_lt_px)
-    _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _base_targets, _lt_band,
+    _lt_nav, _lt_n = _lt.model_nav(_lt_frame, _lt_base, _lt_band,
                                    {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"]
                                     if p.get("max_weight")}, rel_band=_lt_rel)
     # Variant: LF Global Index sold, its weight spread pro rata over the other
     # priced legs (cash unchanged). Tracked alongside the model vs URTH.
     _lt_caps = {p["name"]: float(p["max_weight"]) for p in _pf_cfg["positions"] if p.get("max_weight")}
     try:
-        _lt_t2 = _lt.exclude_leg(_base_targets, _lt.PROXIED_LEG, set(_lt_frame.columns), _lt.spread_caps(_lt_caps))
+        _lt_t2 = _lt.exclude_leg(_lt_base, _lt.PROXIED_LEG, set(_lt_frame.columns), _lt.spread_caps(_lt_caps))
         _lt_nav2, _lt_n2 = _lt.model_nav(_lt_frame.drop(columns=[_lt.PROXIED_LEG]), _lt_t2, _lt_band, _lt_caps, rel_band=_lt_rel)
     except Exception as _lt_x:
         _lt_nav2, _lt_n2 = None, 0

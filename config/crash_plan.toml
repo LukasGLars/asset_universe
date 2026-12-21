@@ -7,4 +7,4 @@
 "LF Global Index" = 0
 
 [paused]
-holdings = ["Broadcom"]
+holdings = ["Broadcom", "LF Global Index"]   # LF paused 2026-12-21: sold in full, the plan must not buy it back

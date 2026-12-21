@@ -36,15 +36,15 @@ import live_tracking as lt
 RES = ROOT / "comparison_results"
 FRACTIONAL = {"LF Global Index"}          # fund units; everything else trades in whole shares
 CASH = "Reactor Core Cash"
-ACCOUNT_LEGS = ["Gold", "Broadcom", "Eli Lilly", "Visa", "LF Global Index", CASH]
+ACCOUNT_LEGS = ["Gold", "Broadcom", "Eli Lilly", "Visa", "Saab", "LF Global Index", CASH]
 
 DESC = {
-    "model": "(Reactor Core C.) The structure you run: AVGO 20, LLY 25, Gold 10, Visa 10, LF Global Index 25, cash 10. Rebalanced when a leg drifts past the band or hits its cap. LF is priced as URTH. Cash earns 0%.",
-    "model_exlf": "(C ex-LF.) The current structure with LF Global Index sold and its 25 points spread pro rata over the other priced legs (AVGO cap kept). Cash unchanged.",
-    "model_m2_saab_exlf": "(No LF + Saab.) LF sold in full; the M2 shape (Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10) with LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). Saab is the diversifier (about 0.1 correlation with AVGO), so this is the lower-risk way to use the slot.",
+    "model": "(Reactor Core C.) The structure you ran until 2026-12-21, kept for comparison (frozen): AVGO 20, LLY 25, Gold 10, Visa 10, LF Global Index 25, cash 10. Rebalanced when a leg drifts past the band or hits its cap. LF is priced as URTH. Cash earns 0%.",
+    "model_exlf": "(C ex-LF.) The old structure (frozen Structure C) with LF Global Index sold and its 25 points spread pro rata over the other priced legs (AVGO cap kept). Cash unchanged.",
+    "model_m2_saab_exlf": "(No LF + Saab.) LF sold in full; the M2 shape (Saab 8, AVGO 22, LLY 25, Visa 10, Gold 10, cash 10) with LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). Saab is the diversifier (about 0.1 correlation with AVGO), so this is the lower-risk way to use the slot. This is the structure you run now (adopted 2026-12-21).",
     "model_m2_app_exlf": "(No LF + AppLovin.) The same shape with AppLovin in the 8-point slot, LF's 15 points spread pro rata, Broadcom held at 25% (weights in the holdings table). In the 2021-04 study it returned more than No LF but with a deeper drawdown and more rebalancing, so not better after risk, and AppLovin's edge is one regime. Optimising the split did not beat pro rata out of sample.",
     "AppLovin": "APP. Applied AI (ad engine). Held only in No LF + AppLovin, not in your account. Only 5.7 yrs of history.",
-    "Saab": "SAAB B. Defense. Part of the No LF + Saab structure (9.8%), the one you are adopting. The diversifier (about 0.1 correlation with AVGO).",
+    "Saab": "SAAB B. Defense. Part of the No LF + Saab structure (9.8%), the one you run now. The diversifier (about 0.1 correlation with AVGO).",
     "bench": "MSCI World through the URTH ETF, translated to SEK. The benchmark the model is compared with, and the proxy for the LF Global Index leg.",
     "account": "Your actual account, time-weighted (deposits removed), from the nightly holdings log.",
     "Broadcom": "AVGO. AI semiconductors and custom AI chips. Model target 20%: the upside and AI-capex bet.",
@@ -96,7 +96,7 @@ def all_trade_lists() -> dict:
     price = {n: float(rows.loc[n, "price_sek"]) for n in ACCOUNT_LEGS if n != CASH}
     for leg, pos in model_only_positions().items():
         price[leg] = float(sek_series(pos).iloc[-1])
-    base = {p["name"]: float(p.get("target_weight") or 0) for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0}
+    base = dict(lt.STRUCTURE_C)          # frozen: the config now holds the live structure
     caps = {p["name"]: float(p["max_weight"]) for p in cfg["positions"] if p.get("max_weight")}
     base_sek = sum(current.values())
     out = {}
@@ -327,7 +327,7 @@ def model_target_weights() -> dict:
     """Target weights (fractions of the Reactor Core account) per tracked model. Config only,
     no prices and no account values, so it is safe on the public page."""
     cfg = portfolio._load_portfolio_config()
-    base = {p["name"]: float(p.get("target_weight") or 0) for p in cfg["positions"] if float(p.get("target_weight") or 0) > 0}
+    base = dict(lt.STRUCTURE_C)          # frozen: the config now holds the live structure
     caps = {p["name"]: float(p["max_weight"]) for p in cfg["positions"] if p.get("max_weight")}
     return model_targets(base, set(base) - {CASH}, caps)
 
