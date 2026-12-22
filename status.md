@@ -3,7 +3,7 @@ ASSET UNIVERSE -- REACTOR CORE C -- PORTFOLIO SNAPSHOT
 ==============================================================================
 Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 ------------------------------------------------------------------------------
-  Gold                     174     732 kr   127,318 kr  10.8%  12.3%   -1.5%
+  Gold                     174     730 kr   126,946 kr  10.7%  12.3%   -1.5%
   Silver                     -     403 kr         0 kr   0.0%   0.0%   +0.0%
   Eli Lilly                 23  13,846 kr   318,449 kr  26.9%  30.7%   -3.7%
   Walmart                    -   1,281 kr         0 kr   0.0%   0.0%   +0.0%
@@ -16,12 +16,12 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
   Spiltan Räntefond     738.53     153 kr   113,276 kr   9.6%   0.0%   +9.6%
   War Chest                  -     manual        19 kr   0.0%   0.0%   +0.0%
   Reactor Core Cash          -     manual   113,175 kr   9.6%  10.0%   -0.4%
-  Virtune Bitcoin            -      79 kr         0 kr   0.0%   0.0%   +0.0%
+  Virtune Bitcoin            -      78 kr         0 kr   0.0%   0.0%   +0.0%
   Virtune Staked ETH         -      37 kr         0 kr   0.0%   0.0%   +0.0%
   LF Global Index            -     625 kr         0 kr   0.0%   0.0%   +0.0%
 ------------------------------------------------------------------------------
-  TPV                                        1,182,153 kr
-    Reactor Core          1,068,859 kr  (90.4%)   target 90.0%  drift +0.4%
+  TPV                                        1,181,781 kr
+    Reactor Core          1,068,487 kr  (90.4%)   target 90.0%  drift +0.4%
     Global Index                  0 kr  ( 0.0%)   target  0.0%  drift +0.0%
     Home Base               113,276 kr  ( 9.6%)   target 10.0%  drift -0.4%
     Crypto Sleeve                 0 kr  ( 0.0%)   target  0.0%  drift +0.0%
@@ -31,26 +31,26 @@ Position                Shares      Price    Value SEK     Wt    Tgt   Drift
 FI@50 PACE TRACKER
 ==============================================================
   Start  (2025-07-21)  :       925,983 kr
-  Now                     :     1,182,153 kr
+  Now                     :     1,181,781 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
   Trigger now             :    16,463,848 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
-  AWAR (trailing)         :  +18.8%
+  AWAR (trailing)         :  +18.7%
   Required CAGR           :  +25.1%
   Status                  :  BEHIND  (-6.3% margin)
 
-  Projected @ AWAR        :    11,774,118 kr
-  vs target               :    -9,024,336 kr  (deficit)
+  Projected @ AWAR        :    11,743,021 kr
+  vs target               :    -9,055,433 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,218,131 kr       ~2056
-  Conservative   +15%       8,330,749 kr       ~2046
-  Base           +20%      13,190,760 kr       ~2042
-  Current AWAR   +19%      11,774,118 kr       ~2042
-  Bull           +30%      32,007,290 kr       ~2037
+  Bear           +10%       5,216,985 kr       ~2056
+  Conservative   +15%       8,328,814 kr       ~2046
+  Base           +20%      13,187,561 kr       ~2042
+  Current AWAR   +19%      11,743,021 kr       ~2042
+  Bull           +30%      31,999,064 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -80,7 +80,7 @@ PORTFOLIO SIGNALS
 
   Position          Wt    21d   63d   63d med  252d med  W252     N  Note
   ----------------------------------------------------------------------
-  Gold           10.8%   HIGH   LOW     +1.3%     +1.3%   66%    32  
+  Gold           10.7%   HIGH   LOW     +1.3%     +1.3%   66%    32  
   Silver          0.0%    MID   LOW     +0.6%     +0.6%   62%    55  
   Eli Lilly      26.9%    LOW  HIGH     +2.4%     +2.4%   76%    62  
   Walmart         0.0%    LOW  HIGH     +1.1%     +1.1%   76%    46  
@@ -178,10 +178,7 @@ TACTICAL RULES
 
   Opportunistic Sleeve
     Status         : CLOSED (0/1 position)
-    Best candidate : TRGP (Targa Resources Corp.)  $308.51  (ext +4.8%, 21d med +2.0%, ave +2.4%, win 65.3%, div THIN, drift +0.3%)
-    Plan           : buy near $308.51, hold ~21d, stop = MA50-5% then trails 3% once +5% gain
-    Open           : run_entry_screen.py --open TRGP <fill_price> <shares> <capital_sek>
-    VIX review     : 17.00  (45% percentile, falling) -- for review, not a gate
+    Best candidate : none eligible today (either no ENTER survivors, or all failed the pre-entry tripwire or execution-drift gate)
     Basket-crash   : none eligible today
 
   Crypto Trend Sleeve
@@ -197,7 +194,7 @@ NEXT CONTRIBUTION
     Gap                          : +0.9%
     Gate                         : OPEN
     Note: not funded by contributions -- 
-    Denominator: 1,068,859 kr (6 positions carrying a target)
+    Denominator: 1,068,487 kr (6 positions carrying a target)
 
   Rebalance Check  [existing capital, band: +-30% of each target; cash 10pp absolute]
     Broadcom status: HOLD  (26.0% actual vs 25.0% target, gap -1.0%)
@@ -209,10 +206,10 @@ NEXT CONTRIBUTION
 
   Reactor Core Cash
     Balance        : 113,175 kr  (10.6% vs 10% target)
-    Above target   : 6,289 kr
+    Above target   : 6,326 kr
     Action         : deploy -> Eli Lilly
 
-  Crash Plan  [cash 113,175 kr; 3 tranches of 35,629 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 28%, Eli Lilly 28%, LF Global Index 38%]
+  Crash Plan  [cash 113,175 kr; 3 tranches of 35,616 kr bought in halves, max 2 per holding; trigger 5d <= -10%; caps Broadcom 28%, Eli Lilly 28%, LF Global Index 38%]
     Broadcom status: PAUSED  (5d +14.8%; no crash buys -- operator pause; resume: python crash_plan.py resume "Broadcom")
     Eli Lilly status: ARMED  (5d -3.6%, trigger -10%)
     LF Global Index status: PAUSED  (5d +4.0%; no crash buys -- operator pause; resume: python crash_plan.py resume "LF Global Index")
