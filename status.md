@@ -348,13 +348,13 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         26.94x       --    56
-ANET        37.31x       --    56
-ASML        23.67x       --    56
-AVGO        12.62x       --    56
-MRVL        18.64x       --    56
-MU           3.75x       --    56
-NVDA         8.12x       --    56
-QCOM        13.26x       --    56
-TSM         14.82x       --    56
-  accruing -- 56/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
+AMD         26.94x       --    57
+ANET        37.31x       --    57
+ASML        23.67x       --    57
+AVGO        12.62x       --    57
+MRVL        18.64x       --    57
+MU           3.75x       --    57
+NVDA         8.12x       --    57
+QCOM        13.26x       --    57
+TSM         14.82x       --    57
+  accruing -- 57/60 observations needed before a percentile is shown. Started 2026-10-18; cannot be backfilled.
