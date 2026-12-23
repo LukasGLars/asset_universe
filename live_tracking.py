@@ -260,9 +260,15 @@ def record_snapshot(rows: list[dict], date, path: str = HISTORY) -> None:
     new.sort_values(["date", "name"]).to_csv(p, index=False, float_format="%.6g")
 
 
+# Rainy-day reserve, outside the structure the models describe (operator, 2026-12-23): the account
+# line compares like with like, so these rows are left out of it. The log keeps them, and the
+# FI@50 pace figures still count them.
+RESERVE_ROWS = ("Spiltan Räntefond", "War Chest")
+
+
 def account_returns(hist: pd.DataFrame) -> pd.DataFrame:
-    """Per day: TPV, external flow and time-weighted return vs the prior day."""
-    hist = hist.copy()
+    """Per day: Reactor Core TPV, external flow and time-weighted return vs the prior day."""
+    hist = hist[~hist["name"].isin(RESERVE_ROWS)].copy()
     hist["date"] = pd.to_datetime(hist["date"])
     days = sorted(hist["date"].unique())
     by = {d: g.set_index("name") for d, g in hist.groupby("date")}
