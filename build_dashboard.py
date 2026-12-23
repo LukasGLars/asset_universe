@@ -246,7 +246,11 @@ def add_model_only_holdings(series: dict) -> None:
     for name, pos in model_only_positions().items():
         s = rt.sek(pos)
         s = s.reindex(s.index.union(idx)).ffill().reindex(idx)
-        if s.isna().any() or name in series:
+        # A holding bought after the live start (Saab, 2026-12-21) arrives from the account log
+        # as an all-blank column, because the log has no row for it on the start date: refill it
+        # from prices. A complete column from the log is kept.
+        have = series.get(name)
+        if s.isna().any() or (have is not None and all(v is not None for v in have)):
             continue
         series[name] = [round(float(v), 4) for v in s / s.iloc[0] * 100]
 
