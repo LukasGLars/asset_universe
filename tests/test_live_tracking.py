@@ -241,3 +241,11 @@ def test_structure_c_is_frozen_and_sums_to_one():
     import live_tracking as lt
     assert abs(sum(lt.STRUCTURE_C.values()) - 1) < 1e-9
     assert lt.STRUCTURE_C["LF Global Index"] == .25 and lt.STRUCTURE_C["Broadcom"] == .20
+
+
+def test_account_line_leaves_out_the_rainy_day_reserve():
+    # Spiltan / War Chest are outside the structure: a flat reserve must not dilute the return.
+    h = _hist(("2026-12-01", {"A": (10, 100, 1000), "Spiltan Räntefond": (5, 200, 1000), "War Chest": (0, None, 19)}),
+              ("2026-12-02", {"A": (10, 110, 1100), "Spiltan Räntefond": (5, 200, 1000), "War Chest": (0, None, 19)}))
+    r = lt.account_returns(h)
+    assert r.iloc[0]["ret"] == pytest.approx(0.10) and r.iloc[0]["tpv"] == pytest.approx(1100)

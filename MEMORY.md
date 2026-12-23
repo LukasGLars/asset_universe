@@ -24,6 +24,8 @@ cash 10). LF is sold, Saab (142 sh) is held, AVGO is held. Done in the adoption 
 - `config/crash_plan.toml`: LF Global Index paused (sold; the plan must not buy it back).
   Saab is NOT in `crash_plan.HOLDINGS`: that is a new buying rule nobody asked for.
 Gotcha: any new sheet row needs an `ASSET_MAP` entry AND a `[[positions]]` block.
+- The tracking `account` line is Reactor Core ONLY (2026-12-23): Spiltan and War Chest (rainy-day
+  reserve) are left out via `live_tracking.RESERVE_ROWS`; FI@50 pace figures still count them.
 Why: No LF + Saab had the best risk-adjusted result in both backtests (Calmar 2.21 / 3.19)
    and the shallowest 2025 drawdown (-18% vs -24%); its edge over No LF is mostly 2025 (one
    episode), Saab-AVGO correlation is ~0 since 2021 but 0.2-0.47 in 2013-2020. Visa kept
