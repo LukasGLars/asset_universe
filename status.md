@@ -225,11 +225,11 @@ NEXT CONTRIBUTION
     Oil shock status: OFF  (WTI 1m avg $82, +41% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
   Live Tracking  [Reactor Core C model vs MSCI World URTH, since 2026-12-01 close]
-    Reactor Core C : +3.6%  (max drawdown -1.4%, rebalances 0)
-    MSCI World URTH: +0.9%  (max drawdown -4.5%)
-    Difference     : +2.7% pp  (ahead; through 2026-12-22)
-    Your account   : +3.7%  (time-weighted, deposits removed; net deposits +747 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-22, Eli Lilly 2026-12-22, Gold 2026-12-22, LF Global Index 2026-12-22, MSCI World URTH 2026-12-22, Visa 2026-12-22
+    Reactor Core C : +3.7%  (max drawdown -1.4%, rebalances 0)
+    MSCI World URTH: +1.4%  (max drawdown -4.5%)
+    Difference     : +2.3% pp  (ahead; through 2026-12-22)
+    Your account   : +4.1%  (time-weighted, deposits removed; net deposits +747 kr; dividends count as deposits)
+    Last bars      : Broadcom 2026-12-22, Eli Lilly 2026-12-22, Gold 2026-12-22, LF Global Index 2026-12-21, MSCI World URTH 2026-12-21, Visa 2026-12-22
     Note           : model at target weights (no contributions, cash 0%); not the account balance
     RC excl. LF    : +4.3%  (max drawdown -1.1%, rebalances 1; LF spread pro rata, cash unchanged)
     RC no LF + Saab: +5.9%  (max drawdown -1.0%, rebalances 1; M2 with LF's 15 points spread pro rata)
