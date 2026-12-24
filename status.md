@@ -219,7 +219,7 @@ NEXT CONTRIBUTION
 
   Market Watch  [early warnings -- awareness only, no trade; crash plan, band and recession mode act]
     Trend break status: ON  (S&P 734 vs 200d avg 736 (-0.2%); ON = 3 closes in a row below; risk of a 10% drawdown ~4x normal in that state)
-    Labour cracking status: OFF  (real-time Sahm -0.03 (>= 0.50); claims 4wk avg 186k, +0% vs 52w low (>= +20%); the path to deep, recession-type falls)
+    Labour cracking status: OFF  (real-time Sahm -0.03 (>= 0.50); claims 4wk avg 184k, +0% vs 52w low (>= +20%); the path to deep, recession-type falls)
     Curve inverted status: OFF  (10y-3m 5d avg +0.57pp (ON < 0); classic late-cycle warning)
     Volatility stress status: OFF  (VIX 15.7 vs VIX3M 19.2 (ON = above for 3 closes); panic-level stress)
     Oil shock status: OFF  (WTI 1m avg $82, +41% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
