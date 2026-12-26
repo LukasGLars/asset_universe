@@ -56,6 +56,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 
 <h2>Live tracking: Reactor Core variants vs URTH and your account</h2>
 <p class="s" id="asof"></p>
+<div class="k" id="fi" style="display:none"></div>
 <div class="k" id="k1"></div>
 <div class="lg" id="lg1"></div>
 <div class="box"><canvas id="c1" role="img" aria-label="Live tracking since 2026-12-01 for Reactor Core C, the No LF models, URTH and account">Live curves.</canvas></div>
@@ -92,6 +93,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <script>
 const TG=__TARGETS__, ACCT=__ACCT__, RISK=__RISK__, KC=__KC__;
 const SL=__SL__;
+const FI=__FI__;
 const LT=__LT__, FX=__FX__, LB=__LB__, LB2=__LB2__, DESC=__DESC__, TRADES=__TRADES__;
 const C=['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2','#ec4647','#008a17'];
 const L=[['model','LF 25 (previous)',C[0],[]],['model_exlf','No LF',C[1],[]],['model_m2_saab_exlf','No LF + Saab',C[2],[2,3]],['model_m2_app_exlf','No LF + AppLovin',C[4],[2,3]],['bench','MSCI World (URTH)','#878787',[6,4]],['account','Your account (TWR)',C[5],[2,2]]];
@@ -158,6 +160,8 @@ const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById
 const fxv=(tag,k)=>{const v=FX[tag]&&FX[tag][k];return v==null?'':f(v).replace('%',' pp')};
 const usd=tag=>FX.usdsek&&FX.usdsek[tag]!=null?'USD/SEK '+f(FX.usdsek[tag])+' over the period ('+(FX.usdsek[tag]>=0?'a weaker':'a stronger')+' krona flatters USD assets, so part of each return is currency).':'';
 document.getElementById('asof').textContent='Through '+last(LT.dates)+'. Cash 0%, no contributions in model lines; account removes deposits. '+usd('live');
+(function(){if(!FI)return;const b=FI.awar-FI.req,e=document.getElementById('fi');e.style.display='';
+ e.innerHTML=`<div><b>FI@50 pace: trailing return</b><em>${f(FI.awar*100)}</em><span>annualised, trailing</span></div><div><b>FI@50 pace: required</b><em>${f(FI.req*100)}</em><span>${b>=0?'on pace':'behind'} by ${f(Math.abs(b)*100).replace('+','').replace('%','')} pp</span></div>`})();
 const LL=L.filter(x=>x[0] in LT);   // a model newer than the last sync has no live column yet
 cards('k1',LL.map(x=>{const r=last(LT[x[0]])-100,fx=fxv('live',x[0]);return `<div data-k="${x[0]}"><b style="color:${x[2]}">${x[1]}</b><em>${f(r)}</em><span>vs URTH ${f(r-(last(LT.bench)-100))} pp</span>${fx?`<span>of which FX ${fx}</span>`:''}</div>`}).join(''),'c1');
 leg('lg1',LL.map(x=>[x[1],x[2],x[0]]),'c1');

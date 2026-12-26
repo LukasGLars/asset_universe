@@ -30,7 +30,7 @@ import pandas as pd
 
 ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "src"))
-from asset_universe import portfolio
+from asset_universe import config, portfolio
 import live_tracking as lt
 
 RES = ROOT / "comparison_results"
@@ -370,6 +370,12 @@ def build(trades: dict | None, out: Path) -> None:
     except Exception as e:
         print(f"sightline section skipped: {e}")
         slc = []
+    try:                                       # percentages only: no TPV or account values on the public page
+        _fi = portfolio.fi_pace(config.raw_data_dir())
+        fi = {"awar": float(_fi["awar"]), "req": float(_fi["required_cagr"])}
+    except Exception as e:
+        print(f"FI pace skipped: {e}")
+        fi = None
     acct = None                                # your own weights: local page only
     if trades and "model" in trades:
         t0 = trades["model"]
@@ -378,7 +384,7 @@ def build(trades: dict | None, out: Path) -> None:
             .replace("__LT__", json.dumps(lt_s)).replace("__FX__", json.dumps(fx))
             .replace("__LB__", json.dumps(lb_s)).replace("__LB2__", json.dumps(lb2_s)).replace("__DESC__", json.dumps(DESC, ensure_ascii=False))
             .replace("__TRADES__", json.dumps(tr, ensure_ascii=False))
-            .replace("__SL__", json.dumps(slc, ensure_ascii=False)))
+            .replace("__SL__", json.dumps(slc, ensure_ascii=False)).replace("__FI__", json.dumps(fi)))
     out.write_text(html, encoding="utf-8")
     print(f"wrote {out.relative_to(ROOT)} ({len(html) // 1024} KB){' with trade lists' if trades else ''}")
 
