@@ -33,7 +33,7 @@ FI@50 PACE TRACKER
   Start  (2025-07-21)  :       925,983 kr
   Now                     :     1,194,870 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,466,526 kr
+  Trigger now             :    16,467,419 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
@@ -41,16 +41,16 @@ FI@50 PACE TRACKER
   Required CAGR           :  +25.0%
   Status                  :  BEHIND  (-5.5% margin)
 
-  Projected @ AWAR        :    12,721,469 kr
-  vs target               :    -8,076,985 kr  (deficit)
+  Projected @ AWAR        :    12,667,931 kr
+  vs target               :    -8,130,523 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,252,587 kr       ~2056
-  Conservative   +15%       8,386,701 kr       ~2046
-  Base           +20%      13,279,624 kr       ~2041
-  Current AWAR   +20%      12,721,469 kr       ~2042
-  Bull           +30%      32,218,462 kr       ~2037
+  Bear           +10%       5,251,019 kr       ~2056
+  Conservative   +15%       8,383,294 kr       ~2046
+  Base           +20%      13,272,798 kr       ~2041
+  Current AWAR   +19%      12,667,931 kr       ~2042
+  Bull           +30%      32,195,128 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -321,7 +321,7 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2026-12-25
+AVGO peer valuation snapshot -- 2026-12-26
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
