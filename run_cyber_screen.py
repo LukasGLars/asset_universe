@@ -75,6 +75,14 @@ def main() -> None:
             continue
         ok = r["roll_now"] < THRESH and r["corr_w"] < THRESH and all(v < THRESH + 0.2 for v in r["yrs"].values())
         p(f"  {r['ticker']:<5}{'PASS' if ok else 'fail'}")
+    p("\nPrice position (entry rule: near the 52w high before a print = wait):")
+    p(f"{'tkr':<5}{'last':>9}{'vs52wHi':>9}{'vs50d':>8}{'vs200d':>8}{'1m':>8}{'3m':>8}")
+    for t in ["CRWD", "ZS", "CHKP", "AVGO"]:
+        if t not in px or t in missing:
+            continue
+        c = px[t].dropna()
+        p(f"{t:<5}{c.iloc[-1]:>9.2f}{c.iloc[-1]/c.tail(252).max()-1:>+9.1%}{c.iloc[-1]/c.tail(50).mean()-1:>+8.1%}"
+          f"{c.iloc[-1]/c.tail(200).mean()-1:>+8.1%}{c.iloc[-1]/c.iloc[-22]-1:>+8.1%}{c.iloc[-1]/c.iloc[-64]-1:>+8.1%}")
     (ROOT / "comparison_results").mkdir(exist_ok=True)
     (ROOT / "comparison_results" / "cyber_screen.txt").write_text(out.getvalue(), encoding="utf-8")
 
