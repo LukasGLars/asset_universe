@@ -38,9 +38,9 @@ def test_trade_html_shows_cash_gap_and_weights_after_trades():
     assert f"{cash['now'] + cash['sek']:,.0f}".replace(",", " ") in html      # cash after the trades is printed
 
 
-def test_cash_row_trade_is_now_minus_target():
+def test_cash_row_trade_is_target_minus_current():
     tl = bd.trade_list({"A": .5, "LF Global Index": .3, "B": .1, bd.CASH: .1}, CUR, PRICE, 2000.0)
     cash = next(l for l in tl["legs"] if l["leg"] == bd.CASH)
-    gap = cash["now"] - cash["target"]
+    gap = cash["target"] - cash["now"]
     html = bd.fmt_trade_html(tl)
     assert f"{'+' if gap >= 0 else '-'}{abs(gap):,.0f}".replace(",", " ") + " kr" in html
