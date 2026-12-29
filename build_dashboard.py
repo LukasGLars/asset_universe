@@ -112,7 +112,8 @@ def fmt_trade_html(tl: dict) -> str:
     for l in tl["legs"]:
         act = "Buy" if l["sek"] > 0 else "Sell"
         if l["leg"] == CASH:
-            trade, sh = (f"{'+' if l['sek'] >= 0 else '-'}{k(abs(l['sek']))} kr", "")
+            gap = l["now"] - l["target"]                  # cash trade = weight now minus target: + is spare cash
+            trade, sh = (f"{'+' if gap >= 0 else '-'}{k(abs(gap))} kr", "")
             after = l["now"] + l["sek"]
         else:
             after = l["now"] + l["sek"]
