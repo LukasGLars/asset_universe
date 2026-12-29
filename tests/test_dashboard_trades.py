@@ -28,3 +28,11 @@ def test_a_held_leg_absent_from_the_model_is_sold_in_full():
     tl = bd.trade_list({"A": .9, bd.CASH: .1}, CUR, PRICE, 2000.0)
     lf = next(l for l in tl["legs"] if l["leg"] == "LF Global Index")
     assert lf["shares"] == -1.0 and lf["target"] == 0.0
+
+
+def test_trade_html_shows_cash_gap_and_weights_after_trades():
+    tl = bd.trade_list({"A": .5, "LF Global Index": .3, "B": .1, bd.CASH: .1}, CUR, PRICE, 2000.0)
+    html = bd.fmt_trade_html(tl)
+    cash = next(l for l in tl["legs"] if l["leg"] == bd.CASH)
+    assert "Wt after" in html and "Cash now" in html and "target" in html
+    assert f"{cash['now'] + cash['sek']:,.0f}".replace(",", " ") in html      # cash after the trades is printed

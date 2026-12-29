@@ -108,20 +108,28 @@ def all_trade_lists() -> dict:
 def fmt_trade_html(tl: dict) -> str:
     def k(v):
         return f"{v:,.0f}".replace(",", " ")
-    rows = ["<table class=tt><tr><th>Leg</th><th>Now</th><th>Wt now</th><th>Target</th><th>Wt target</th><th>Trade</th><th>Shares</th></tr>"]
+    rows = ["<table class=tt><tr><th>Leg</th><th>Now</th><th>Wt now</th><th>Target</th><th>Wt target</th><th>Trade</th><th>Shares</th><th>Wt after</th></tr>"]
     for l in tl["legs"]:
         act = "Buy" if l["sek"] > 0 else "Sell"
         if l["leg"] == CASH:
             trade, sh = (f"{'+' if l['sek'] >= 0 else '-'}{k(abs(l['sek']))} kr", "")
+            after = l["now"] + l["sek"]
         else:
+            after = l["now"] + l["sek"]
             trade = f"{act} {k(abs(l['sek']))} kr" if abs(l["sek"]) >= 0.5 else "-"
             sh = (f"{abs(l['shares']):,.2f}".replace(",", " ") if l["leg"] in FRACTIONAL else f"{abs(l['shares']):.0f}") if l["shares"] else ""
             sh = f"{act.lower()} {sh}" if sh else ""
         w_now, w_tgt = l["now"] / tl["base"] * 100, l["target"] / tl["base"] * 100
         rows.append(f"<tr><td>{l['leg']}</td><td>{k(l['now'])}</td><td>{w_now:.1f}%</td><td>{k(l['target'])}</td>"
-                    f"<td>{w_tgt:.1f}%</td><td>{trade}</td><td>{sh}</td></tr>")
+                    f"<td>{w_tgt:.1f}%</td><td>{trade}</td><td>{sh}</td><td>{after / tl['base'] * 100:.1f}%</td></tr>")
     rows.append("</table>")
-    return (f"<b>To reach this model</b> (account {k(tl['base'])} kr)" + "".join(rows)
+    cash = next(l for l in tl["legs"] if l["leg"] == CASH)
+    extra = cash["now"] - cash["target"]
+    summary = (f"<p><b>Cash now {k(cash['now'])} kr ({cash['now'] / tl['base'] * 100:.1f}%)</b>; the target is "
+               f"{k(cash['target'])} kr ({cash['target'] / tl['base'] * 100:.1f}%), so "
+               f"<b>{k(abs(extra))} kr {'above' if extra >= 0 else 'below'} target</b>. "
+               f"After these trades: {k(tl['cash_after'])} kr ({tl['cash_after'] / tl['base'] * 100:.1f}%).</p>")
+    return (f"<b>To reach this model</b> (account {k(tl['base'])} kr)" + summary + "".join(rows)
             + "<i>Exact target weights, band ignored; whole shares, so cash is what is left. Snapshot of the last build.</i>")
 
 
