@@ -33,24 +33,24 @@ FI@50 PACE TRACKER
   Start  (2025-07-21)  :       925,983 kr
   Now                     :     1,205,054 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,469,205 kr
+  Trigger now             :    16,470,098 kr
   Trigger @ horizon       :    20,798,454 kr
   Years remaining         :  11.8
 
   AWAR (trailing)         :  +20.1%
   Required CAGR           :  +24.9%
-  Status                  :  BEHIND  (-4.8% margin)
+  Status                  :  BEHIND  (-4.9% margin)
 
-  Projected @ AWAR        :    13,484,997 kr
-  vs target               :    -7,313,457 kr  (deficit)
+  Projected @ AWAR        :    13,426,903 kr
+  vs target               :    -7,371,551 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,279,201 kr       ~2055
-  Conservative   +15%       8,429,367 kr       ~2046
-  Base           +20%      13,346,485 kr       ~2041
-  Current AWAR   +20%      13,484,997 kr       ~2041
-  Bull           +30%      32,372,820 kr       ~2037
+  Bear           +10%       5,277,626 kr       ~2056
+  Conservative   +15%       8,425,944 kr       ~2046
+  Base           +20%      13,339,626 kr       ~2041
+  Current AWAR   +20%      13,426,903 kr       ~2041
+  Bull           +30%      32,349,376 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -324,7 +324,7 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2026-12-28
+AVGO peer valuation snapshot -- 2026-12-29
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
@@ -348,12 +348,12 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         27.42x      49%    61
-ANET        38.69x     100%    61
-ASML        24.59x      54%    61
-AVGO        13.12x      28%    61
-MRVL        18.68x      39%    61
-MU           3.63x      46%    61
-NVDA         8.52x      38%    61
-QCOM        13.47x      34%    61
-TSM         14.86x      26%    61
+AMD         27.42x      48%    61
+ANET        38.69x      98%    61
+ASML        24.59x      52%    61
+AVGO        13.12x      26%    61
+MRVL        18.68x      38%    61
+MU           3.63x      44%    61
+NVDA         8.52x      36%    61
+QCOM        13.47x      33%    61
+TSM         14.86x      25%    61
