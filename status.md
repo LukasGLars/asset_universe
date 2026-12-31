@@ -225,11 +225,11 @@ NEXT CONTRIBUTION
     Oil shock status: OFF  (WTI 1m avg $81, +40% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
   Live Tracking  [Reactor Core C model vs MSCI World URTH, since 2026-12-01 close]
-    Reactor Core C : +4.7%  (max drawdown -1.4%, rebalances 0)
-    MSCI World URTH: +1.6%  (max drawdown -4.5%)
-    Difference     : +3.1% pp  (ahead; through 2026-12-30)
+    Reactor Core C : +4.8%  (max drawdown -1.4%, rebalances 0)
+    MSCI World URTH: +1.9%  (max drawdown -4.5%)
+    Difference     : +2.9% pp  (ahead; through 2026-12-30)
     Your account   : +5.7%  (time-weighted, deposits removed; net deposits +6,754 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-30, Eli Lilly 2026-12-30, Gold 2026-12-30, LF Global Index 2026-12-30, MSCI World URTH 2026-12-30, Visa 2026-12-30
+    Last bars      : Broadcom 2026-12-30, Eli Lilly 2026-12-30, Gold 2026-12-30, LF Global Index 2026-12-29, MSCI World URTH 2026-12-29, Visa 2026-12-30
     Note           : model at target weights (no contributions, cash 0%); not the account balance
     RC excl. LF    : +5.6%  (max drawdown -1.1%, rebalances 1; LF spread pro rata, cash unchanged)
     RC no LF + Saab: +7.4%  (max drawdown -1.0%, rebalances 1; M2 with LF's 15 points spread pro rata)
@@ -348,12 +348,12 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         26.80x      38%    63
-ANET        38.45x      92%    63
-ASML        23.98x      41%    63
-AVGO        12.78x      19%    63
-MRVL        18.23x      27%    63
-MU           3.36x      19%    63
-NVDA         8.21x      17%    63
-QCOM        13.14x      22%    63
-TSM         14.57x      17%    63
+AMD         26.80x      38%    64
+ANET        38.45x      91%    64
+ASML        23.98x      41%    64
+AVGO        12.78x      19%    64
+MRVL        18.23x      27%    64
+MU           3.36x      19%    64
+NVDA         8.21x      17%    64
+QCOM        13.14x      22%    64
+TSM         14.57x      17%    64
