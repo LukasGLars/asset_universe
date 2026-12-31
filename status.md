@@ -219,17 +219,17 @@ NEXT CONTRIBUTION
 
   Market Watch  [early warnings -- awareness only, no trade; crash plan, band and recession mode act]
     Trend break status: OFF  (S&P 730 vs 200d avg 737 (-1.1%); ON = 3 closes in a row below; risk of a 10% drawdown ~4x normal in that state)
-    Labour cracking status: OFF  (real-time Sahm -0.03 (>= 0.50); claims 4wk avg 184k, +0% vs 52w low (>= +20%); the path to deep, recession-type falls)
+    Labour cracking status: OFF  (real-time Sahm -0.03 (>= 0.50); claims 4wk avg 186k, +1% vs 52w low (>= +20%); the path to deep, recession-type falls)
     Curve inverted status: OFF  (10y-3m 5d avg +0.58pp (ON < 0); classic late-cycle warning)
     Volatility stress status: OFF  (VIX 16.8 vs VIX3M 19.1 (ON = above for 3 closes); panic-level stress)
     Oil shock status: OFF  (WTI 1m avg $81, +40% y/y (ON >= +50%); ~2x the base odds of a 15% fall)
 
   Live Tracking  [Reactor Core C model vs MSCI World URTH, since 2026-12-01 close]
-    Reactor Core C : +4.8%  (max drawdown -1.4%, rebalances 0)
-    MSCI World URTH: +1.9%  (max drawdown -4.5%)
-    Difference     : +2.9% pp  (ahead; through 2026-12-30)
+    Reactor Core C : +4.7%  (max drawdown -1.4%, rebalances 0)
+    MSCI World URTH: +1.6%  (max drawdown -4.5%)
+    Difference     : +3.1% pp  (ahead; through 2026-12-30)
     Your account   : +5.7%  (time-weighted, deposits removed; net deposits +6,754 kr; dividends count as deposits)
-    Last bars      : Broadcom 2026-12-30, Eli Lilly 2026-12-30, Gold 2026-12-30, LF Global Index 2026-12-29, MSCI World URTH 2026-12-29, Visa 2026-12-30
+    Last bars      : Broadcom 2026-12-30, Eli Lilly 2026-12-30, Gold 2026-12-30, LF Global Index 2026-12-30, MSCI World URTH 2026-12-30, Visa 2026-12-30
     Note           : model at target weights (no contributions, cash 0%); not the account balance
     RC excl. LF    : +5.6%  (max drawdown -1.1%, rebalances 1; LF spread pro rata, cash unchanged)
     RC no LF + Saab: +7.4%  (max drawdown -1.0%, rebalances 1; M2 with LF's 15 points spread pro rata)
