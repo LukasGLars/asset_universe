@@ -79,6 +79,30 @@ def yoy_series(readings: list[dict], kind: str = "level") -> list[tuple[str, flo
     return out
 
 
+def prev_label(label: str) -> str:
+    """The quarter before `label`, same prefix and year width (FY27Q1 -> FY26Q4)."""
+    prefix, year, q = parse_quarter(label)
+    width = len(label) - len(prefix) - 2
+    year, q = (year - 1, 4) if q == 1 else (year, q - 1)
+    return f"{prefix}{year:0{width}d}Q{q}"
+
+
+def seq_decline(by_q: dict, label: str, value: float | None = None) -> float | None:
+    """Quarter-on-quarter change INTO `label` when it is an unusual decline, else None.
+
+    `value` overrides by_q[label] (used for a guide). Unusual = the same transition
+    a year earlier was not a decline (a seasonal dip every year is not a signal);
+    with no year-earlier pair recorded the decline counts."""
+    prev = by_q.get(prev_label(label))
+    v = by_q.get(label) if value is None else value
+    if not prev or v is None or v >= prev:
+        return None
+    ly, ly_prev = by_q.get(prior_year_label(label)), by_q.get(prior_year_label(prev_label(label)))
+    if ly is not None and ly_prev and ly < ly_prev:
+        return None
+    return v / prev - 1.0
+
+
 def guided_yoy(readings: list[dict], guides: list[dict] | None) -> tuple[str, float, float] | None:
     """(quarter, guided value, guided YoY) for the latest guide whose quarter
     has no actual yet and whose same quarter a year earlier is recorded.
@@ -98,23 +122,39 @@ def guided_yoy(readings: list[dict], guides: list[dict] | None) -> tuple[str, fl
 
 
 def derive_state(readings: list[dict], guides: list[dict] | None = None,
-                 kind: str = "level") -> tuple[str, str]:
+                 kind: str = "level", sequential: bool = False) -> tuple[str, str]:
     """Walks the readings in order and returns (state, detail).
 
     HOLD until a quarter prints YoY < 0 (eroding -> CUT). From CUT, two
     consecutive YoY > 0 quarters -> REQUALIFIED, which only re-opens the
     entry test; a later YoY < 0 drops it back to CUT. Quarters with no YoY
     pair are skipped, never treated as either sign.
+
+    sequential (2027-01-02, level kind only, opt-in per entry): a quarter that
+    prints BELOW the quarter before it (an unusual decline -- see seq_decline)
+    is also CUT, and a pending guide below the latest actual is CUT a quarter
+    early. Tested: after such a decline fast growers lagged SPY by a median
+    4.4pp over 12 months, in all three sub-periods, even with the clock started
+    only once the decline was reported (MEMORY.md). Opted in only where the
+    observable is revenue (what was tested), not backlog.
     """
     state = HOLD
     streak = 0
     latest = None
+    seq_on = sequential and kind == "level"
+    by_q = {r["quarter"].upper(): float(r["value"]) for r in readings}
+    seq_hit = None
     for label, value, yoy in yoy_series(readings, kind):
+        dq = seq_decline(by_q, label) if seq_on else None
+        if dq is not None:
+            state, streak, seq_hit = CUT, 0, (label, value, dq)
+            latest = (label, value, yoy)
+            continue
         if yoy is None:
             continue
         latest = (label, value, yoy)
         if yoy < 0:
-            state, streak = CUT, 0
+            state, streak, seq_hit = CUT, 0, None
         elif state == CUT:
             streak += 1
             if streak >= CONSTRUCTIVE_QUARTERS:
@@ -126,6 +166,17 @@ def derive_state(readings: list[dict], guides: list[dict] | None = None,
     if fwd and fwd[2] < 0 and state != CUT:
         q, v, y = fwd
         return CUT, f"{q} GUIDED: {v:g} ({y:+.0%} YoY) -- forward rule"
+    if seq_on and guides and state != CUT:
+        pend = [g for g in guides if g["quarter"].upper() not in by_q]
+        if pend:
+            g = max(pend, key=lambda g: _sort_key(g["quarter"]))
+            gq = g["quarter"].upper()
+            dq = seq_decline(by_q, gq, float(g["value"]))
+            if dq is not None:
+                return CUT, f"{gq} GUIDED: {float(g['value']):g} ({dq:+.0%} vs {prev_label(gq)}) -- sequential rule"
+    if state == CUT and seq_hit is not None and latest and latest[0] == seq_hit[0]:
+        label, value, dq = seq_hit
+        return state, f"{label}: {value:g} ({dq:+.0%} vs {prev_label(label)}) -- sequential rule"
     if latest is None:
         return state, "no YoY pair recorded yet"
     label, value, yoy = latest
@@ -141,7 +192,8 @@ def entry_state(entry: dict) -> tuple[str, str]:
     `kind2`, 2026-11-28, Visa net revenue next to payments volume): either
     series printing CUT makes the holding CUT -- each guards a different way
     the thesis breaks. The detail shows both."""
-    s1, d1 = derive_state(entry.get("readings", []), entry.get("guides"), entry.get("kind", "level"))
+    seq = str(entry.get("sequential", "")).lower() == "true"
+    s1, d1 = derive_state(entry.get("readings", []), entry.get("guides"), entry.get("kind", "level"), seq)
     if not entry.get("readings2"):
         return s1, d1
     s2, d2 = derive_state(entry["readings2"], None, entry.get("kind2", "level"))
@@ -213,7 +265,7 @@ def _write(cfg: dict, path: Path) -> None:
         lines.append(f"[{ticker}]")
         for k in ("name", "observable", "unit", "kind", "eroding",
                   "observable2", "short2", "kind2", "eroding2", "constructive", "cadence", "action",
-                  "reader", "report_lag_days",
+                  "reader", "report_lag_days", "sequential",
                   "auto_last_accession", "auto_last_status"):
             if k in entry:
                 lines.append(f'{k:<12} = "{_escape(entry[k])}"')

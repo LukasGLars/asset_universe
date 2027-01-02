@@ -277,7 +277,8 @@ def _next_label(label: str) -> str:
     return f"{prefix}{year:0{width}d}Q{q}"
 
 
-def _series_card(readings: list[dict], kind: str, guides: list[dict] | None = None) -> dict:
+def _series_card(readings: list[dict], kind: str, guides: list[dict] | None = None,
+                 sequential: bool = False) -> dict:
     import sightline as sl
     ys = sl.yoy_series(readings, kind)
     hist = [[q, round(y * 100, 1)] for q, _, y in ys if y is not None]
@@ -296,6 +297,12 @@ def _series_card(readings: list[dict], kind: str, guides: list[dict] | None = No
         prior = {r["quarter"].upper(): float(r["value"]) for r in readings}.get(sl.prior_year_label(nxt))
         if prior:
             out["threshold"], out["room_pct"] = prior, round((prior / latest_v - 1) * 100, 1)
+    if sequential and kind == "level":
+        # Sequential rule: next quarter must not print below the latest one, unless the
+        # same transition a year earlier was also a dip (seasonal). Binding when higher.
+        by_q = {r["quarter"].upper(): float(r["value"]) for r in readings}
+        if sl.seq_decline(by_q, nxt, latest_v - 1e-9) is not None:
+            out["seq_threshold"] = latest_v
     g = [x for x in (guides or []) if x["quarter"].upper() == nxt]
     if g:
         gv = float(g[0]["value"])
@@ -322,7 +329,8 @@ def sightline_cards(today=None, succ: dict | None = None) -> list[dict]:
         c = {"ticker": t, "name": e.get("name", t), "short": SL_SHORT.get(t, e["observable"]),
              "observable": e["observable"], "unit": e.get("unit", ""),
              "kind": e.get("kind", "level"), "state": state, "detail": detail, "action": e["action"],
-             "main": _series_card(e.get("readings", []), e.get("kind", "level"), e.get("guides"))}
+             "main": _series_card(e.get("readings", []), e.get("kind", "level"), e.get("guides"),
+                                  str(e.get("sequential", "")).lower() == "true")}
         if e.get("readings2"):
             c["second"] = dict(_series_card(e["readings2"], e.get("kind2", "level")),
                                label=e.get("short2", "second"), kind=e.get("kind2", "level"))
