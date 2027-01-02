@@ -33,7 +33,7 @@ FI@50 PACE TRACKER
   Start  (2025-07-21)  :       925,983 kr
   Now                     :     1,189,997 kr
   Threshold (2026 kr)     :    16,150,000 kr   (indexed 2.0%/yr)
-  Trigger now             :    16,473,000 kr
+  Trigger now             :    16,473,893 kr
   Trigger @ horizon       :    20,798,736 kr
   Years remaining         :  11.8
 
@@ -41,16 +41,16 @@ FI@50 PACE TRACKER
   Required CAGR           :  +25.1%
   Status                  :  BEHIND  (-6.2% margin)
 
-  Projected @ AWAR        :    11,945,562 kr
-  vs target               :    -8,853,174 kr  (deficit)
+  Projected @ AWAR        :    11,897,477 kr
+  vs target               :    -8,901,259 kr  (deficit)
 
   Scenario         CAGR       Projected     FI date   (incl. 6,000 kr/mo contributions)
   ------------------------------------------------------------------------
-  Bear           +10%       5,226,650 kr       ~2056
-  Conservative   +15%       8,337,620 kr       ~2046
-  Base           +20%      13,190,221 kr       ~2042
-  Current AWAR   +19%      11,945,562 kr       ~2042
-  Bull           +30%      31,948,475 kr       ~2037
+  Bear           +10%       5,225,089 kr       ~2056
+  Conservative   +15%       8,334,232 kr       ~2046
+  Base           +20%      13,183,440 kr       ~2042
+  Current AWAR   +19%      11,897,477 kr       ~2042
+  Bull           +30%      31,925,335 kr       ~2037
 
 ==============================================================
 MACRO REGIME
@@ -324,7 +324,7 @@ PORTFOLIO OPTIMIZER  --  Regime: RY=HIGH + BAA10Y=TIGHT
   NOTE: g(w) is an approximation. mu/sigma are regime-conditional,
   capped at regime end. Shrinkage applied for short-history assets.
 ========================================================================
-AVGO peer valuation snapshot -- 2027-01-01
+AVGO peer valuation snapshot -- 2027-01-02
 
 Ticker        Price   TTM EPS   Fwd EPS  Fwd/Trail  Impl.growth   Fwd P/E   PEG(1y)
 -----------------------------------------------------------------------------------
@@ -335,7 +335,7 @@ NVDA        $134.85     $8.39    $16.64      1.98x         +98%     8.10x      0
 MU          $680.03   $110.66   $208.03      1.88x         +88%     3.27x      0.04
 ASML      $1,354.29    $33.89    $57.03      1.68x         +68%    23.75x      0.35
 ANET        $228.02     $3.91     $6.07      1.55x         +55%    37.59x      0.68
-TSM         $339.09    $15.54    $23.42      1.51x         +51%    14.48x      0.29
+TSM         $339.09    $15.54    $23.40      1.51x         +51%    14.49x      0.29
 QCOM        $158.28    $10.53    $12.20      1.16x         +16%    12.97x      0.82
 
 * = AVGO
@@ -356,4 +356,4 @@ MRVL        17.95x      23%    65
 MU           3.27x      12%    65
 NVDA         8.10x      15%    65
 QCOM        12.97x      18%    65
-TSM         14.48x      15%    65
+TSM         14.49x      17%    65
