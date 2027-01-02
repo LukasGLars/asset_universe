@@ -7352,4 +7352,9 @@ target, the band and the 25% cap. Resume is one command.
 - If no candidate passes, the money is spread over the rest by target weight (`exclude_leg`, within caps). Operator's intent: never sidelined, names picked by model performance, no marriage to names.
 - Eaton cleared return and drawdown for Visa on a rough monthly USD test. It fails on correlation (~0.55 with AVGO in every sub-period vs Visa ~0.25–0.33).
 - On daily SEK prices it also fails drawdown (−19.3% vs −18.3%).
-- Preview 2027-01-02: no successor for any holding. Closest: Palantir for the Broadcom slot, 0.5pp short on drawdown.
+- First live result, 2027-01-02, after RHM.DE (watchlist category, EUR) was added:
+  - Rheinmetall is the successor for Broadcom (model +718% / −15.8% vs +592% / −18.3%) and for Visa (+845% / −14.5%).
+  - Its correlation with AVGO is 0.05.
+  - For Visa it also wins all three sub-periods: pre-Ukraine, 2022–23, 2024+.
+  - There is no successor for Lilly or Saab.
+- Caveat the rule does not catch: Rheinmetall for Visa would put ~22% in European defence next to Saab. Only correlation with Broadcom is checked.
