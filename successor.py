@@ -107,12 +107,23 @@ def build(start: str = BACKTEST_START) -> dict:
                               rtb.sek(lt.SAAB_POS if n == "Saab" else pos[n]))
                           for n in targets if n != lt.CASH_LEG})
     wl = tomllib.loads((Path(__file__).parent / "config" / "watchlist.toml").read_text(encoding="utf-8"))
+    us = set((Path(__file__).parent / "config" / "universes" / "us_equities.txt").read_text().split())
+    held = {p.get("ticker") for p in pos.values()} | {lt.SAAB_POS["ticker"]}
+    cur = {".DE": "EUR", ".ST": "SEK"}
     cands = {}
     for t, e in wl.items():
-        if isinstance(e, dict) and candidate_ok(e):
-            try:
-                cands[e.get("name", t)] = rtb.sek({"category": "equities", "ticker": t, "currency": "USD"})
-            except Exception as ex:                          # not in the price store
-                print(f"successor: {t} skipped ({ex})")
+        tk = e.get("ticker", t) if isinstance(e, dict) else t
+        if not isinstance(e, dict) or tk in held or not candidate_ok(e):
+            continue
+        sfx = next((k for k in cur if tk.endswith(k)), None)
+        p = ({"category": "equities", "ticker": tk, "currency": "USD"} if tk in us else
+             {"category": "watchlist", "ticker": tk, "currency": cur[sfx]} if sfx else None)
+        if p is None:
+            print(f"successor: {tk} skipped (no price position)")
+            continue
+        try:
+            cands[e.get("name", t)] = rtb.sek(p)
+        except Exception as ex:                              # not in the price store
+            print(f"successor: {tk} skipped ({ex})")
     res = evaluate(frame, targets, caps, cands, start, REBAL_BAND, REBAL_BAND_REL)
     return {tk: dict(res[leg], tested=len(res[leg]["rows"])) for tk, leg in HOLDINGS.items() if leg in res}
