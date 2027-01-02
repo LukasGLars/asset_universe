@@ -147,14 +147,14 @@ TACTICAL RULES
       Observable : AI semiconductor revenue, as stated by management each quarter
       Latest     : FY26Q4: 22.3 (+243% YoY)
       State      : HOLD
-      Eroding    : YoY < 0 in any quarter, OR next quarter GUIDED below the same quarter a year earlier (forward rule, 2026-11-04)
+      Eroding    : YoY < 0 in any quarter, OR next quarter GUIDED below the same quarter a year earlier (forward rule, 2026-11-04), OR a quarter printed or GUIDED below the quarter before it, unless that dip is seasonal (sequential rule, 2027-01-02)
       Action     : CUT: sell the full position
       Auto-read  : parse_failed 8-K 2026-12-09 -- record manually
     LLY (Eli Lilly)
       Observable : Mounjaro + Zepbound combined worldwide revenue
       Latest     : 2026Q3: 16 (+58% YoY)
       State      : HOLD
-      Eroding    : YoY < 0 in any quarter, OR a NEW FDA boxed warning (beyond the thyroid C-cell warning on the label since 2022) / market withdrawal for tirzepatide (permanent, no constructive path)
+      Eroding    : YoY < 0 in any quarter, OR a quarter below the quarter before it unless that dip is seasonal (sequential rule, 2027-01-02), OR a NEW FDA boxed warning (beyond the thyroid C-cell warning on the label since 2022) / market withdrawal for tirzepatide (permanent, no constructive path)
       Action     : CUT: sell the full position
       Auto-read  : recorded 2026Q3 (8-K 2026-10-29)
     V (Visa)
