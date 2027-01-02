@@ -44,7 +44,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 8px;b
 <p class="s">Model names say what they hold: "LF 25" is the structure you ran until 2026-12-21 (LF Global Index 25%), "No LF" sells LF and spreads its points pro rata, "No LF + X" also puts an 8-point slot in X (Broadcom held at 25%). "No LF + Saab" is the structure you run now. Hover a model, card or holding to read what it is in the panel on the right (it stays until you hover another); hovering also highlights its line. Live tracking since 2026-12-01 (rebased to 100), and two labelled backtests (from 2026-01-01 and from about 2021-04). "FX" = the part of a return that came from USD/SEK moving (pp; positive = it helped).</p>
 
 <h2>Sightline: should I sell anything?</h2>
-<p class="s">Each holding is judged on one number the company reports every quarter. The rule: if that number comes in lower than the same quarter a year earlier, sell the whole position. Otherwise hold.</p>
+<p class="s">Each holding is judged on one number the company reports every quarter. The rule: if that number comes in lower than the same quarter a year earlier, sell the whole position. For Broadcom and Eli Lilly (revenue) it is stricter: revenue must not shrink from one quarter to the next, reported or guided, unless that dip happens every year. Otherwise hold.</p>
 <div class="slsum" id="slsum"></div>
 <div class="sl" id="sl"></div>
 
@@ -136,12 +136,12 @@ const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById
  const unit=u=>u.replace('USD bn','bn USD').replace('SEK bn','bn SEK');
  const fmtDate=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
  // bars: last reported quarters + a dashed "next" bar; red line = what next must beat
- const chart=(pts,cut,nextQ,guide,pct)=>{const vals=pts.map(p=>p[1]).concat([cut,guide||0]),hi=Math.max(...vals)*1.2||1,lo=Math.min(0,...vals),rg=hi-lo,y=v=>(v-lo)/rg*100;
+ const chart=(pts,cut,nextQ,guide,pct,seq)=>{const vals=pts.map(p=>p[1]).concat([cut,guide||0]),hi=Math.max(...vals)*1.2||1,lo=Math.min(0,...vals),rg=hi-lo,y=v=>(v-lo)/rg*100;
   const ya=pts.length-4;
   const col=(v,cls,lab)=>{const h=Math.max(y(v)-y(0),1);return `<div class="c"><em style="bottom:calc(${h}% + 2px)">${lab}</em><b class="${cls}" style="height:${h}%"></b></div>`};
   const cols=pts.map((p,i)=>col(p[1],i===ya&&!pct?'ya':'',n(p[1])+(pct?'%':''))).join('')
    +col(guide!=null?guide:cut,'nx',guide!=null?'guide '+n(guide):'next');
-  return `<div class="ch"><span class="cut" style="bottom:${y(cut)}%"></span>${cols}</div><div class="xl">${pts.map(p=>`<small>${qx(p[0])}</small>`).join('')}<small><b>${qx(nextQ)}</b></small></div><p class="o" style="margin-top:6px"><span style="color:#ec4647;font-weight:600">- - -</span> sell line: ${pct?'0% growth':n(cut)+' (the light bar, same quarter last year)'}. The dashed bar is the next report${guide!=null?', drawn at the guide':''}.</p>`};
+  return `<div class="ch"><span class="cut" style="bottom:${y(cut)}%"></span>${cols}</div><div class="xl">${pts.map(p=>`<small>${qx(p[0])}</small>`).join('')}<small><b>${qx(nextQ)}</b></small></div><p class="o" style="margin-top:6px"><span style="color:#ec4647;font-weight:600">- - -</span> sell line: ${pct?'0% growth':seq?n(cut)+' (last quarter)':n(cut)+' (the light bar, same quarter last year)'}. The dashed bar is the next report${guide!=null?', drawn at the guide':''}.</p>`};
  const body=c=>{const m=c.main,u=unit(c.unit);if(!m||!m.latest_q)return '<p>No readings yet.</p>';
   if(c.kind==='growth'){let s=`<p>${E(c.short)} grew <b>${n(m.latest_v)}%</b> in ${ql(m.latest_q)}`+(c.second&&c.second.latest_q?`; ${E(c.second.label)} grew <b>${n(c.second.latest_v)}%</b>`:'')+`.</p>`;
    s+=`<p>Sell if either stops growing (falls below 0%) in ${ql(m.next_q)}.</p>`;
@@ -149,9 +149,11 @@ const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById
    if(c.second&&c.second.levels&&c.second.levels.length)s+=`<p class="o" style="margin:12px 0 0"><b>${E(c.second.label[0].toUpperCase()+c.second.label.slice(1))} growth</b></p>`+chart(c.second.levels.slice(-7),0,c.second.next_q,null,true);
    return s}
   let s=`<p>${E(c.short)}: <b>${n(m.latest_v)} ${E(u)}</b> in ${ql(m.latest_q)}, up ${n(m.latest_yoy)}% on a year earlier.</p>`;
-  if(m.threshold!=null)s+=`<p>Sell if ${ql(m.next_q)} comes in below <b>${n(m.threshold)}</b> (what it was a year earlier). It can drop ${n(-m.room_pct)}% from today and still pass.</p>`;
-  if(m.guide!=null)s+=`<p>The company has guided ${n(m.guide)} for ${ql(m.next_q)}${m.guide>=m.threshold?', above the line':', <span class="due">below the line: that alone is a sell</span>'}.</p>`;
-  return s+chart(m.levels,m.threshold,m.next_q,m.guide,false)};
+  const line=m.seq_threshold!=null?Math.max(m.seq_threshold,m.threshold||0):m.threshold;
+  if(m.seq_threshold!=null)s+=`<p>Sell if ${ql(m.next_q)} comes in below <b>${n(m.seq_threshold)}</b>, last quarter's level: it must not shrink. (Backstop: below ${n(m.threshold)}, a year earlier.)</p>`;
+  else if(m.threshold!=null)s+=`<p>Sell if ${ql(m.next_q)} comes in below <b>${n(m.threshold)}</b> (what it was a year earlier). It can drop ${n(-m.room_pct)}% from today and still pass.</p>`;
+  if(m.guide!=null)s+=`<p>The company has guided ${n(m.guide)} for ${ql(m.next_q)}${m.guide>=line?', above the line':', <span class="due">below the line: that alone is a sell</span>'}.</p>`;
+  return s+chart(m.levels,line,m.next_q,m.guide,false,m.seq_threshold!=null)};
  const rd=r=>r.status==='AUTO'?'Updates automatically when the report is filed.':r.status==='DUE'?`<span class="due">Report is out but not recorded yet.</span> ${E(r.detail)}`:'Next report expected by '+E(fmtDate((/by (\d{4}-\d\d-\d\d)/.exec(r.detail)||[,''])[1]))+'.';
  const sells=SL.filter(c=>c.state==='CUT');
  document.getElementById('slsum').innerHTML=!SL.length?'':sells.length?`<b class="due">Sell: ${sells.map(c=>E(c.name)).join(', ')}.</b> Every other holding passes.`:`<b>Nothing to sell.</b> All ${SL.length} holdings passed their latest report.`;
