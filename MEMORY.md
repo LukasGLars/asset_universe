@@ -7340,3 +7340,16 @@ target, the band and the 25% cap. Resume is one command.
 - Visa is growth-kind, so its threshold is 0% and room is shown in pp; its net-revenue series is shown as a second block.
 - Tests: `tests/test_dashboard_sightline.py`.
 - A local `--public` build has no price store, so it skips holdings and FX. Don't commit that `dashboard.html`: trigger sync and pull instead.
+
+## 2027-01-02 — Successor check (what replaces a holding Sightline cuts)
+- `successor.py` runs inside `build_dashboard.py` during the sync and shows an "If sold:" line on each Sightline card.
+- A candidate must be a watchlist name with recorded readings that passes its own Sightline and growth-floor checks.
+- It replaces holding H only if swapping it in for H is not worse than the current No LF + Saab model on all three checks:
+  - total return, backtest from 2021-04-01;
+  - max drawdown, no deeper;
+  - its own weekly correlation with Broadcom, no higher than H's.
+- Correlation is measured per name, not on the model NAV. Swapping in any calmer asset raises the NAV's correlation with Broadcom, because Broadcom's share of the risk grows.
+- If no candidate passes, the money is spread over the rest by target weight (`exclude_leg`, within caps). Operator's intent: never sidelined, names picked by model performance, no marriage to names.
+- Eaton cleared return and drawdown for Visa on a rough monthly USD test. It fails on correlation (~0.55 with AVGO in every sub-period vs Visa ~0.25–0.33).
+- On daily SEK prices it also fails drawdown (−19.3% vs −18.3%).
+- Preview 2027-01-02: no successor for any holding. Closest: Palantir for the Broadcom slot, 0.5pp short on drawdown.

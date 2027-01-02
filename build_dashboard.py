@@ -311,7 +311,7 @@ SL_SHORT = {"AVGO": "AI chip revenue", "LLY": "Mounjaro + Zepbound revenue",
             "V": "Payments volume", "SAAB": "Order backlog"}
 
 
-def sightline_cards(today=None) -> list[dict]:
+def sightline_cards(today=None, succ: dict | None = None) -> list[dict]:
     import sightline as sl
     cfg = sl.load_config()
     cards = []
@@ -329,6 +329,10 @@ def sightline_cards(today=None) -> list[dict]:
         due = sl.reading_due(e, today)
         c["reading"] = ({"status": due[0], "detail": due[1].replace("{ticker}", t)} if due
                         else {"status": "AUTO", "detail": "read automatically from the 8-K on EDGAR"})
+        if succ and t in succ:
+            s = succ[t]
+            c["successor"] = {"name": s["successor"], "tested": s["tested"],
+                              "closest": next((r["name"] for r in s["rows"] if not r["ok"]), None)}
         cards.append(c)
     return cards
 
@@ -375,7 +379,13 @@ def build(trades: dict | None, out: Path) -> None:
         print(f"model holdings skipped: {e}")
         tg = {}
     try:
-        slc = sightline_cards()
+        try:
+            import successor
+            succ = successor.build()
+        except Exception as e:
+            print(f"successor check skipped: {e}")
+            succ = None
+        slc = sightline_cards(succ=succ)
     except Exception as e:
         print(f"sightline section skipped: {e}")
         slc = []

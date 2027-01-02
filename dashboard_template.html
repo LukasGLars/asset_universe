@@ -156,6 +156,7 @@ const mk=(id,labels,sets,log,fmt)=>{charts[id]=new Chart(document.getElementById
  const sells=SL.filter(c=>c.state==='CUT');
  document.getElementById('slsum').innerHTML=!SL.length?'':sells.length?`<b class="due">Sell: ${sells.map(c=>E(c.name)).join(', ')}.</b> Every other holding passes.`:`<b>Nothing to sell.</b> All ${SL.length} holdings passed their latest report.`;
  document.getElementById('sl').innerHTML=SL.length?SL.map(c=>`<div><h3><span>${E(c.name)}</span><span class="chip" style="background:${CH[c.state]||'#878787'}">${WORD[c.state]||E(c.state)}</span></h3>`+body(c)
+  +(c.successor?`<p style="margin-top:10px"><b>If sold:</b> ${c.successor.name?`buy <b>${E(c.successor.name)}</b> with the money. Swapping it in keeps the model's return and worst drop at least as good, without tying it closer to Broadcom.`:`spread the money over the other holdings. None of the ${c.successor.tested} candidates passes all three checks (return, worst drop, tie to Broadcom)${c.successor.closest?`; closest: ${E(c.successor.closest)}`:''}.`}</p>`:'')
   +`<p class="o" style="margin-top:8px">${rd(c.reading)}</p><p class="o">Tracks: ${E(c.observable)}</p></div>`).join(''):'<p class="s">Sightline data unavailable in this build.</p>'}
 const fxv=(tag,k)=>{const v=FX[tag]&&FX[tag][k];return v==null?'':f(v).replace('%',' pp')};
 const usd=tag=>FX.usdsek&&FX.usdsek[tag]!=null?'USD/SEK '+f(FX.usdsek[tag])+' over the period ('+(FX.usdsek[tag]>=0?'a weaker':'a stronger')+' krona flatters USD assets, so part of each return is currency).':'';
