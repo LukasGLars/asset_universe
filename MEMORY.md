@@ -74,6 +74,32 @@ cut nor a no-add gate. Joins the 12-02 LLY guide-cut and 12-14 half-of-peak test
 single lagging rule (YoY < 0 -> CUT). Saab 2025 is the worked example: +19.5 -> +8.1 ->
 +6.5% would have fired, then +80%. Scripts: scratch only (method above is enough).
 
+## "Next quarter guided below this quarter" (sequential decline) -- tested, PASSES (2027-01-02)
+
+Operator: a year-ago bar at +200% growth is a collapse threshold, so AVGO's rule only fires after the crash.
+
+**Test design**
+- Pre-registered, reusing the 12-19 data: S&P 500 current members (survivorship-biased) and SEC companyfacts quarterly revenue.
+- Only companies still growing YoY.
+- ON = next quarter's revenue below this quarter's, "unusual" meaning the same transition a year earlier was not a decline (seasonality control).
+- Guidance is proxied by the actual outcome.
+- PASS = ON median 12m excess vs SPY at least 2pp worse than OFF in at least 2 of 3 sub-periods.
+
+**Result: PASS everywhere.**
+- Proxy at guide time (look-ahead): fast growers (YoY >= 15%) -6.6pp, with -6.3 / -6.5 / -4.8 by period.
+- No look-ahead (clock starts when the decline itself is reported, one quarter later):
+  - all growing -3.1pp (-2.9 / -2.0 / -3.0);
+  - fast growers -4.4pp (-3.6 / -5.6 / -3.1);
+  - YoY >= 40% -4.3pp (-4.0 / -2.2 / -3.2).
+- The first "early" signal to survive. It differs from the rejected slowdown rule: growth stopping (revenue falls quarter on quarter) is information, growth slowing is not.
+
+**Caveats**
+- Revenue stands in for guidance, not real guides.
+- Survivorship probably understates the effect, since survivors recovered.
+- AVGO's AI line is lumpy, and the rule applies to level-kind entries only.
+- Not implemented yet: changing Sightline rules is alert logic, so it needs a branch + PR.
+- Scripts: scratch only.
+
 ## Saab in Sightline, manual reader (2026-12-19, PR -- see git log)
 
 Operator is leaning to the No LF + Saab model, so Saab moved from `watchlist.toml` into
