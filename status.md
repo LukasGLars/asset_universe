@@ -348,12 +348,12 @@ Note: PEG(1y) is built on a 1-year forward growth estimate, not the conventional
 
 AVGO and peers vs their OWN stored history (low percentile = cheap for that name)
 Ticker     Fwd P/E   pctile   obs
-AMD         26.40x      35%    65
-ANET        37.59x      85%    65
-ASML        23.75x      38%    65
-AVGO        12.57x       9%    65
-MRVL        17.95x      23%    65
-MU           3.27x      12%    65
-NVDA         8.10x      15%    65
-QCOM        12.97x      18%    65
-TSM         14.49x      17%    65
+AMD         26.40x      35%    66
+ANET        37.59x      83%    66
+ASML        23.75x      38%    66
+AVGO        12.57x       9%    66
+MRVL        17.95x      23%    66
+MU           3.27x      12%    66
+NVDA         8.10x      15%    66
+QCOM        12.97x      18%    66
+TSM         14.49x      17%    66
